@@ -3,6 +3,7 @@ backend:
   name: github
   repo: OWNER/katolsk-vestsj # TODO: set to the real GitHub repo
   branch: main
+  base_url: https://sveltia-cms-auth.master-3ce.workers.dev
   commit_messages:
     create: "Opret {{collection}} “{{slug}}”"
     update: "Opdatér {{collection}} “{{slug}}”"
