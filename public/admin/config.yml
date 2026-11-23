@@ -1,7 +1,7 @@
 # Sveltia CMS – keep in sync with src/content.config.ts
 backend:
   name: github
-  repo: OWNER/katolsk-vestsj # TODO: set to the real GitHub repo
+  repo: jschultz-dk/katolsk-vestsj
   branch: main
   base_url: https://sveltia-cms-auth.master-3ce.workers.dev
   commit_messages:
