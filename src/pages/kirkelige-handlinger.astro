@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getSettings, tel } from '../lib/site';
+
+const s = await getSettings();
+const handlinger = await Promise.all(
+  (await getCollection('handlinger'))
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (h) => ({ h, har: !!h.body?.trim(), Content: (await render(h)).Content })),
+);
+---
+<Base title="Kirkelige handlinger" description="Dåb, kommunion, firmelse, skriftemål, vielse, syges salvelse, begravelse og attester i de katolske kirker på Vestsjælland." side="handlinger">
+  <section class="wrap intro">
+    <div style="flex:1 1 560px">
+      <p class="eyebrow">Gælder alle tre kirker</p>
+      <h1 class="serif">Kirkelige handlinger</h1>
+      <p class="lead">Dåb, kommunion, firmelse, bryllup og begravelse aftales altid med sognepræsten. Her kan du se, hvad der skal til.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-dark" href={tel(s.praest.telefon)}>Ring til p. Michal</a>
+      <a class="btn btn-line" href={`mailto:${s.praest.email}`}>Skriv en e-mail</a>
+    </div>
+  </section>
+
+  <nav aria-label="På denne side" class="wrap chips jumps">
+    {handlinger.map(({ h }) => <a class="jump" href={`#${h.id}`}>{h.data.menu}</a>)}
+  </nav>
+
+  <section class="wrap cards">
+    {handlinger.map(({ h, har, Content }) => (
+      <article id={h.id} class="card hcard">
+        <h2>{h.data.titel}</h2>
+        <span class="key">{h.data.noegle}</span>
+        <p>{h.data.ingress}</p>
+        {har && (
+          <details>
+            <summary>{h.data.merTitel ?? 'Læs mere'}</summary>
+            <div class="more"><Content /></div>
+          </details>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" style="padding-bottom:64px">
+    <div class="gaver">
+      <p><strong>Om gaver:</strong> {s.gaver}</p>
+      <a class="btn btn-dark" href="/#kontakt">Kontakt sognepræsten</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 16px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .jumps { padding-top: 16px; padding-bottom: 24px; }
+  .cards { padding-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; scroll-margin-top: 16px; }
+  .hcard { display: flex; flex-direction: column; gap: 10px; padding: 26px; scroll-margin-top: 16px; }
+  .hcard:target { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(138,100,32,.15); }
+  .hcard h2 { font-size: 24px; margin: 0; }
+  .hcard p { margin: 0; line-height: 1.6; color: var(--ink-2); }
+  .key { font-size: 14px; color: var(--gold); font-weight: 600; }
+  details { border-top: 1px solid var(--border-soft); padding-top: 10px; margin-top: auto; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); min-height: 32px; display: flex; align-items: center; }
+  summary::before { content: '+'; display: inline-block; width: 18px; color: var(--gold); }
+  details[open] summary::before { content: '–'; }
+  .more { padding-top: 8px; }
+  .more :global(p), .more :global(li) { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .more :global(p) { margin: 0 0 10px; }
+  .more :global(ul) { margin: 0 0 10px; padding-left: 20px; }
+  .gaver { background: var(--sand); border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .gaver p { margin: 0; font-size: 16px; color: var(--ink-2); flex: 1 1 480px; }
+  .gaver strong { color: var(--navy); }
+  @media (max-width: 760px) {
+    .intro { padding-top: 28px; }
+    h1 { font-size: 32px; }
+    .cards { grid-template-columns: 1fr; gap: 14px; padding-bottom: 32px; }
+    .hcard { padding: 18px 16px; }
+    .hcard h2 { font-size: 21px; }
+    .gaver { padding: 18px 16px; }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getKirker } from '../lib/site';
+
+const kirker = await getKirker();
+const farve = Object.fromEntries(kirker.map((k) => [k.id, k.data]));
+const aktiviteter = (await getCollection('aktiviteter')).sort((a, b) => a.data.orden - b.data.orden);
+const filtre = [{ id: 'alle', label: 'Alle kirker' }, ...kirker.map((k) => ({ id: k.id, label: k.data.by }))];
+---
+<Base title="Aktiviteter" description="Undervisning, ældreklub, voksenkatekese og ministranter i de katolske menigheder på Vestsjælland." side="aktiviteter">
+  <section class="wrap intro">
+    <p class="eyebrow">Fællesskab i alle aldre</p>
+    <h1 class="serif">Aktiviteter</h1>
+    <p class="lead">Undervisning, ældreklub, voksenkatekese og ministranter. Vælg en kirke for kun at se dens aktiviteter.</p>
+    <div role="group" aria-label="Filtrér efter kirke" class="filtre">
+      {filtre.map((f, i) => <button type="button" class="filter" data-kirke={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap liste" aria-live="polite">
+    {aktiviteter.map((a) => (
+      <article class="card akt" data-kirker={a.data.kirker.join(' ')}>
+        <div class="tags">{a.data.kirker.map((k) => <span class="tag" style={`background:${farve[k].farve}`}>{farve[k].by}</span>)}</div>
+        <h2 class="serif">{a.data.titel}</h2>
+        <span class="naar">{a.data.hvornaar}</span>
+        <p>{a.data.tekst}</p>
+        {a.data.kontakt && <span class="kontakt">{a.data.kontakt}</span>}
+      </article>
+    ))}
+  </section>
+</Base>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.akt')];
+  function vaelg(id: string) {
+    if (!buttons.some((b) => b.dataset.kirke === id)) id = 'alle';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kirke === id)));
+    cards.forEach((c) => (c.hidden = id !== 'alle' && !c.dataset.kirker!.split(' ').includes(id)));
+    const url = new URL(location.href);
+    id === 'alle' ? url.searchParams.delete('kirke') : url.searchParams.set('kirke', id);
+    history.replaceState(null, '', url);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => vaelg(b.dataset.kirke!)));
+  vaelg(new URLSearchParams(location.search).get('kirke') ?? 'alle');
+</script>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 24px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .filtre { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .filter { min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; background: var(--card); color: var(--ink); border: 1.5px solid #D8CFBF; }
+  .filter:hover { border-color: var(--navy); }
+  .filter[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .liste { padding-top: 16px; padding-bottom: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .akt { display: flex; flex-direction: column; gap: 10px; padding: 26px; }
+  .akt[hidden] { display: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .akt h2 { margin: 0; font-size: 24px; }
+  .naar { font-size: 15px; font-weight: 600; color: var(--gold); }
+  .akt p { margin: 0; line-height: 1.6; color: var(--ink-2); }
+  .kontakt { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .intro { padding-top: 28px; }
+    h1 { font-size: 32px; }
+    .liste { grid-template-columns: 1fr; gap: 14px; padding-bottom: 32px; }
+    .akt { padding: 18px 16px; }
+    .akt h2 { font-size: 21px; }
+  }
+</style>

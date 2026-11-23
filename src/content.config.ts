@@ -1,0 +1,93 @@
+import { defineCollection } from 'astro:content';
+import { glob, file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+export const DAGE = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'] as const;
+export const KIRKER = ['slagelse', 'holbaek', 'kalundborg'] as const;
+
+const tid = z.string().regex(/^\d{2}:\d{2}$/, 'Skriv tiden som TT:MM, fx 10:00');
+
+/** Keep in sync with public/admin/config.yml */
+const kirker = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/kirker' }),
+  schema: z.object({
+    navn: z.string(), // "Vor Frue Kirke"
+    kortnavn: z.string(), // "Vor Frue"
+    by: z.string(), // hidden from editors
+    farve: z.string(), // hidden from editors
+    orden: z.number(), // hidden from editors
+    betegnelse: z.string().default('Kirke'), // "Sognekirke"
+    adresse: z.string(),
+    postnrBy: z.string(),
+    beliggenhed: z.string().optional(),
+    foto: z.string().optional(),
+    messer: z.array(z.object({ dag: z.enum(DAGE), tid, tekst: z.string() })),
+    maanedlige: z
+      .array(z.object({ hvornaar: z.string(), tid, tekst: z.string(), kort: z.string().optional() }))
+      .default([]),
+    messeNoter: z.array(z.string()).default([]),
+    findVej: z.string().optional(),
+    parkering: z.string().optional(),
+    menigheden: z.string(),
+    mobilepay: z.string().optional(),
+    bank: z.object({ navn: z.string(), konto: z.string() }).optional(),
+    raadIntro: z.string().optional(),
+    raad: z
+      .array(
+        z.object({
+          rolle: z.string(),
+          navn: z.string(),
+          telefon: z.string().optional(),
+          email: z.string().optional(),
+        }),
+      )
+      .default([]),
+    facebook: z.string().optional(),
+    billeder: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
+  }),
+});
+
+const aktiviteter = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/aktiviteter' }),
+  schema: z.object({
+    titel: z.string(),
+    kirker: z.array(z.enum(KIRKER)).min(1),
+    hvornaar: z.string(),
+    tekst: z.string(),
+    kontakt: z.string().optional(),
+    orden: z.number().default(100),
+  }),
+});
+
+const handlinger = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/handlinger' }),
+  schema: z.object({
+    titel: z.string(),
+    menu: z.string(), // short label for jump links
+    noegle: z.string(), // the gold one-liner
+    ingress: z.string(),
+    merTitel: z.string().optional(), // summary of the collapsible part (body)
+    orden: z.number(),
+  }),
+});
+
+const indstillinger = defineCollection({
+  loader: file('./src/content/indstillinger.yml'),
+  schema: z.object({
+    praest: z.object({
+      navn: z.string(),
+      titel: z.string(),
+      telefon: z.string(),
+      email: z.string(),
+      sikkerEmail: z.string().optional(),
+      adresse: z.string(),
+      traeffes: z.string(),
+      foto: z.string().optional(),
+    }),
+    kirkeskat: z.object({ tekst: z.string(), tilmeldUrl: z.string() }),
+    gaver: z.string(),
+    webmaster: z.string(),
+  }),
+});
+
+export const collections = { kirker, aktiviteter, handlinger, indstillinger };

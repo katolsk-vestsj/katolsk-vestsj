@@ -1,0 +1,88 @@
+---
+/**
+ * Calendar list. Rendered at build time as a snapshot (works without JavaScript),
+ * then refreshed in the browser from /api/kalender (Cloudflare Pages Function).
+ */
+import { hentKalender } from '../lib/kalender';
+import { filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
+import { getKirker } from '../lib/site';
+
+interface Props {
+  /** church slug; omitted = all calendars (front page) */
+  kirke?: string;
+  dage?: number;
+}
+const { kirke, dage = 14 } = Astro.props;
+
+const kirker = await getKirker();
+const info: Record<string, KildeInfo> = { faelles: { navn: 'Fælles', farve: '#8A6420' } };
+for (const k of kirker) info[k.id] = { navn: k.data.by, farve: k.data.farve };
+
+const kilder: KalKilde[] = kirke ? [kirke as KalKilde, 'faelles'] : ['faelles', ...kirker.map((k) => k.id as KalKilde)];
+const visKirke = !kirke;
+
+// Build-time snapshot. Secrets come from the build environment (Cloudflare Pages / local .env).
+const env = { ...process.env, ...import.meta.env };
+const svar = await hentKalender(env);
+for (const f of svar.fejl) console.warn(`[kalender] ${f}`);
+const opsat = svar.konfigureret.length > 0;
+const html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKirke) : '';
+---
+<div class="kal" data-kilder={kilder.join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)}>
+  <div class="kal-indhold" aria-live="polite">
+    {opsat ? <Fragment set:html={html} /> : <p class="kal-tom">Kalenderen er ikke sat op endnu.</p>}
+  </div>
+  {!kirke && (
+    <div class="kal-legende" aria-hidden="true">
+      {Object.values(info).map((i) => <span><span class="dot" style={`background:${i.farve}`}></span>{i.navn}</span>)}
+    </div>
+  )}
+</div>
+
+<script>
+  import { filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
+
+  const bokse = document.querySelectorAll<HTMLElement>('.kal');
+  if (bokse.length) {
+    fetch('/api/kalender', { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? (r.json() as Promise<KalSvar>) : Promise.reject(r.status)))
+      .then((svar) => {
+        if (!svar.konfigureret.length) return; // keep build-time text
+        bokse.forEach((boks) => {
+          const kilder = (boks.dataset.kilder ?? '').split(',') as KalKilde[];
+          const dage = Number(boks.dataset.dage) || 14;
+          const info = JSON.parse(boks.dataset.info ?? '{}');
+          boks.querySelector('.kal-indhold')!.innerHTML = renderListe(
+            filtrer(svar.events, kilder, dage),
+            info,
+            !!boks.dataset.visKirke,
+          );
+        });
+      })
+      .catch(() => {
+        /* offline, local dev or Google down: the build-time snapshot stays */
+      });
+  }
+</script>
+
+<style>
+  .kal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 8px 24px 20px; }
+  .kal :global(.kal-liste) { list-style: none; margin: 0; padding: 0; }
+  .kal :global(.kal-dag) { padding: 14px 0 6px; border-bottom: 1px solid var(--border-soft); }
+  .kal :global(.kal-dag:last-child) { border-bottom: 0; }
+  .kal :global(.kal-dato) { font-family: var(--sans); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+  .kal :global(.kal-dag ul) { list-style: none; margin: 0; padding: 0; }
+  .kal :global(.kal-ev) { display: flex; gap: 14px; padding: 8px 0 8px 12px; border-left: 4px solid var(--c); margin: 4px 0; }
+  .kal :global(.kal-tid) { flex: 0 0 96px; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kal :global(.kal-txt) { display: flex; flex-direction: column; min-width: 0; }
+  .kal :global(.kal-meta) { font-size: 14px; color: var(--muted); }
+  .kal :global(.kal-ev.aflyst strong), .kal :global(.kal-ev.aflyst .kal-tid) { text-decoration: line-through; color: var(--muted); }
+  .kal :global(.kal-aflyst) { align-self: flex-start; margin-top: 2px; font-size: 12px; font-weight: 700; color: #fff; background: #A3333D; padding: 1px 8px; border-radius: 999px; text-decoration: none; }
+  .kal :global(.kal-tom) { margin: 12px 0 0; color: var(--muted); }
+  .kal-legende { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-size: 13px; color: var(--muted); }
+  .kal-legende .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  @media (max-width: 760px) {
+    .kal { padding: 4px 14px 14px; }
+    .kal :global(.kal-tid) { flex-basis: 84px; }
+  }
+</style>

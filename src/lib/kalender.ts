@@ -1,0 +1,116 @@
+/**
+ * Google Calendar → simple event list.
+ * Used at build time (snapshot in the HTML) and by the Cloudflare Pages Function
+ * functions/api/kalender.ts (fresh data for the client).
+ *
+ * The four calendars' *private* iCal addresses are secrets: they live in environment
+ * variables (Cloudflare Pages → Settings → Variables), never in the repo or the CMS.
+ */
+import ICAL from 'ical.js';
+import type { KalEvent, KalKilde, KalSvar } from './kalender-vis';
+
+export const KILDER: Record<KalKilde, string> = {
+  faelles: 'KALENDER_FAELLES',
+  slagelse: 'KALENDER_SLAGELSE',
+  holbaek: 'KALENDER_HOLBAEK',
+  kalundborg: 'KALENDER_KALUNDBORG',
+};
+
+const MAX_OCCURRENCES = 5000; // safety net for endless RRULEs
+
+/** Parse one .ics file and return the events that overlap [fra, til). */
+export function parseIcs(ics: string, kilde: KalKilde, fra: Date, til: Date): KalEvent[] {
+  const root = new ICAL.Component(ICAL.parse(ics));
+  for (const tz of root.getAllSubcomponents('vtimezone')) ICAL.TimezoneService.register(tz);
+
+  const vevents = root.getAllSubcomponents('vevent');
+  const masters = new Map<string, ICAL.Component>();
+  const exceptions = new Map<string, ICAL.Component[]>();
+  for (const v of vevents) {
+    const uid = String(v.getFirstPropertyValue('uid') ?? '');
+    if (v.hasProperty('recurrence-id')) {
+      exceptions.set(uid, [...(exceptions.get(uid) ?? []), v]);
+    } else {
+      masters.set(uid, v);
+    }
+  }
+
+  // Margin of a week so occurrences moved into the window (RECURRENCE-ID) are still found.
+  const fraT = ICAL.Time.fromJSDate(new Date(fra.getTime() - 7 * 86_400_000), true);
+  const tilT = ICAL.Time.fromJSDate(new Date(til.getTime() + 86_400_000), true);
+  const out: KalEvent[] = [];
+  const push = (item: ICAL.Event, start: ICAL.Time, slut: ICAL.Time) => {
+    const heldag = start.isDate;
+    const s = heldag ? start.toString() : start.toJSDate().toISOString();
+    const e = heldag ? slut.toString() : slut.toJSDate().toISOString();
+    const startMs = heldag ? Date.parse(s) : start.toJSDate().getTime();
+    const slutMs = heldag ? Date.parse(e) : slut.toJSDate().getTime();
+    if (slutMs <= fra.getTime() || startMs >= til.getTime()) return;
+    const status = String(item.component.getFirstPropertyValue('status') ?? '').toUpperCase();
+    out.push({
+      id: `${kilde}:${item.uid}:${s}`,
+      kilde,
+      titel: item.summary || '(uden titel)',
+      start: s,
+      slut: e,
+      heldag,
+      sted: item.location || undefined,
+      aflyst: status === 'CANCELLED' || /^aflyst\b/i.test(item.summary ?? '') || undefined,
+    });
+  };
+
+  for (const [uid, comp] of masters) {
+    const event = new ICAL.Event(comp, { exceptions: exceptions.get(uid) ?? [] });
+    exceptions.delete(uid);
+    if (!event.isRecurring()) {
+      push(event, event.startDate, event.endDate);
+      continue;
+    }
+    const it = event.iterator();
+    for (let i = 0, next = it.next(); next && i < MAX_OCCURRENCES; i++, next = it.next()) {
+      if (next.compare(tilT) > 0) break;
+      if (next.compare(fraT) < 0) continue; // cheap skip of past occurrences
+      const d = event.getOccurrenceDetails(next);
+      push(d.item, d.startDate, d.endDate);
+    }
+  }
+  // Exceptions whose master is missing from the feed: show them as single events.
+  for (const list of exceptions.values()) for (const c of list) {
+    const ev = new ICAL.Event(c);
+    push(ev, ev.startDate, ev.endDate);
+  }
+  return out;
+}
+
+/**
+ * Fetch all configured calendars. A failing calendar doesn't break the others;
+ * its name ends up in `fejl`.
+ */
+export async function hentKalender(
+  env: Record<string, unknown>,
+  { dage = 90, fetchFn = fetch }: { dage?: number; fetchFn?: typeof fetch } = {},
+): Promise<KalSvar> {
+  const fra = new Date(Date.now() - 6 * 3_600_000); // keep today's events a while after they started
+  const til = new Date(Date.now() + dage * 86_400_000);
+  const fejl: string[] = [];
+  const konfigureret: KalKilde[] = [];
+
+  const lister = await Promise.all(
+    (Object.entries(KILDER) as [KalKilde, string][]).map(async ([kilde, varName]) => {
+      const url = typeof env[varName] === 'string' ? (env[varName] as string).trim() : '';
+      if (!url) return [];
+      konfigureret.push(kilde);
+      try {
+        const res = await fetchFn(url.replace(/^webcal:/, 'https:'), { headers: { accept: 'text/calendar' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return parseIcs(await res.text(), kilde, fra, til);
+      } catch (e) {
+        fejl.push(`${kilde}: ${(e as Error).message}`);
+        return [];
+      }
+    }),
+  );
+
+  const events = lister.flat().sort((a, b) => a.start.localeCompare(b.start) || a.titel.localeCompare(b.titel));
+  return { genereret: new Date().toISOString(), konfigureret, events, fejl };
+}

@@ -1,0 +1,127 @@
+---
+import { getKirker, getSettings, tel } from '../lib/site';
+interface Props { aktuel?: string; side?: string }
+const { aktuel, side } = Astro.props;
+const kirker = await getKirker();
+const s = await getSettings();
+// TODO: Vores tro, Kirkeskat og Kontakt får egne sider senere.
+const menu = [
+  { href: '/kirkelige-handlinger', label: 'Kirkelige handlinger', id: 'handlinger' },
+  { href: '/aktiviteter', label: 'Aktiviteter', id: 'aktiviteter' },
+  { href: '/#tro', label: 'Vores tro', id: 'tro' },
+  { href: '/#kirkeskat', label: 'Kirkeskat', id: 'kirkeskat' },
+  { href: '/#kontakt', label: 'Kontakt', id: 'kontakt' },
+];
+---
+<header class="site-header">
+  <div class="top wrap">
+    <a href="/" class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#8A6420" stroke-width="2.2" stroke-linecap="round"><path d="M17 4v26M9 12h16"/></svg>
+      <span class="brand-text">
+        <span class="serif brand-name">Katolsk Vestsjælland</span>
+        <span class="brand-sub">Slagelse · Holbæk · Kalundborg</span>
+      </span>
+    </a>
+    <nav aria-label="Hovedmenu" class="main-nav">
+      {menu.map((m) => <a class="navlink" href={m.href} aria-current={side === m.id ? 'page' : undefined}>{m.label}</a>)}
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobilmenu" aria-label="Åbn menu">
+      <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="mobilmenu" class="mobile-menu" hidden>
+    <span class="mm-label">Kirkerne</span>
+    {kirker.map((k) => (
+      <a class="mm-church" href={`/kirker/${k.id}`}>
+        <span class="dot" style={`background:${k.data.farve}`}></span>
+        <span><strong>{k.data.navn}</strong><span class="muted">{k.data.by}</span></span>
+      </a>
+    ))}
+    <span class="mm-label">Fælles</span>
+    {menu.map((m) => <a class="mm-item" href={m.href}>{m.label}</a>)}
+    <div class="mm-foot">
+      <span class="muted">{s.praest.titel} {s.praest.navn}</span>
+      <a href={tel(s.praest.telefon)}>{s.praest.telefon}</a>
+    </div>
+  </div>
+
+  <div class="church-bar">
+    <nav aria-label="Vælg kirke" class="wrap church-nav">
+      <span class="cb-label">Vælg kirke</span>
+      {kirker.map((k) => (
+        <a class="tab" href={`/kirker/${k.id}`} aria-current={aktuel === k.id ? 'page' : undefined} style={`--c:${k.data.farve}`}>
+          <span class="dot"></span>
+          <span class="tab-long">{k.data.kortnavn} · {k.data.by}</span>
+          <span class="tab-short">{k.data.by}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const panel = document.getElementById('mobilmenu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
+    if (panel) panel.hidden = !open;
+  });
+</script>
+
+<style>
+  .site-header { background: var(--card); border-bottom: 1px solid var(--border); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name { font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .brand-sub { font-size: 13px; color: var(--muted); }
+  .main-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+  .navlink { color: var(--ink); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; }
+  .navlink:hover, .navlink[aria-current] { background: var(--sand); color: var(--navy); }
+  .menu-btn { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 12px; border: 0; background: none; color: var(--navy); cursor: pointer; }
+  .menu-btn .i-close { display: none; }
+  .menu-btn[aria-expanded='true'] .i-open { display: none; }
+  .menu-btn[aria-expanded='true'] .i-close { display: block; }
+
+  .church-bar { background: var(--navy); }
+  .church-nav { display: flex; flex-wrap: wrap; align-items: center; }
+  .cb-label { color: #C9D2E0; font-size: 13px; padding: 14px 12px 14px 0; text-transform: uppercase; letter-spacing: .06em; }
+  .tab { color: #fff; text-decoration: none; padding: 14px 18px; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  .tab:hover { background: var(--navy-hover); color: #fff; }
+  .tab .dot { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--c) 55%, white); }
+  .tab[aria-current] { background: var(--ground); color: var(--navy); font-weight: 600; }
+  .tab[aria-current] .dot { background: var(--c); }
+  .tab-short { display: none; }
+
+  .mobile-menu { border-top: 1px solid var(--border); display: flex; flex-direction: column; }
+  .mobile-menu[hidden] { display: none; }
+  .mm-label { padding: 20px 20px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .mm-church, .mm-item { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 20px; color: var(--ink); text-decoration: none; border-top: 1px solid var(--border-soft); }
+  .mm-item { font-size: 18px; font-weight: 500; }
+  .mm-church > span:last-child { display: flex; flex-direction: column; }
+  .mm-church strong { font-size: 17px; }
+  .mm-church .muted { font-size: 14px; }
+  .mm-church:hover, .mm-item:hover { background: var(--sand-soft); color: var(--navy); }
+  .mm-church .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .mm-foot { padding: 16px 20px 24px; background: var(--ground); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .mm-foot a { font-size: 20px; font-weight: 600; color: var(--navy); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+
+  @media (max-width: 760px) {
+    .top { padding-top: 10px; padding-bottom: 10px; padding-right: 12px; flex-wrap: nowrap; }
+    .brand svg { width: 26px; height: 26px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub, .main-nav { display: none; }
+    .menu-btn { display: flex; }
+    .church-nav { padding: 0; flex-wrap: nowrap; }
+    .cb-label, .tab-long { display: none; }
+    .tab-short { display: inline; }
+    .tab { flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-height: 56px; padding: 6px 4px; font-size: 14px; font-weight: 600; }
+    .tab + .tab { border-left: 1px solid #2F4363; }
+    .tab .dot { width: 8px; height: 8px; }
+  }
+  @media (min-width: 761px) { .mobile-menu { display: none !important; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import { getKirker, getSettings } from '../lib/site';
+const kirker = await getKirker();
+const s = await getSettings();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    {kirker.map((k) => (
+      <div><a class="name" href={`/kirker/${k.id}`}>{k.data.navn}</a><br />{k.data.adresse}<br />{k.data.postnrBy}</div>
+    ))}
+    <div>
+      <strong class="name">Mere</strong><br />
+      <!-- TODO: egne sider for Links og apps / Downloads -->
+      <a href="/#tro">Links og apps</a> · <a href="/#tro">Downloads</a><br />
+      Webmaster: <a href={`mailto:${s.webmaster}`}>{s.webmaster}</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--sand); border-top: 1px solid var(--border-pill); }
+  .grid { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  .name { color: var(--navy); font-weight: 700; text-decoration: none; }
+  a.name:hover { text-decoration: underline; }
+</style>

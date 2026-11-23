@@ -1,0 +1,63 @@
+# Katolsk Vestsjælland – nyt website (handoff)
+
+Replacement for https://katolsk-vestsj.dk/ (currently One.com website builder).
+Three Catholic churches, one shared parish priest. Site language: Danish.
+
+## Decisions made so far
+- **Stack:** Astro (static output) + **Sveltia CMS** (Git-based, `/admin`) for non-technical editors.
+  WordPress was considered and rejected (plugin/security maintenance).
+- **Hosting:** Cloudflare Pages (or Netlify) building from GitHub; the domain stays at one.com (DNS only).
+  Plain static upload to one.com via SFTP is the fallback, but Sveltia's GitHub login works best with Cloudflare/Netlify.
+- **Calendar:** start with the Google Calendar agenda iframe (`mode=AGENDA&hl=da&wkst=2&showTitle=0&showPrint=0&showTabs=0&showCalendars=0`),
+  later replace with own list fetched from the Google Calendar feed, coloured per church.
+
+## Information architecture
+- Church switcher (3 tabs) visible at the top of every page — the core requirement: "easy to click a parish and find what you need".
+- Pages:
+  - `/` Forside: "Vælg din kirke" (3 cards) → messer i ugen → præst/kontakt + "Jeg vil gerne …" shortcuts → kalender → kirkeskat → vores tro. Keep it short; no intro filler text (user feedback).
+  - `/kirker/[slug]` one template for all three churches: hero, jump links, messetider, find vej (+ **parkering**, shown only if filled), menigheden, menighedsråd, aktiviteter, støt (MobilePay/bank), historie (collapsible), kalender + billeder.
+  - `/kirkelige-handlinger` shared (dåb, kommunion, firmelse, skriftemål, konversion, vielse, syges salvelse, begravelse, messe for afdøde, attester).
+  - `/aktiviteter` shared, filterable by church.
+  - Still to make: Vores tro (sakramenter, bønner, messens liturgi, katolsk praksis), Kirkeskat, Links og apps, Downloads, Nyheder/Sogneblad, Referater.
+
+## Design tokens (from the approved mockups in `design/`)
+- Fonts: Source Serif 4 (headings), Inter (body).
+- Ground `#FBF8F2`, cards `#FFFFFF`, borders `#E6DFD3`, ink `#1E2733`, navy `#1B2B44`, muted `#5B6472`, gold accent text `#8A6420`.
+- Church colours: Vor Frue/Slagelse `#2C5A8C`, Skt. Elisabeth/Holbæk `#8E3A4C`, Skt. Mariæ/Kalundborg `#2F6B57`.
+- Touch targets ≥ 44px. Mobile: segmented 3-church bar under header, hamburger menu, collapsible sections on church pages, quick actions (Messer / Find vej / Ring).
+- `design/*.dc.html` are mockups from a design canvas (they reference a canvas runtime `support.js`, so open them as reference markup, not as working pages).
+
+## Content
+- `content-source/` = the user's Obsidian export of the old site (source of truth for text).
+- Plan: `src/content/kirker/{slagelse,holbaek,kalundborg}.md` with frontmatter
+  (navn, by, adresse, farve, messer[{dag,tid,tekst}], parkering?, mobilepay?, bank?, raad[{rolle,navn,telefon?,email?}]) and the history as body.
+  Shared settings (priest contact etc.) in `src/content/indstillinger.yml` (Sveltia file collection).
+- Mirror the schema in `src/content.config.ts` (Zod) and `public/admin/config.yml` (Sveltia). Hide `farve`/`by` from editors. `create: false` for churches.
+
+## Open questions / content issues to confirm with the parish
+- Which church wants parking info, and the text for it.
+- Kalundborg formand spelled both "Hakizimana" and "Hakizamana".
+- Kalundborg election date "3. april 202" (year missing).
+- No MobilePay number for Skt. Mariæ.
+- Kirkeskat text says "for 2014"; gift amounts (200 kr. dåb / 1.000 kr. bryllup / 1.000–1.500 kr. begravelse / 100 kr. messestipendium) may be outdated.
+- Undervisning plan labelled 2022/23 but contains 2024 dates.
+- Typo "vedtsjællandske" → "vestsjællandske".
+- Photos: reuse images from the current site (URLs are in the Obsidian notes).
+
+## Status (2026-11-23)
+Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/aktiviteter` (filter via `?kirke=holbaek`), Sveltia admin at `/admin`.
+- Content: `src/content/{kirker,aktiviteter,handlinger}/*.md` + `src/content/indstillinger.yml` (top-level key `site`). Schema in `src/content.config.ts` mirrors `public/admin/config.yml`.
+- Church history = markdown body; each `## ` becomes a `<details>` (`historieHtml()` in `src/lib/site.ts`; Astro 7's default Markdown processor has no rehype plugins).
+- Sections with `data-mobile-closed` are open on desktop and collapsed on phones (inline script in `Base.astro`).
+- Photos downloaded from the old site into `public/billeder/` (drawings cropped of their wooden frame).
+- Fonts self-hosted via @fontsource (no Google Fonts requests).
+- Astro pinned to 7.4.1 because local Node is 22.23.1 (7.4.2+ needs >=22.23.4). Upgrade Node, then `npm i -E astro@latest`.
+- Open-question TODOs are YAML comments in the content files (`grep -rn TODO src`).
+
+- Calendar: 4 Google calendars (fælles + one per church). Front page shows all (14 days, colour per church); church page shows own + fælles (30 days).
+  Private iCal URLs are secrets in env vars `KALENDER_FAELLES|SLAGELSE|HOLBAEK|KALUNDBORG` (see `.env.example`), needed both at build and by the function.
+  `src/lib/kalender.ts` (ical.js parsing, RRULE/EXDATE/RECURRENCE-ID/CANCELLED) is used at build time for a static snapshot and by `functions/api/kalender.ts`
+  (Cloudflare Pages Function, edge-cached 15 min). The page script (`Kalender.astro`) refreshes from `/api/kalender`; on failure the snapshot stays.
+  `src/lib/kalender-vis.ts` renders the list and has no deps (shared by build + browser).
+
+Next: set GitHub repo in `public/admin/config.yml`, Cloudflare Pages + Sveltia auth, set the 4 calendar secrets, remaining pages (Vores tro, Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

@@ -1,0 +1,18 @@
+# Fælles indstillinger. Redigeres i /admin → "Indstillinger".
+site:
+  praest:
+    navn: P. Michal Bienkowski
+    titel: Sognepræst
+    telefon: 20 72 89 51
+    email: mb@katolsk-vestsj.dk
+    sikkerEmail: bienkowski@katolsk.dk
+    adresse: Frederiksgade 7, 4200 Slagelse
+    traeffes: Træffes tirsdag til søndag, ved behov også mandag. Aftal gerne møde på telefon eller e-mail først.
+    foto: /billeder/praest.jpg
+  kirkeskat:
+    # TODO (sognet): bekræft – kildeteksten er fra 2014.
+    tekst: Den katolske kirke i Danmark får ikke støtte fra staten. Af hver 1.000 kr. i kirkeskat går 600 kr. tilbage til din egen menighed. Bidraget giver fradrag på selvangivelsen.
+    tilmeldUrl: https://www.katolsk.dk/kirkeskat/
+  # TODO (sognet): bekræft beløbene – de kan være forældede.
+  gaver: "Kirkelige handlinger koster ikke noget i sig selv, men en gave anbefales, fx mindst 200 kr. ved dåb og 1.000 kr. ved bryllup."
+  webmaster: master@katolsk-vestsj.dk

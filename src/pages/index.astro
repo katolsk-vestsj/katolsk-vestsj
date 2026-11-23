@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import Kalender from '../components/Kalender.astro';
+import { getKirker, getSettings, groupMesser, ugeTabel, tel, tint } from '../lib/site';
+
+const kirker = await getKirker();
+const s = await getSettings();
+const uge = ugeTabel(kirker);
+
+// Weekend masses for the mobile list (Lørdag/Søndag, sorted by day then time)
+const weekend = kirker
+  .flatMap((k) => k.data.messer.filter((m) => m.dag === 'Lørdag' || m.dag === 'Søndag').map((m) => ({ ...m, k })))
+  .sort((a, b) => (a.dag === b.dag ? a.tid.localeCompare(b.tid) : a.dag === 'Lørdag' ? -1 : 1));
+
+const maanedlige = kirker.flatMap((k) =>
+  k.data.maanedlige.map((m) => `${m.hvornaar} kl. ${m.tid} i ${k.data.kortnavn}${m.kort ? ` (${m.kort})` : ''}`),
+);
+
+const vilGerne = [
+  ['have mit barn døbt', 'daab'],
+  ['Første Kommunion', 'kommunion'],
+  ['Firmelse', 'firmelse'],
+  ['gifte mig i kirken', 'vielse'],
+  ['gå til skrifte', 'skrifte'],
+  ['blive katolik', 'konversion'],
+  ['sygebesøg / syges salvelse', 'syge'],
+  ['planlægge en begravelse', 'begravelse'],
+  ['bestille en messe for en afdød', 'afdoede'],
+];
+
+// TODO: link to the Vores tro pages once they exist.
+const tro = [
+  ['Sakramenterne', 'Kirkens syv sakramenter'],
+  ['Bønner', 'Over 50 bønner som PDF'],
+  ['Messens liturgi', 'Messen trin for trin'],
+  ['Katolsk praksis', 'Helligdage, faste, tilflyttere'],
+];
+---
+<Base>
+  <section class="wrap kirker-sec" aria-labelledby="kirker">
+    <h1 id="kirker" class="serif">Vælg din kirke</h1>
+    <div class="kirke-grid">
+      {kirker.map((k) => {
+        const messer = groupMesser(k.data.messer);
+        return (
+          <a href={`/kirker/${k.id}`} class="kirke-card" style={`--c:${k.data.farve};--t:${tint(k.data.farve)}`}>
+            <div class="foto">{k.data.foto ? <img src={k.data.foto} alt="" loading="lazy" /> : <span>Foto</span>}</div>
+            <div class="body">
+              <span class="tag" style={`background:${k.data.farve}`}>{k.data.by.toUpperCase()}</span>
+              <span class="serif navn">{k.data.navn}</span>
+              <span class="muted adr">{k.data.adresse}, {k.data.postnrBy}</span>
+              <div class="messer">
+                {messer.slice(0, 3).map((m, i) => <span class={i > 0 ? 'more' : undefined}><strong>{m.label}</strong> {m.tekst}</span>)}
+              </div>
+              <span class="go">Gå til {k.data.kortnavn} →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="uge">
+    <div class="wrap section">
+      <div class="sec-head">
+        <div>
+          <h2 id="uge" class="h2" style="margin:0">Messer i ugen</h2>
+          <p class="muted" style="margin:8px 0 0">Ændringer står i kalenderen.</p>
+        </div>
+        <a class="btn btn-line desk" href="#kalender">Se kalenderen</a>
+      </div>
+
+      <!-- Mobile: weekend list -->
+      <ul class="weekend mob" aria-label="Messer i weekenden">
+        {weekend.map((m) => (
+          <li><span class="dot" style={`background:${m.k.data.farve}`}></span>
+            <span><strong>{m.dag.slice(0, 3)} {m.tid}</strong> · {m.k.data.by}<br /><span class="muted">{m.tekst}</span></span></li>
+        ))}
+      </ul>
+
+      <details class="uge-details" open data-mobile-closed>
+        <summary class="mob">Hverdagsmesser</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dag</th>{kirker.map((k) => <th>{k.data.kortnavn} · {k.data.by}</th>)}</tr></thead>
+            <tbody>
+              {uge.map((r) => (
+                <tr>
+                  <td><strong>{r.dag}</strong></td>
+                  {r.celler.map((c) =>
+                    c.length ? (
+                      <td>{c.map((m) => (r.dag === 'Søndag' || /søndagsmesse/i.test(m.tekst)) ? <strong>{m.tid} {m.tekst}</strong> : <span>{m.tid} {m.tekst}</span>)}</td>
+                    ) : (
+                      <td class="none">–</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {maanedlige.length > 0 && <p class="muted small">Månedlige messer: {maanedlige.join(' · ')}.</p>}
+    </div>
+  </section>
+
+  <section class="wrap section grid-2">
+    <div id="kontakt" class="card praest">
+      {s.praest.foto ? <img src={s.praest.foto} alt={s.praest.navn} class="praest-foto" width="140" height="175" /> : null}
+      <div class="praest-info">
+        <span class="eyebrow" style="margin:0">{s.praest.titel}</span>
+        <h2 class="serif" style="margin:0;font-size:26px">{s.praest.navn}</h2>
+        <p style="margin:0;color:var(--ink-2)">{s.praest.traeffes}</p>
+        <div class="btns">
+          <a class="btn btn-dark" href={tel(s.praest.telefon)}>Ring {s.praest.telefon}</a>
+          <a class="btn btn-line" href={`mailto:${s.praest.email}`}>Skriv en e-mail</a>
+        </div>
+        <span class="muted small" style="margin:4px 0 0">
+          {s.praest.sikkerEmail && <>Sikker e-mail: <a href={`mailto:${s.praest.sikkerEmail}`}>{s.praest.sikkerEmail}</a> · </>}{s.praest.adresse}
+        </span>
+      </div>
+    </div>
+    <div class="vil">
+      <h2 class="serif" style="margin:0;font-size:26px">Jeg vil gerne …</h2>
+      <div class="chips">
+        {vilGerne.map(([label, id]) => <a class="pill" href={`/kirkelige-handlinger#${id}`}>{label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="kalender" class="wrap" aria-labelledby="kal" style="padding-bottom:56px">
+    <h2 id="kal" class="h2">Kalender</h2>
+    <Kalender />
+  </section>
+
+  <section id="kirkeskat" class="skat">
+    <div class="wrap section skat-inner">
+      <div style="flex:1 1 520px">
+        <h2 class="serif" style="margin:0;font-size:30px;color:#fff">Din kirke har brug for dig</h2>
+        <p style="margin:12px 0 0;font-size:17px;color:#DCE3EE">{s.kirkeskat.tekst}</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-white" href={s.kirkeskat.tilmeldUrl}>Tilmeld dig kirkeskat</a>
+        <!-- TODO: /kirkeskat page -->
+        <a class="btn btn-ghost" href={s.kirkeskat.tilmeldUrl}>Læs mere</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tro" class="wrap section">
+    <h2 class="h2">Vores tro</h2>
+    <div class="tro-grid">
+      {tro.map(([t, d]) => (
+        <div class="tro-card"><strong class="serif">{t}</strong><span class="muted">{d}</span><span class="soon">Kommer snart</span></div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kirker-sec { padding-top: 48px; padding-bottom: 56px; }
+  h1 { font-size: 36px; margin: 0 0 24px; }
+  .kirke-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .kirke-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  .kirke-card:hover { border-color: var(--c); box-shadow: 0 4px 18px rgba(27,43,68,.08); color: var(--ink); }
+  .foto { height: 190px; background: var(--t); display: flex; align-items: center; justify-content: center; color: var(--c); overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tag { align-self: flex-start; }
+  .navn { font-size: 26px; font-weight: 700; color: var(--navy); }
+  .adr { font-size: 15px; }
+  .messer { margin-top: 6px; border-top: 1px solid var(--border-soft); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .go { margin-top: auto; padding-top: 14px; font-weight: 600; color: var(--c); }
+
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+  table { min-width: 640px; }
+  td span, td strong { display: block; }
+  .small { font-size: 14px; margin: 14px 0 0; }
+  .mob { display: none !important; }
+  .weekend { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .weekend li { display: flex; gap: 12px; align-items: flex-start; background: var(--ground); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .weekend .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; flex: none; }
+  .uge-details > summary { cursor: pointer; font-weight: 600; color: var(--navy); min-height: 48px; align-items: center; gap: 8px; list-style: none; }
+  .uge-details > summary::-webkit-details-marker { display: none; }
+  .uge-details > summary::before { content: '+'; color: var(--gold); width: 14px; }
+  .uge-details[open] > summary::before { content: '–'; }
+
+  .praest { display: flex; flex-wrap: wrap; gap: 24px; }
+  .praest-foto { width: 140px; height: 175px; object-fit: cover; border-radius: 12px; }
+  .praest-info { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .vil { display: flex; flex-direction: column; gap: 16px; }
+
+  .skat { background: var(--navy); color: #fff; }
+  .skat-inner { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .skat-inner p { line-height: 1.6; }
+
+  .tro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .tro-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .tro-card strong { font-size: 20px; color: var(--navy); }
+  .tro-card .muted { font-size: 15px; }
+  .soon { font-size: 12px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-top: 4px; }
+
+  @media (min-width: 761px) {
+    .uge-details > summary { display: none; }
+  }
+  @media (max-width: 760px) {
+    .desk { display: none; }
+    .mob { display: flex !important; }
+    .kirker-sec { padding-top: 24px; padding-bottom: 32px; }
+    h1 { font-size: 28px; margin-bottom: 16px; }
+    .kirke-grid { gap: 12px; grid-template-columns: 1fr; }
+    .kirke-card { flex-direction: row; }
+    .foto { width: 96px; height: auto; min-height: 112px; flex: none; }
+    .body { padding: 14px 16px; gap: 4px; }
+    .navn { font-size: 20px; }
+    .adr, .messer .more, .go { display: none; }
+    .messer { border: 0; padding: 0; margin: 0; font-size: 14px; }
+    .praest-foto { width: 88px; height: 110px; }
+  }
+</style>

@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Kalender from '../../components/Kalender.astro';
+import { getKirker, getSettings, groupMesser, historieHtml, mapsUrl, md, tel, tint } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const kirker = await getKirker();
+  return kirker.map((k) => ({ params: { slug: k.id }, props: { kirke: k } }));
+}
+
+const { kirke } = Astro.props;
+const d = kirke.data;
+const s = await getSettings();
+const historie = historieHtml(kirke.rendered?.html);
+const messer = groupMesser(d.messer);
+const messerLang = groupMesser(d.messer, true);
+const aktiviteter = (await getCollection('aktiviteter'))
+  .filter((a) => a.data.kirker.includes(kirke.id as any))
+  .sort((a, b) => a.data.orden - b.data.orden);
+const adresse = `${d.adresse}, ${d.postnrBy}`;
+const harStoet = d.mobilepay || d.bank;
+
+const jumps = [
+  ['messetider', 'Messetider'],
+  ['vej', 'Find vej'],
+  ['menigheden', 'Menigheden'],
+  ['raad', 'Menighedsråd'],
+  ['aktiviteter', 'Aktiviteter'],
+  ...(harStoet ? [['stoet', 'Støt menigheden']] : []),
+  ['historie', 'Kirkens historie'],
+  ['kalender', 'Kalender og billeder'],
+];
+const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+---
+<Base title={d.navn} description={`${d.navn}, ${adresse}. Messetider, vejvisning, menighed og kontakt.`} aktuel={kirke.id} accent={d.farve}>
+  <section class="hero" style={`--c:${d.farve}`}>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">{d.betegnelse} · {d.by}</p>
+        <h1 class="serif">{d.navn}</h1>
+        <p class="hero-adr">{adresse}{d.beliggenhed && <span class="desk-inline"> · {d.beliggenhed}</span>}</p>
+        <div class="hero-btns desk-flex">
+          <a class="btn btn-white" href="#messetider">Messetider</a>
+          <a class="btn btn-ghost" href="#vej">Find vej</a>
+        </div>
+      </div>
+      <div class="hero-foto">{d.foto ? <img src={d.foto} alt={`Tegning af ${d.navn}`} /> : <span>Foto af kirken</span>}</div>
+    </div>
+  </section>
+
+  <nav aria-label="Genveje" class="quick mob-flex wrap">
+    <a class="act" href="#messetider"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Messer</a>
+    <a class="act" href="#vej"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find vej</a>
+    <a class="act" href={tel(s.praest.telefon)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ring</a>
+  </nav>
+
+  <nav aria-label="På denne side" class="wrap jumps chips desk-flex">
+    {jumps.map(([id, label]) => <a class="jump" href={`#${id}`}>{label}</a>)}
+  </nav>
+
+  <section class="wrap grid-2 top-cards">
+    <div id="messetider" class="card" style="flex-basis:520px">
+      <h2 class="h2">Messetider</h2>
+      {messer.map((m, i) => (
+        <div class="row"><strong><span class="desk-inline">{m.label}</span><span class="mob-inline">{messerLang[i].label}</span></strong><span>{m.tekst}</span></div>
+      ))}
+      {d.maanedlige.map((m) => (
+        <div class="row"><strong>{m.hvornaar} {m.tid}</strong><span>{m.tekst}</span></div>
+      ))}
+      {d.messeNoter.length > 0 && <ul class="noter">{d.messeNoter.map((n) => <li>{n}</li>)}</ul>}
+      <p class="muted small">Ændringer står i <a href="#kalender">kalenderen</a>.</p>
+    </div>
+
+    <div id="vej" class="card vej" style="flex-basis:380px">
+      <h2 class="h2" style="margin:0">Find vej</h2>
+      <iframe class="kort" title={`Kort over ${adresse}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src={`https://maps.google.com/maps?q=${encodeURIComponent(adresse)}&z=15&output=embed`}></iframe>
+      <p style="margin:0"><strong>{adresse}</strong>{d.findVej && <><br /><span class="vejtekst">{d.findVej}</span></>}</p>
+      {d.parkering?.trim() && (
+        <div class="parkering"><strong>Parkering</strong><span class="muted">{d.parkering}</span></div>
+      )}
+      <a class="btn btn-dark" style="align-self:flex-start" href={mapsUrl(kirke)}>Åbn i Google Maps</a>
+    </div>
+  </section>
+
+  {harStoet && (
+    <section id="stoet" class="wrap stoet-wrap">
+      <div class="stoet">
+        <div class="stoet-text">
+          <h2 class="serif">Støt {d.kortnavn} menighed</h2>
+          <p>Gaver og kirkeskat holder kirken åben, opvarmet og vedligeholdt.</p>
+        </div>
+        <div class="stoet-nr">
+          {d.mobilepay && <div><span class="lbl">MobilePay</span><strong>{d.mobilepay}</strong></div>}
+          {d.bank && <div><span class="lbl">{d.bank.navn}</span><strong>{d.bank.konto}</strong></div>}
+        </div>
+        <a class="btn btn-white desk-flex" href={s.kirkeskat.tilmeldUrl}>Tilmeld kirkeskat</a>
+      </div>
+    </section>
+  )}
+
+  <div class="band menighed-band">
+    <details id="menigheden" class="sec wrap narrow" open data-mobile-closed>
+      <summary><h2 class="h2">Menigheden i {d.by}</h2><Fragment set:html={chevron} /></summary>
+      <div class="prose sec-body">
+        <Fragment set:html={md(d.menigheden)} />
+        {d.facebook && <p><a href={d.facebook}>Følg menigheden på Facebook</a></p>}
+      </div>
+    </details>
+  </div>
+
+  <section class="wrap grid-2 section">
+    <details id="raad" class="sec card" open data-mobile-closed>
+      <summary><h2 class="h2">Menighedsråd</h2><Fragment set:html={chevron} /></summary>
+      <div class="sec-body">
+        {d.raadIntro && <p class="muted" style="margin:0 0 12px;font-size:15px">{d.raadIntro}</p>}
+        {d.raad.map((r) => (
+          <div class="row"><strong>{r.rolle}</strong><span>{r.navn}
+            {(r.email || r.telefon) && <><br />{r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}{r.email && r.telefon && ' · '}{r.telefon && <a href={tel(r.telefon)}>{r.telefon}</a>}</>}
+          </span></div>
+        ))}
+        <!-- TODO: /referater -->
+      </div>
+    </details>
+
+    <details id="aktiviteter" class="sec card" open data-mobile-closed>
+      <summary><h2 class="h2">Aktiviteter i {d.by}</h2><Fragment set:html={chevron} /></summary>
+      <div class="sec-body">
+        {aktiviteter.map((a) => (
+          <div class="row"><strong>{a.data.titel.replace('Undervisning for børn og unge', 'Børn og unge')}</strong><span>{a.data.hvornaar}. {a.data.tekst}</span></div>
+        ))}
+        <a href={`/aktiviteter?kirke=${kirke.id}`} class="more-link">Alle aktiviteter →</a>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap narrow" style="padding-bottom:56px">
+    <details id="historie" class="sec" open data-mobile-closed>
+      <summary><h2 class="h2">Kirkens historie og kunst</h2><Fragment set:html={chevron} /></summary>
+      <div class="prose sec-body"><Fragment set:html={historie} /></div>
+    </details>
+  </section>
+
+  <section class="wrap" style="padding-bottom:64px">
+    <details id="kalender" class="sec" open data-mobile-closed>
+      <summary><h2 class="h2">Kalender og billeder</h2><Fragment set:html={chevron} /></summary>
+      <div class="sec-body kal-grid">
+        <div class="kal-col"><Kalender kirke={kirke.id} dage={30} /></div>
+        {d.billeder.length > 0 && (
+          <div class="galleri">
+            {d.billeder.map((b) => <a href={b.src}><img src={b.src} alt={b.alt} loading="lazy" style={`background:${tint(d.farve)}`} /></a>)}
+          </div>
+        )}
+      </div>
+    </details>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--c); color: #fff; }
+  .hero-inner { padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .hero-text { flex: 1 1 480px; }
+  .hero-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+  .hero h1 { margin: 0; font-size: 50px; line-height: 1.08; color: #fff; }
+  .hero-adr { margin: 14px 0 0; font-size: 18px; color: rgba(255,255,255,.9); }
+  .hero-btns { flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero-foto { flex: 0 1 380px; height: 260px; border-radius: 16px; background: rgba(255,255,255,.14); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-foto img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .hero-foto:has(img) { background: #fff; }
+
+  .jumps { padding-top: 20px; padding-bottom: 20px; }
+  .top-cards { padding-bottom: 40px; }
+  .noter { margin: 18px 0 0; padding-left: 20px; color: var(--ink-2); line-height: 1.7; font-size: 15px; }
+  .small { font-size: 14px; margin: 12px 0 0; }
+  .vej { display: flex; flex-direction: column; gap: 14px; }
+  .kort { width: 100%; height: 200px; border: 0; border-radius: 12px; background: var(--t, #E3EAF2); }
+  .vejtekst { font-size: 15px; color: var(--ink-2); }
+  .parkering { background: var(--sand-soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+  .stoet-wrap { padding-bottom: 56px; }
+  .stoet { background: var(--navy); color: #fff; border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .stoet-text { flex: 1 1 360px; }
+  .stoet-text h2 { margin: 0; font-size: 26px; color: #fff; }
+  .stoet-text p { margin: 10px 0 0; color: #DCE3EE; }
+  .stoet-nr { display: flex; flex-wrap: wrap; gap: 28px; }
+  .stoet-nr .lbl { display: block; color: #C9D2E0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .stoet-nr strong { font-size: 22px; }
+
+  .menighed-band .sec { padding-top: 56px; padding-bottom: 56px; }
+  .more-link { display: inline-block; margin-top: 12px; font-weight: 600; }
+
+  /* Collapsible sections: plain headings on desktop, accordions on phones */
+  .sec > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .sec > summary::-webkit-details-marker { display: none; }
+  .sec > summary :global(svg) { display: none; }
+
+  .kal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .galleri { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; align-content: start; }
+  .galleri img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+
+  .mob-flex, .mob-inline { display: none; }
+  .desk-flex { display: flex; }
+
+  @media (min-width: 761px) {
+    .sec > summary { pointer-events: none; cursor: default; }
+  }
+  @media (max-width: 760px) {
+    .desk-flex, .desk-inline { display: none; }
+    .mob-flex { display: flex; }
+    .mob-inline { display: inline; }
+    .hero-inner { padding-top: 24px; padding-bottom: 52px; gap: 14px; }
+    .hero h1 { font-size: 34px; }
+    .hero-adr { font-size: 16px; margin-top: 6px; }
+    .hero-foto { flex: 1 1 100%; height: 170px; }
+    .quick { gap: 10px; margin-top: -36px; position: relative; }
+    .act { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 72px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .act:hover { border-color: var(--accent); color: var(--accent); }
+    .top-cards { padding-top: 16px; padding-bottom: 16px; gap: 16px; }
+    .top-cards > * { flex-basis: 100% !important; }
+    .kort { height: 150px; }
+    .vej .btn { align-self: stretch !important; min-height: 48px; }
+    .stoet-wrap { padding-bottom: 16px; }
+    .stoet { padding: 18px 16px; gap: 12px; justify-content: space-between; }
+    .stoet-text { display: none; }
+    .stoet-nr { width: 100%; justify-content: space-between; gap: 12px; }
+    .stoet-nr strong { font-size: 20px; }
+
+    /* Accordions */
+    .menighed-band { background: none; border: 0; }
+    .menighed-band .sec { padding: 0; margin: 0 var(--gutter) 16px; }
+    .sec { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 0 !important; overflow: hidden; }
+    .sec > summary { cursor: pointer; min-height: 56px; padding: 0 16px; }
+    .sec > summary .h2 { margin: 0; font-size: 19px; }
+    .sec > summary :global(svg) { display: block; flex: none; transition: transform .15s; }
+    .sec[open] > summary :global(svg) { transform: rotate(180deg); }
+    .sec-body { padding: 0 16px 16px; }
+    section.grid-2.section { padding-top: 0; padding-bottom: 16px; gap: 16px; }
+    section.grid-2.section > * { flex-basis: 100%; }
+    section.wrap.narrow, section.wrap:has(#kalender) { padding-bottom: 16px !important; }
+    .kal-grid { grid-template-columns: 1fr; }
+  }
+</style>

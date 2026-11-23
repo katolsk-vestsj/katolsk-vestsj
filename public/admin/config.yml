@@ -1,0 +1,170 @@
+# Sveltia CMS – keep in sync with src/content.config.ts
+backend:
+  name: github
+  repo: OWNER/katolsk-vestsj # TODO: set to the real GitHub repo
+  branch: main
+  commit_messages:
+    create: "Opret {{collection}} “{{slug}}”"
+    update: "Opdatér {{collection}} “{{slug}}”"
+    delete: "Slet {{collection}} “{{slug}}”"
+
+locale: da
+site_url: https://katolsk-vestsj.dk
+display_url: https://katolsk-vestsj.dk
+media_folder: public/billeder
+public_folder: /billeder
+
+collections:
+  - name: kirker
+    label: Kirker
+    label_singular: Kirke
+    folder: src/content/kirker
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: navn
+    summary: "{{navn}} – {{by}}"
+    sortable_fields: [orden]
+    fields:
+      - { name: navn, label: Kirkens navn, widget: string }
+      - { name: kortnavn, label: Kort navn, widget: string, hint: "Fx “Vor Frue”" }
+      - { name: by, widget: hidden }
+      - { name: farve, widget: hidden }
+      - { name: orden, widget: hidden }
+      - { name: betegnelse, label: Betegnelse, widget: string, default: Kirke, hint: "Fx “Sognekirke”" }
+      - { name: adresse, label: Adresse, widget: string }
+      - { name: postnrBy, label: Postnr. og by, widget: string }
+      - { name: beliggenhed, label: Beliggenhed (kort), widget: string, required: false }
+      - { name: foto, label: Foto af kirken, widget: image, required: false }
+      - name: messer
+        label: Faste ugentlige messer
+        label_singular: Messe
+        widget: list
+        summary: "{{dag}} {{tid}} – {{tekst}}"
+        fields:
+          - { name: dag, label: Dag, widget: select, options: [Mandag, Tirsdag, Onsdag, Torsdag, Fredag, Lørdag, Søndag] }
+          - { name: tid, label: Tid, widget: string, pattern: ['^\d{2}:\d{2}$', 'Skriv tiden som TT:MM, fx 10:00'] }
+          - { name: tekst, label: Beskrivelse, widget: string }
+      - name: maanedlige
+        label: Månedlige messer
+        label_singular: Månedlig messe
+        widget: list
+        required: false
+        summary: "{{hvornaar}} {{tid}}"
+        fields:
+          - { name: hvornaar, label: Hvornår, widget: string, hint: "Fx “1. lørdag”" }
+          - { name: tid, label: Tid, widget: string, pattern: ['^\d{2}:\d{2}$', 'Skriv tiden som TT:MM, fx 10:00'] }
+          - { name: tekst, label: Beskrivelse, widget: string }
+          - { name: kort, label: Kort beskrivelse (forsiden), widget: string, required: false }
+      - { name: messeNoter, label: Noter til messetider, widget: list, required: false, field: { name: note, label: Note, widget: string } }
+      - { name: findVej, label: Find vej – tekst, widget: text, required: false }
+      - { name: parkering, label: Parkering, widget: text, required: false, hint: "Lad feltet stå tomt, hvis parkering ikke skal vises." }
+      - { name: menigheden, label: Om menigheden, widget: text, hint: "Tom linje = nyt afsnit. Link: [tekst](https://…)" }
+      - { name: facebook, label: Facebook-side, widget: string, required: false }
+      - { name: mobilepay, label: MobilePay-nummer, widget: string, required: false }
+      - name: bank
+        label: Bankkonto
+        widget: object
+        required: false
+        fields:
+          - { name: navn, label: Bank, widget: string }
+          - { name: konto, label: Reg.nr. og konto, widget: string }
+      - { name: raadIntro, label: Menighedsråd – indledning, widget: string, required: false }
+      - name: raad
+        label: Menighedsråd
+        label_singular: Medlem
+        widget: list
+        summary: "{{rolle}}: {{navn}}"
+        fields:
+          - { name: rolle, label: Rolle, widget: string }
+          - { name: navn, label: Navn(e), widget: string }
+          - { name: telefon, label: Telefon, widget: string, required: false }
+          - { name: email, label: E-mail, widget: string, required: false }
+      - name: billeder
+        label: Billeder
+        label_singular: Billede
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Billede, widget: image }
+          - { name: alt, label: Beskrivelse (for skærmlæsere), widget: string }
+      - { name: body, label: Kirkens historie, widget: markdown, hint: "Hver overskrift (##) bliver en sektion, man kan folde ud." }
+
+  - name: aktiviteter
+    label: Aktiviteter
+    label_singular: Aktivitet
+    folder: src/content/aktiviteter
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{titel}}"
+    identifier_field: titel
+    summary: "{{titel}} ({{kirker}})"
+    sortable_fields: [orden, titel]
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - name: kirker
+        label: Kirker
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Slagelse, value: slagelse }
+          - { label: Holbæk, value: holbaek }
+          - { label: Kalundborg, value: kalundborg }
+      - { name: hvornaar, label: Hvornår, widget: string }
+      - { name: tekst, label: Beskrivelse, widget: text }
+      - { name: kontakt, label: Kontakt, widget: string, required: false }
+      - { name: orden, label: Rækkefølge, widget: number, value_type: int, default: 100, hint: Lavere tal vises først }
+
+  - name: handlinger
+    label: Kirkelige handlinger
+    label_singular: Kirkelig handling
+    folder: src/content/handlinger
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: titel
+    sortable_fields: [orden]
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: menu, label: Kort navn (genvejsknap), widget: string }
+      - { name: noegle, label: Det vigtigste på én linje, widget: string }
+      - { name: ingress, label: Kort tekst, widget: text }
+      - { name: merTitel, label: Overskrift på “læs mere”, widget: string, required: false }
+      - { name: orden, label: Rækkefølge, widget: number, value_type: int }
+      - { name: body, label: Læs mere (valgfri), widget: markdown, required: false }
+
+  - name: indstillinger
+    label: Indstillinger
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Fælles indstillinger
+        file: src/content/indstillinger.yml
+        fields:
+          - name: site
+            label: Indstillinger
+            widget: object
+            fields:
+              - name: praest
+                label: Sognepræst
+                widget: object
+                fields:
+                  - { name: navn, label: Navn, widget: string }
+                  - { name: titel, label: Titel, widget: string }
+                  - { name: telefon, label: Telefon, widget: string }
+                  - { name: email, label: E-mail, widget: string }
+                  - { name: sikkerEmail, label: Sikker e-mail, widget: string, required: false }
+                  - { name: adresse, label: Adresse, widget: string }
+                  - { name: traeffes, label: Træffes, widget: text }
+                  - { name: foto, label: Foto, widget: image, required: false }
+              - name: kirkeskat
+                label: Kirkeskat
+                widget: object
+                fields:
+                  - { name: tekst, label: Tekst på forsiden, widget: text }
+                  - { name: tilmeldUrl, label: Link til tilmelding, widget: string }
+              - { name: gaver, label: Om gaver (kirkelige handlinger), widget: text }
+              - { name: webmaster, label: Webmaster e-mail, widget: string }
