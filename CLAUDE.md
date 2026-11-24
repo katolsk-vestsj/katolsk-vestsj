@@ -99,4 +99,6 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - All PDFs in public/ were resampled once (2026-11-24) to 150 ppi colour/grey, 300 ppi mono (Ghostscript; 47.7 -> 34.9 MB). No script in the repo.
 - Main menu label for /sogneblade-og-referater is just "Sogneblade" so the menu fits on one line at 1024px.
 
+- File links (pdf/doc/xls/ppt/odt) get `target="_blank" rel="noopener"` in a build:done step in astro.config.mjs (all pages, incl. CMS markdown; not in `npm run dev`).
+
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

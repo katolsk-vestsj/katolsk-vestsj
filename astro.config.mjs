@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
-import { readdirSync, rmSync, existsSync } from 'node:fs';
+import { readdirSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { manglendeThumbs } from './scripts/billeder-lib.mjs';
 import { referatFiler, REFERAT_AAR } from './scripts/referater-lib.mjs';
@@ -40,8 +40,32 @@ const udloebneReferater = {
   },
 };
 
+/** Links to files (PDF, Word …) open in a new tab – in every built page, also links written in the CMS. */
+const FIL = /\.(pdf|docx?|xlsx?|pptx?|odt)(?:[?#][^"]*)?$/i;
+const filerINyFane = {
+  name: 'filer-i-ny-fane',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      let antal = 0;
+      for (const f of readdirSync(fileURLToPath(dir), { recursive: true, withFileTypes: true })) {
+        if (!f.isFile() || !f.name.endsWith('.html')) continue;
+        const fuld = path.join(f.parentPath ?? f.path, f.name);
+        const html = readFileSync(fuld, 'utf8');
+        const ny = html.replace(/<a\s[^>]*>/gi, (tag) => {
+          const href = tag.match(/\shref="([^"]*)"/i)?.[1];
+          if (!href || !FIL.test(href) || /\starget=/i.test(tag)) return tag;
+          antal++;
+          return tag.replace(/^<a\s/i, '<a target="_blank" rel="noopener" ');
+        });
+        if (ny !== html) writeFileSync(fuld, ny);
+      }
+      if (antal) logger.info(`${antal} fil-links åbner i ny fane`);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://katolsk-vestsj.dk',
   trailingSlash: 'ignore',
-  integrations: [smaaUdgaver, udloebneReferater],
+  integrations: [smaaUdgaver, udloebneReferater, filerINyFane],
 });
