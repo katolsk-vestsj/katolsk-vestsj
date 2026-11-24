@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Kalender from '../../components/Kalender.astro';
 import Lysboks from '../../components/Lysboks.astro';
 import { getGalleri } from '../../lib/galleri';
+import { getReferater } from '../../lib/arkiv';
 import { getKirker, getSettings, groupMesser, foldSektioner, mapsUrl, md, tel, tint } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { kirke } = Astro.props;
 const galleri = await getGalleri(kirke.id, kirke.data.navn);
+const harReferater = (await getReferater(kirke.id)).length > 0;
 const d = kirke.data;
 const s = await getSettings();
 const historie = foldSektioner(kirke.rendered?.html);
@@ -123,7 +125,7 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
             {(r.email || r.telefon) && <><br />{r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}{r.email && r.telefon && ' · '}{r.telefon && <a href={tel(r.telefon)}>{r.telefon}</a>}</>}
           </span></div>
         ))}
-        <!-- TODO: /referater -->
+        {harReferater && <a href={`/sogneblade-og-referater#referater-${kirke.id}`} class="more-link">Referater fra menighedsrådet →</a>}
       </div>
     </details>
 

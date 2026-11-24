@@ -1,0 +1,60 @@
+# Referater fra menighedsrådet – Skt. Elisabeth Kirke, Holbæk. Redigeres i /admin.
+# dato bruges til sortering og til at skjule referater, der er mere end 4 år gamle (de vises ikke og udgives ikke).
+referater:
+  - titel: "Menighedsrådsmøde 01.08."
+    dato: 2026-08-01
+    fil: /dokumenter/referater/holbaek/2026-08-01-menighedsraadsmoede.pdf
+  - titel: "Konstituerende møde 21.03."
+    dato: 2026-03-21
+    fil: /dokumenter/referater/holbaek/2026-03-21-konstituerende-moede.pdf
+  - titel: "Resumé af regnskab for 2025 og budget for 2026"
+    dato: 2026-02-21
+    fil: /dokumenter/referater/holbaek/2026-12-31-resume-af-regnskab-for.pdf
+  - titel: "Menighedsrådsmøde 21.02."
+    dato: 2026-02-21
+    fil: /dokumenter/referater/holbaek/2026-02-21-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 18.10."
+    dato: 2025-10-18
+    fil: /dokumenter/referater/holbaek/2025-10-18-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 09.08."
+    dato: 2025-08-09
+    fil: /dokumenter/referater/holbaek/2025-08-09-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 10.05."
+    dato: 2025-05-10
+    fil: /dokumenter/referater/holbaek/2025-05-10-menighedsraadsmoede.pdf
+  - titel: "Resumé af regnskab for 2024 og budget for 2025"
+    dato: 2025-01-18
+    fil: /dokumenter/referater/holbaek/2025-12-31-resume-af-regnskab-for.pdf
+  - titel: "Menighedsrådsmøde 18.01."
+    dato: 2025-01-18
+    fil: /dokumenter/referater/holbaek/2025-01-18-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 23.11."
+    dato: 2024-11-23
+    fil: /dokumenter/referater/holbaek/2024-11-23-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 17.08."
+    dato: 2024-08-17
+    fil: /dokumenter/referater/holbaek/2024-08-17-menighedsraadsmoede.pdf
+  - titel: "Resumé af regnskab for 2023"
+    dato: 2024-04-13
+    fil: /dokumenter/referater/holbaek/2024-12-31-resume-af-regnskab-for.pdf
+  - titel: "Menighedsrådsmøde 13.04."
+    dato: 2024-04-13
+    fil: /dokumenter/referater/holbaek/2024-04-13-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 20.01."
+    dato: 2024-01-20
+    fil: /dokumenter/referater/holbaek/2024-01-20-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 11.11."
+    dato: 2023-11-11
+    fil: /dokumenter/referater/holbaek/2023-11-11-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 12.08."
+    dato: 2023-08-12
+    fil: /dokumenter/referater/holbaek/2023-08-12-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 06.05."
+    dato: 2023-05-06
+    fil: /dokumenter/referater/holbaek/2023-05-06-menighedsraadsmoede.pdf
+  - titel: "Resumé af regnskab for 2022"
+    dato: 2023-01-14
+    fil: /dokumenter/referater/holbaek/2023-12-31-resume-af-regnskab-for.pdf
+  - titel: "Menighedsrådsmøde 14.01."
+    dato: 2023-01-14
+    fil: /dokumenter/referater/holbaek/2023-01-14-menighedsraadsmoede.pdf

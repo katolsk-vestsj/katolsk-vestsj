@@ -229,6 +229,130 @@ collections:
               - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
               - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
 
+  - name: referater
+    label: Referater
+    editor: { preview: false }
+    files:
+      - name: slagelse
+        label: "Vor Frue · Slagelse"
+        file: src/content/referater/slagelse.yml
+        fields:
+          - name: referater
+            label: Referater
+            label_singular: Referat
+            widget: list
+            summary: "{{dato}} · {{titel}}"
+            hint: "Referater ældre end 4 år vises ikke og udgives ikke længere – de kan slettes fra listen."
+            fields:
+              - { name: titel, label: "Titel (fx Menighedsrådsmøde 22. september)", widget: string }
+              - { name: dato, label: Mødedato, widget: datetime, format: YYYY-MM-DD, time_format: false }
+              - { name: fil, label: "Referat (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/referater/slagelse, public_folder: /dokumenter/referater/slagelse }
+      - name: holbaek
+        label: "Skt. Elisabeth · Holbæk"
+        file: src/content/referater/holbaek.yml
+        fields:
+          - name: referater
+            label: Referater
+            label_singular: Referat
+            widget: list
+            summary: "{{dato}} · {{titel}}"
+            hint: "Referater ældre end 4 år vises ikke og udgives ikke længere – de kan slettes fra listen."
+            fields:
+              - { name: titel, label: "Titel (fx Menighedsrådsmøde 22. september)", widget: string }
+              - { name: dato, label: Mødedato, widget: datetime, format: YYYY-MM-DD, time_format: false }
+              - { name: fil, label: "Referat (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/referater/holbaek, public_folder: /dokumenter/referater/holbaek }
+      - name: kalundborg
+        label: "Skt. Mariæ · Kalundborg"
+        file: src/content/referater/kalundborg.yml
+        fields:
+          - name: referater
+            label: Referater
+            label_singular: Referat
+            widget: list
+            summary: "{{dato}} · {{titel}}"
+            hint: "Referater ældre end 4 år vises ikke og udgives ikke længere – de kan slettes fra listen."
+            fields:
+              - { name: titel, label: "Titel (fx Menighedsrådsmøde 22. september)", widget: string }
+              - { name: dato, label: Mødedato, widget: datetime, format: YYYY-MM-DD, time_format: false }
+              - { name: fil, label: "Referat (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/referater/kalundborg, public_folder: /dokumenter/referater/kalundborg }
+
+  - name: sogneblade
+    label: Sogneblade
+    editor: { preview: false }
+    files:
+      - name: slagelse
+        label: "Vor Frue · Slagelse"
+        file: src/content/sogneblade/slagelse.yml
+        fields:
+          - name: sogneblade
+            label: Sogneblade
+            label_singular: Sogneblad
+            widget: list
+            summary: "{{aar}} · {{titel}}"
+            hint: "Nyeste blad øverst."
+            fields:
+              - { name: titel, label: "Titel (fx Advent, Sommer, December)", widget: string }
+              - { name: aar, label: År, widget: string, pattern: ['^\d{4}$', 'Skriv årstallet, fx 2026'] }
+              - { name: fil, label: "Sogneblad (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/sogneblade/slagelse, public_folder: /dokumenter/sogneblade/slagelse }
+          - name: filer
+            label: Andre filer
+            label_singular: Fil
+            widget: list
+            required: false
+            summary: "{{titel}}"
+            hint: "Valgfrit. Vises under menighedens sogneblade – skjules, når listen er tom."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: fil, label: Fil, widget: file, media_folder: /public/dokumenter/filer/slagelse, public_folder: /dokumenter/filer/slagelse }
+      - name: holbaek
+        label: "Skt. Elisabeth · Holbæk"
+        file: src/content/sogneblade/holbaek.yml
+        fields:
+          - name: sogneblade
+            label: Sogneblade
+            label_singular: Sogneblad
+            widget: list
+            summary: "{{aar}} · {{titel}}"
+            hint: "Nyeste blad øverst."
+            fields:
+              - { name: titel, label: "Titel (fx Advent, Sommer, December)", widget: string }
+              - { name: aar, label: År, widget: string, pattern: ['^\d{4}$', 'Skriv årstallet, fx 2026'] }
+              - { name: fil, label: "Sogneblad (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/sogneblade/holbaek, public_folder: /dokumenter/sogneblade/holbaek }
+          - name: filer
+            label: Andre filer
+            label_singular: Fil
+            widget: list
+            required: false
+            summary: "{{titel}}"
+            hint: "Valgfrit. Vises under menighedens sogneblade – skjules, når listen er tom."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: fil, label: Fil, widget: file, media_folder: /public/dokumenter/filer/holbaek, public_folder: /dokumenter/filer/holbaek }
+      - name: kalundborg
+        label: "Skt. Mariæ · Kalundborg"
+        file: src/content/sogneblade/kalundborg.yml
+        fields:
+          - name: sogneblade
+            label: Sogneblade
+            label_singular: Sogneblad
+            widget: list
+            summary: "{{aar}} · {{titel}}"
+            hint: "Nyeste blad øverst."
+            fields:
+              - { name: titel, label: "Titel (fx Advent, Sommer, December)", widget: string }
+              - { name: aar, label: År, widget: string, pattern: ['^\d{4}$', 'Skriv årstallet, fx 2026'] }
+              - { name: fil, label: "Sogneblad (PDF)", widget: file, accept: application/pdf, media_folder: /public/dokumenter/sogneblade/kalundborg, public_folder: /dokumenter/sogneblade/kalundborg }
+          - name: filer
+            label: Andre filer
+            label_singular: Fil
+            widget: list
+            required: false
+            summary: "{{titel}}"
+            hint: "Valgfrit. Vises under menighedens sogneblade – skjules, når listen er tom."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: fil, label: Fil, widget: file, media_folder: /public/dokumenter/filer/kalundborg, public_folder: /dokumenter/filer/kalundborg }
+
   - name: indstillinger
     label: Indstillinger
     editor: { preview: false }

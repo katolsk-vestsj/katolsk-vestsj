@@ -1,0 +1,84 @@
+# Referater fra menighedsrådet – Vor Frue Kirke, Slagelse. Redigeres i /admin.
+# dato bruges til sortering og til at skjule referater, der er mere end 4 år gamle (de vises ikke og udgives ikke).
+referater:
+  - titel: "Menighedsrådsmøde 22. september"
+    dato: 2026-09-22
+    fil: /dokumenter/referater/slagelse/2026-09-22-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 11. august"
+    dato: 2026-08-11
+    fil: /dokumenter/referater/slagelse/2026-08-11-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 2. juni"
+    dato: 2026-06-02
+    fil: /dokumenter/referater/slagelse/2026-06-02-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 26. marts"
+    dato: 2026-03-26
+    fil: /dokumenter/referater/slagelse/2026-03-26-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 17. marts"
+    dato: 2026-03-17
+    fil: /dokumenter/referater/slagelse/2026-03-17-menighedsraadsmoede.pdf
+  - titel: "Budgetmøde 17. februar"
+    dato: 2026-02-17
+    fil: /dokumenter/referater/slagelse/2026-02-17-budgetmoede.pdf
+  - titel: "Menighedsrådsmøde 27. januar"
+    dato: 2026-01-27
+    fil: /dokumenter/referater/slagelse/2026-01-27-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 9. december"
+    dato: 2025-12-09
+    fil: /dokumenter/referater/slagelse/2025-12-09-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 28. oktober"
+    dato: 2025-10-28
+    fil: /dokumenter/referater/slagelse/2025-10-28-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 8. september"
+    dato: 2025-09-08
+    fil: /dokumenter/referater/slagelse/2025-09-08-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 4. august"
+    dato: 2025-08-04
+    fil: /dokumenter/referater/slagelse/2025-08-04-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 24. juni"
+    dato: 2025-06-24
+    fil: /dokumenter/referater/slagelse/2025-06-24-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 6. maj"
+    dato: 2025-05-06
+    fil: /dokumenter/referater/slagelse/2025-05-06-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 18. februar"
+    dato: 2025-02-18
+    fil: /dokumenter/referater/slagelse/2025-02-18-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 12. januar"
+    dato: 2025-01-12
+    fil: /dokumenter/referater/slagelse/2025-01-12-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 26. november"
+    dato: 2024-11-26
+    fil: /dokumenter/referater/slagelse/2024-11-26-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 22. september"
+    dato: 2024-09-22
+    fil: /dokumenter/referater/slagelse/2024-09-22-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 14. maj"
+    dato: 2024-05-14
+    fil: /dokumenter/referater/slagelse/2024-05-14-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 18. marts"
+    dato: 2024-03-18
+    fil: /dokumenter/referater/slagelse/2024-03-18-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 13. februar"
+    dato: 2024-02-13
+    fil: /dokumenter/referater/slagelse/2024-02-13-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 31. oktober"
+    dato: 2023-10-31
+    fil: /dokumenter/referater/slagelse/2023-10-31-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 12. september"
+    dato: 2023-09-12
+    fil: /dokumenter/referater/slagelse/2023-09-12-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 8. august"
+    dato: 2023-08-08
+    fil: /dokumenter/referater/slagelse/2023-08-08-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 13. juni"
+    dato: 2023-06-13
+    fil: /dokumenter/referater/slagelse/2023-06-13-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 21. marts"
+    dato: 2023-03-21
+    fil: /dokumenter/referater/slagelse/2023-03-21-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 16. januar"
+    dato: 2023-01-16
+    fil: /dokumenter/referater/slagelse/2023-01-16-menighedsraadsmoede.pdf
+  - titel: "Menighedsrådsmøde 29. november"
+    dato: 2022-11-29
+    fil: /dokumenter/referater/slagelse/2022-11-29-menighedsraadsmoede.pdf

@@ -1,0 +1,50 @@
+# Sogneblade – Vor Frue Kirke, Slagelse. Redigeres i /admin.
+sogneblade:
+  - titel: "August"
+    aar: "2026"
+    fil: /dokumenter/sogneblade/slagelse/2026-august.pdf
+  - titel: "December"
+    aar: "2025"
+    fil: /dokumenter/sogneblade/slagelse/2025-december.pdf
+  - titel: "December"
+    aar: "2023"
+    fil: /dokumenter/sogneblade/slagelse/2023-december.pdf
+  - titel: "April"
+    aar: "2023"
+    fil: /dokumenter/sogneblade/slagelse/2023-april.pdf
+  - titel: "December"
+    aar: "2021"
+    fil: /dokumenter/sogneblade/slagelse/2021-december.pdf
+  - titel: "Juni"
+    aar: "2021"
+    fil: /dokumenter/sogneblade/slagelse/2021-juni.pdf
+  - titel: "December"
+    aar: "2020"
+    fil: /dokumenter/sogneblade/slagelse/2020-december.pdf
+  - titel: "Oktober"
+    aar: "2020"
+    fil: /dokumenter/sogneblade/slagelse/2020-oktober.pdf
+  - titel: "December"
+    aar: "2019"
+    fil: /dokumenter/sogneblade/slagelse/2019-december.pdf
+  - titel: "April"
+    aar: "2019"
+    fil: /dokumenter/sogneblade/slagelse/2019-april.pdf
+  - titel: "December"
+    aar: "2018"
+    fil: /dokumenter/sogneblade/slagelse/2018-december.pdf
+  - titel: "December"
+    aar: "2017"
+    fil: /dokumenter/sogneblade/slagelse/2017-december.pdf
+  - titel: "April"
+    aar: "2017"
+    fil: /dokumenter/sogneblade/slagelse/2017-april.pdf
+  - titel: "December"
+    aar: "2016"
+    fil: /dokumenter/sogneblade/slagelse/2016-december.pdf
+  - titel: "November"
+    aar: "2015"
+    fil: /dokumenter/sogneblade/slagelse/2015-november.pdf
+  - titel: "Juni - Juli"
+    aar: "2015"
+    fil: /dokumenter/sogneblade/slagelse/2015-juni-juli.pdf

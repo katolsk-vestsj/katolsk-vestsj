@@ -18,7 +18,10 @@ Three Catholic churches, one shared parish priest. Site language: Danish.
   - `/kirker/[slug]` one template for all three churches: hero, jump links, messetider, find vej (+ **parkering**, shown only if filled), menigheden, menighedsråd, aktiviteter, støt (MobilePay/bank), historie (collapsible), kalender + billeder.
   - `/kirkelige-handlinger` shared (dåb, kommunion, firmelse, skriftemål, konversion, vielse, syges salvelse, begravelse, messe for afdøde, attester).
   - `/aktiviteter` shared, filterable by church.
-  - Still to make: Vores tro (sakramenter, bønner, messens liturgi, katolsk praksis), Kirkeskat, Links og apps, Downloads, Nyheder/Sogneblad, Referater.
+  - `/sogneblade-og-referater`: newsletters (all) and council minutes (last 4 years) per church.
+  - `/vores-tro/links-og-apps` (tro entry, visning: links). No Downloads page (decided 2026-11-24): optional per-church
+    `filer` in `src/content/sogneblade/<kirke>.yml` are listed under that church's newsletters, hidden when empty.
+  - Still to make: Kirkeskat page (menu still jumps to the front page).
 
 ## Design tokens (from the approved mockups in `design/`)
 - Fonts: Source Serif 4 (headings), Inter (body).
@@ -84,5 +87,15 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   The build (integration in astro.config.mjs) only makes *missing* thumbnails (existence check only – CI checkouts have equal mtimes) and warns about low-res new photos (scripts/billeder-lib.mjs).
   `npm run billeder` (scripts/billeder.mjs) is the MANUAL full check: report (LAV <800px / STOR >1600px or >900 KB), thumbnails, `--ret` downsizes.
   The old per-church `billeder` frontmatter is removed.
+
+- Sogneblade og referater: lists in `src/content/{sogneblade,referater}/<kirke>.yml` (CMS: Sogneblade / Referater), PDFs in
+  `public/dokumenter/{sogneblade,referater}/<kirke>/`. Migrated from the old site: all 33 newsletters, and only the 46 minutes from the
+  last 4 years (60 older ones deliberately not copied). The 4-year rule is in `scripts/referater-lib.mjs` (REFERAT_AAR), used by the page
+  and by the build step in astro.config.mjs, which deletes expired/unlisted minutes PDFs from dist (they are not published at all).
+  Expiry happens at build time, so a minute disappears at the first build after it turns 4 years old. Dateless Holbæk resumés are dated
+  like the meeting listed after them on the old site.
+
+- All PDFs in public/ were resampled once (2026-11-24) to 150 ppi colour/grey, 300 ppi mono (Ghostscript; 47.7 -> 34.9 MB). No script in the repo.
+- Main menu label for /sogneblade-og-referater is just "Sogneblade" so the menu fits on one line at 1024px.
 
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

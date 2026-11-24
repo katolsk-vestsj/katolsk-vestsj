@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { getKirker } from '../lib/site';
+import { getFiler, getReferater, getSogneblade, REFERAT_AAR } from '../lib/arkiv';
+
+const kirker = await getKirker();
+const data = await Promise.all(
+  kirker.map(async (k) => ({ k, blade: await getSogneblade(k.id), filer: await getFiler(k.id), referater: await getReferater(k.id) })),
+);
+const medBlade = data.filter((d) => d.blade.length || d.filer.length);
+const medReferater = data.filter((d) => d.referater.length);
+const antal = (a: { dokumenter: unknown[] }[]) => a.reduce((n, x) => n + x.dokumenter.length, 0);
+---
+<Base title="Sogneblade og referater" description="Sogneblade og referater fra menighedsrådene i Slagelse, Holbæk og Kalundborg." side="arkiv">
+  <section class="wrap intro">
+    <p class="eyebrow">Fra menighederne</p>
+    <h1 class="serif">Sogneblade og referater</h1>
+    <p class="lead">Menighedernes sogneblade og referater fra menighedsrådsmøderne. Referater vises i {REFERAT_AAR} år.</p>
+    <nav aria-label="På denne side" class="chips hop">
+      {medBlade.map(({ k }) => <a class="jump" href={`#sogneblade-${k.id}`} style={`--c:${k.data.farve}`}>Sogneblade · {k.data.by}</a>)}
+      {medReferater.map(({ k }) => <a class="jump" href={`#referater-${k.id}`} style={`--c:${k.data.farve}`}>Referater · {k.data.by}</a>)}
+    </nav>
+  </section>
+
+  <section class="wrap blok" aria-labelledby="h-sogneblade">
+    <h2 class="h2" id="h-sogneblade">Sogneblade</h2>
+    <div class="kort-grid">
+      {medBlade.map(({ k, blade, filer }) => (
+        <article class="card arkiv" id={`sogneblade-${k.id}`} style={`--c:${k.data.farve}`}>
+          <header><span class="tag" style={`background:${k.data.farve}`}>{k.data.by.toUpperCase()}</span><h3 class="serif">{k.data.navn}</h3>{blade.length > 0 && <span class="muted antal">{antal(blade)} blade</span>}</header>
+          {blade.length > 0 && (
+            <ul class="aar-linjer">
+              {blade.map((a) => (
+                <li><strong>{a.aar}</strong><span>{a.dokumenter.map((d, i) => <>{i > 0 && ' · '}<a href={d.fil}>{d.titel}</a></>)}</span></li>
+              ))}
+            </ul>
+          )}
+          {filer.length > 0 && (
+            <div class="filer">
+              <h4>Andre filer</h4>
+              <ul>{filer.map((f) => <li><a href={f.fil}>{f.titel}</a></li>)}</ul>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap blok" aria-labelledby="h-referater" style="padding-bottom:64px">
+    <h2 class="h2" id="h-referater">Referater fra menighedsrådene</h2>
+    <p class="muted note">Referater fra de seneste {REFERAT_AAR} år. Ældre referater kan fås ved henvendelse til menighedsrådet.</p>
+    <div class="kort-grid">
+      {medReferater.map(({ k, referater }) => (
+        <article class="card arkiv" id={`referater-${k.id}`} style={`--c:${k.data.farve}`}>
+          <header><span class="tag" style={`background:${k.data.farve}`}>{k.data.by.toUpperCase()}</span><h3 class="serif">{k.data.navn}</h3><span class="muted antal">{antal(referater)} referater</span></header>
+          {referater.map((a, i) => (
+            <details class="aar" open={i === 0}>
+              <summary>{a.aar} <span class="muted">({a.dokumenter.length})</span></summary>
+              <ul>{a.dokumenter.map((d) => <li><a href={d.fil}>{d.titel}</a></li>)}</ul>
+            </details>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 8px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .hop { margin-top: 24px; }
+  .hop .jump:hover { border-color: var(--c); color: var(--c); }
+  .blok { padding-top: 32px; }
+  .note { margin: -6px 0 18px; font-size: 15px; }
+  .kort-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+  .arkiv { padding: 24px; scroll-margin-top: 12px; border-top: 4px solid var(--c); }
+  .arkiv:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+  .arkiv header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+  .arkiv h3 { margin: 0; font-size: 22px; flex: 1 1 auto; }
+  .antal { font-size: 14px; }
+  .aar-linjer { list-style: none; margin: 0; padding: 0; }
+  .aar-linjer li { display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid var(--border-soft); line-height: 1.5; }
+  .aar-linjer strong { flex: 0 0 44px; font-variant-numeric: tabular-nums; }
+  .filer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .filer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .filer ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+  .aar { border-top: 1px solid var(--border-soft); }
+  .aar summary { cursor: pointer; font-weight: 600; color: var(--navy); min-height: 44px; display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .aar summary .muted { font-weight: 400; font-size: 14px; }
+  .aar ul { margin: 0 0 12px; padding-left: 20px; line-height: 1.8; }
+  .arkiv a[href$='.pdf' i]::after { content: 'PDF'; margin-left: 5px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--gold); border: 1px solid currentColor; border-radius: 4px; padding: 0 3px; vertical-align: 2px; }
+  @media (max-width: 760px) {
+    .intro { padding-top: 28px; }
+    h1 { font-size: 32px; }
+    .kort-grid { grid-template-columns: 1fr; gap: 14px; }
+    .arkiv { padding: 18px 16px; }
+  }
+</style>

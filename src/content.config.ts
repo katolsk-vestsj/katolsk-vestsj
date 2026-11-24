@@ -98,6 +98,26 @@ const galleri = defineCollection({
   }),
 });
 
+/** Minutes of the parish councils, one file per church. Older than 4 years = not shown and not published. */
+const referater = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/referater' }),
+  schema: z.object({
+    referater: z.array(z.object({ titel: z.string(), dato: z.coerce.date(), fil: z.string() })).default([]),
+  }),
+});
+
+/** Parish newsletters, one file per church. */
+const sogneblade = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/sogneblade' }),
+  schema: z.object({
+    sogneblade: z
+      .array(z.object({ titel: z.string(), aar: z.string().regex(/^\d{4}$/, 'Skriv årstallet, fx 2026'), fil: z.string() }))
+      .default([]),
+    // Optional other files for the church (folders, forms …). Not shown when empty.
+    filer: z.array(z.object({ titel: z.string(), fil: z.string() })).default([]),
+  }),
+});
+
 /** Front page announcement box (one file: meddelelse.md). Hidden when vis is off or the body is empty. */
 const forside = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/forside' }),
@@ -133,4 +153,4 @@ const indstillinger = defineCollection({
   }),
 });
 
-export const collections = { kirker, aktiviteter, handlinger, tro, forside, galleri, indstillinger };
+export const collections = { kirker, aktiviteter, handlinger, tro, forside, galleri, referater, sogneblade, indstillinger };
