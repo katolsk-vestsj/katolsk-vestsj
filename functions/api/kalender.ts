@@ -4,7 +4,7 @@
  * caches the result at the edge for 15 minutes and returns JSON.
  *
  * Environment variables (Pages → Settings → Variables and Secrets, as *secrets*):
- *   KALENDER_FAELLES, KALENDER_SLAGELSE, KALENDER_HOLBAEK, KALENDER_KALUNDBORG
+ *   KALENDER_SLAGELSE, KALENDER_HOLBAEK, KALENDER_KALUNDBORG
  * Each is the calendar's "Secret address in iCal format" from Google Calendar settings.
  */
 import { hentKalender } from '../../src/lib/kalender';

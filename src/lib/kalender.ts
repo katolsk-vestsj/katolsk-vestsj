@@ -9,8 +9,10 @@
 import ICAL from 'ical.js';
 import type { KalEvent, KalKilde, KalSvar } from './kalender-vis';
 
-export const KILDER: Record<KalKilde, string> = {
-  faelles: 'KALENDER_FAELLES',
+// The front page is built from the three church calendars (the old shared "fælles"
+// calendar is no longer read, decided 2026-11-24). 'faelles' remains only as the
+// colour/label for events that are in several church calendars.
+export const KILDER: Partial<Record<KalKilde, string>> = {
   slagelse: 'KALENDER_SLAGELSE',
   holbaek: 'KALENDER_HOLBAEK',
   kalundborg: 'KALENDER_KALUNDBORG',

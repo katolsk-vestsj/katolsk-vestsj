@@ -14,6 +14,8 @@ export interface KalEvent {
   heldag: boolean;
   sted?: string;
   aflyst?: boolean;
+  /** set when the same event is in several church calendars (front page) */
+  kirker?: KalKilde[];
 }
 
 export interface KalSvar {
@@ -68,7 +70,8 @@ export function renderListe(events: KalEvent[], info: Record<string, KildeInfo>,
     for (const e of liste) {
       const i = info[e.kilde] ?? { navn: '', farve: '#1B2B44' };
       const klokken = e.heldag ? 'Hele dagen' : tid(e.start);
-      const meta = [visKirke ? i.navn : '', e.sted ?? ''].filter(Boolean).map(esc).join(' · ');
+      const navn = e.kirker ? e.kirker.map((k) => info[k]?.navn ?? k).join(', ') : i.navn;
+      const meta = [visKirke ? navn : '', e.sted ?? ''].filter(Boolean).map(esc).join(' · ');
       html +=
         `<li class="kal-ev${e.aflyst ? ' aflyst' : ''}" style="--c:${esc(i.farve)}">` +
         `<span class="kal-tid">${klokken}</span>` +
@@ -81,25 +84,24 @@ export function renderListe(events: KalEvent[], info: Record<string, KildeInfo>,
   return html + '</ol>';
 }
 
-const NOEGLEORD: [KalKilde, RegExp][] = [
-  ['slagelse', /vor frue|slagelse/i],
-  ['holbaek', /elisabeth|holbæk/i],
-  ['kalundborg', /mariæ|kalundborg/i],
-];
+const KIRKE_ORDEN: KalKilde[] = ['slagelse', 'holbaek', 'kalundborg'];
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim();
 
 /**
- * Front page: the "fælles" calendar holds every church's events. Give each event its
- * church (colour + name) – first by name in title/location, then by a church-calendar
- * event starting at the same time. Anything else stays "fælles".
+ * Front page: the three church calendars merged. An event that is in several church
+ * calendars with the same start time and title (e.g. a shared retreat day) is shown once,
+ * as "faelles" (shared colour) with the churches' names.
  */
-export function faellesMedKirke(events: KalEvent[]): KalEvent[] {
-  const efterStart = new Map<string, KalKilde>();
-  for (const e of events) if (e.kilde !== 'faelles') efterStart.set(e.start, e.kilde);
-  return events
-    .filter((e) => e.kilde === 'faelles')
-    .map((e) => {
-      const tekst = `${e.titel} ${e.sted ?? ''}`;
-      const kirke = NOEGLEORD.find(([, re]) => re.test(tekst))?.[0] ?? efterStart.get(e.start);
-      return kirke ? { ...e, kilde: kirke } : e;
-    });
+export function flet(events: KalEvent[]): KalEvent[] {
+  const grupper = new Map<string, KalEvent[]>();
+  for (const e of events) {
+    if (!KIRKE_ORDEN.includes(e.kilde)) continue;
+    const k = `${e.start}|${norm(e.titel)}`;
+    grupper.set(k, [...(grupper.get(k) ?? []), e]);
+  }
+  return [...grupper.values()].map((g) => {
+    if (g.length === 1) return g[0];
+    const kirker = KIRKE_ORDEN.filter((k) => g.some((e) => e.kilde === k));
+    return { ...g[0], id: `faelles:${g[0].id}`, kilde: 'faelles' as KalKilde, kirker, aflyst: g.every((e) => e.aflyst) || undefined, sted: undefined };
+  });
 }

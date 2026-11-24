@@ -57,7 +57,7 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - Astro pinned to 7.4.1 because local Node is 22.23.1 (7.4.2+ needs >=22.23.4). Upgrade Node, then `npm i -E astro@latest`.
 - Open-question TODOs are YAML comments in the content files (`grep -rn TODO src`).
 
-- Calendar: 4 Google calendars (fælles + one per church). Front page shows all (14 days, colour per church); church page shows own + fælles (30 days).
+- Calendar: 3 Google calendars, one per church. Front page shows all three merged (14 days, colour per church); church page shows its own (30 days).
   Private iCal URLs are secrets in env vars `KALENDER_FAELLES|SLAGELSE|HOLBAEK|KALUNDBORG` (see `.env.example`), needed both at build and by the function.
   `src/lib/kalender.ts` (ical.js parsing, RRULE/EXDATE/RECURRENCE-ID/CANCELLED) is used at build time for a static snapshot and by `functions/api/kalender.ts`
   (Cloudflare Pages Function, edge-cached 15 min). The page script (`Kalender.astro`) refreshes from `/api/kalender`; on failure the snapshot stays.
@@ -71,8 +71,9 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - Branch `kalender`: display per place in `indstillinger.yml → kalender` (forside/slagelse/holbaek/kalundborg = egen | iframe), editable in the CMS.
   iframe = Google agenda embed with church + fælles calendars (ID parsed from the iCal URL by `kalenderId()`, private key never output; calendars must be public).
   egen = build-time list (`hentKalenderEnGang()`, one fetch per build).
-  The fælles Google calendar holds *every* church's events (parish's choice, 2026-11-24): front page = fælles only, coloured per church by
-  `faellesMedKirke()` (church name in title/location, else same start time as a church-calendar event); church page = own calendar only.
+  Front page = the three church calendars merged by `flet()` (kalender-vis.ts): an event in several church calendars with the same
+  start + title is shown once in the shared gold colour with the churches' names. The old fælles calendar is no longer read
+  (KALENDER_FAELLES unused since 2026-11-24). Church page = own calendar only.
   Env values may be iCal address, embed address or bare ID (`icsUrl()`/`kalenderId()`); embed/ID use the public feed. Local preview with live data: put the 4 URLs in `.env`, run `npm run forhaandsvisning`.
 
 - Branch `meddelelser` (from `kalender`): the front page's "Messer i ugen" table is replaced by a CMS announcement box

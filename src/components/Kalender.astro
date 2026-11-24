@@ -6,7 +6,7 @@
  *  - "iframe": Google's embedded agenda (free, no server code; the calendars must be public).
  */
 import { hentKalenderEnGang, kalenderId } from '../lib/kalender';
-import { faellesMedKirke, filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
+import { flet, filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
 import { getKirker, getSettings } from '../lib/site';
 
 interface Props {
@@ -19,13 +19,13 @@ interface Props {
 const { kirke, dage = 14, vis = 8 } = Astro.props;
 
 const kirker = await getKirker();
-const info: Record<string, KildeInfo> = { faelles: { navn: 'Fælles', farve: '#8A6420' } };
+const info: Record<string, KildeInfo> = { faelles: { navn: 'Flere kirker', farve: '#8A6420' } };
 for (const k of kirker) info[k.id] = { navn: k.data.by, farve: k.data.farve };
 
-// Front page = the "fælles" calendar (it holds every church's events), coloured per church.
+// Front page = the three church calendars merged (shared events once), coloured per church.
 // Church page = that church's own calendar.
 const forside = !kirke;
-const kilder: KalKilde[] = forside ? ['faelles'] : [kirke as KalKilde];
+const kilder: KalKilde[] = forside ? (kirker.map((k) => k.id) as KalKilde[]) : [kirke as KalKilde];
 const visKirke = forside;
 const alleKilder = ['faelles', ...kirker.map((k) => k.id)] as KalKilde[];
 
@@ -52,7 +52,7 @@ if (visning === 'iframe') {
 } else {
   const svar = await hentKalenderEnGang(env);
   opsat = svar.konfigureret.length > 0;
-  const events = forside ? faellesMedKirke(svar.events) : svar.events;
+  const events = forside ? flet(svar.events) : svar.events;
   html = opsat ? renderListe(filtrer(events, forside ? alleKilder : kilder, dage), info, visKirke) : '';
 }
 ---
@@ -77,7 +77,7 @@ if (visning === 'iframe') {
 )}
 
 <script>
-  import { faellesMedKirke, filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
+  import { flet, filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
 
   /**
    * Show whole days until at least `limit` events are visible; hide the rest.
@@ -118,7 +118,7 @@ if (visning === 'iframe') {
           const kilder = (boks.dataset.kilder ?? '').split(',') as KalKilde[];
           const dage = Number(boks.dataset.dage) || 14;
           const info = JSON.parse(boks.dataset.info ?? '{}');
-          const events = boks.dataset.forside ? faellesMedKirke(svar.events) : svar.events;
+          const events = boks.dataset.forside ? flet(svar.events) : svar.events;
           boks.querySelector('.kal-indhold')!.innerHTML = renderListe(
             filtrer(events, kilder, dage),
             info,
