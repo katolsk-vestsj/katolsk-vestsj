@@ -157,6 +157,9 @@ export async function hentKalender(
 let enGang: Promise<KalSvar> | undefined;
 export function hentKalenderEnGang(env: Record<string, unknown>) {
   enGang ??= hentKalender(env).then((svar) => {
+    // Diagnostics for the build log: names only, never values.
+    const fundet = Object.values(KILDER).filter((n) => typeof env[n] === 'string' && (env[n] as string).trim());
+    console.log(`[kalender] variabler fundet: ${fundet.length ? fundet.join(', ') : 'INGEN'} · kalendre læst: ${svar.konfigureret.join(', ') || 'ingen'} · begivenheder: ${svar.events.length}`);
     for (const f of svar.fejl) console.warn(`[kalender] ${f}`);
     return svar;
   });
