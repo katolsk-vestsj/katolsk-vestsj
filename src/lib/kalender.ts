@@ -16,6 +16,19 @@ export const KILDER: Record<KalKilde, string> = {
   kalundborg: 'KALENDER_KALUNDBORG',
 };
 
+/**
+ * Google calendar ID for the iframe embed. The env var may hold the iCal address
+ * (…/calendar/ical/<ID>/private-…/basic.ics) or the bare ID. Only the ID is returned,
+ * never the private part of the address.
+ */
+export function kalenderId(env: Record<string, unknown>, kilde: KalKilde): string | undefined {
+  const v = typeof env[KILDER[kilde]] === 'string' ? (env[KILDER[kilde]] as string).trim() : '';
+  if (!v) return undefined;
+  const m = v.match(/\/calendar\/ical\/([^/]+)\//);
+  if (m) return decodeURIComponent(m[1]);
+  return /^[^\s/]+@[^\s/]+$/.test(v) ? v : undefined;
+}
+
 const MAX_OCCURRENCES = 5000; // safety net for endless RRULEs
 
 /** Parse one .ics file and return the events that overlap [fra, til). */
@@ -113,4 +126,14 @@ export async function hentKalender(
 
   const events = lister.flat().sort((a, b) => a.start.localeCompare(b.start) || a.titel.localeCompare(b.titel));
   return { genereret: new Date().toISOString(), konfigureret, events, fejl };
+}
+
+/** One fetch per build: every calendar on every page shares this result. */
+let enGang: Promise<KalSvar> | undefined;
+export function hentKalenderEnGang(env: Record<string, unknown>) {
+  enGang ??= hentKalender(env).then((svar) => {
+    for (const f of svar.fejl) console.warn(`[kalender] ${f}`);
+    return svar;
+  });
+  return enGang;
 }

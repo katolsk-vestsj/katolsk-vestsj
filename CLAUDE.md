@@ -65,4 +65,8 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   `content-source/link-mapping.json` maps old URL → new path. Use it when building the remaining pages; never link to katolsk-vestsj.dk/webside|onewebmedia (dies at DNS switch).
 - Site is deployed as a Cloudflare *Worker* (katolsk-vestsj.master-3ce.workers.dev), not Pages: `functions/` is ignored there, so /api/kalender needs a wrangler.jsonc + worker entry.
 
+- Branch `kalender`: display per place in `indstillinger.yml → kalender` (forside/slagelse/holbaek/kalundborg = egen | iframe), editable in the CMS.
+  iframe = Google agenda embed with church + fælles calendars (ID parsed from the iCal URL by `kalenderId()`, private key never output; calendars must be public).
+  egen = build-time list (`hentKalenderEnGang()`, one fetch per build). Local preview with live data: put the 4 URLs in `.env`, run `npm run forhaandsvisning`.
+
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

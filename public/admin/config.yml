@@ -186,6 +186,14 @@ collections:
                   - { name: adresse, label: Adresse, widget: string }
                   - { name: traeffes, label: Træffes, widget: text }
                   - { name: foto, label: Foto, widget: image, required: false }
+              - name: kalender
+                label: Kalendervisning
+                widget: object
+                fields:
+                  - { name: forside, label: Forsiden, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
+                  - { name: slagelse, label: Vor Frue · Slagelse, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
+                  - { name: holbaek, label: Skt. Elisabeth · Holbæk, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
+                  - { name: kalundborg, label: Skt. Mariæ · Kalundborg, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
               - name: kirkeskat
                 label: Kirkeskat
                 widget: object

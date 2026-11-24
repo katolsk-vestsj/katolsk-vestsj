@@ -1,11 +1,13 @@
 ---
 /**
- * Calendar list. Rendered at build time as a snapshot (works without JavaScript),
- * then refreshed in the browser from /api/kalender (Cloudflare Pages Function).
+ * Calendar. Display per place is set in indstillinger.yml → kalender:
+ *  - "egen":   our own list, rendered at build time (works without JavaScript) and
+ *              refreshed in the browser from /api/kalender when that endpoint exists.
+ *  - "iframe": Google's embedded agenda (free, no server code; the calendars must be public).
  */
-import { hentKalender } from '../lib/kalender';
+import { hentKalenderEnGang, kalenderId } from '../lib/kalender';
 import { filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
-import { getKirker } from '../lib/site';
+import { getKirker, getSettings } from '../lib/site';
 
 interface Props {
   /** church slug; omitted = all calendars (front page) */
@@ -21,13 +23,39 @@ for (const k of kirker) info[k.id] = { navn: k.data.by, farve: k.data.farve };
 const kilder: KalKilde[] = kirke ? [kirke as KalKilde, 'faelles'] : ['faelles', ...kirker.map((k) => k.id as KalKilde)];
 const visKirke = !kirke;
 
-// Build-time snapshot. Secrets come from the build environment (Cloudflare Pages / local .env).
+// Secrets come from the build environment (Cloudflare / local .env).
 const env = { ...process.env, ...import.meta.env };
-const svar = await hentKalender(env);
-for (const f of svar.fejl) console.warn(`[kalender] ${f}`);
-const opsat = svar.konfigureret.length > 0;
-const html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKirke) : '';
+const s = await getSettings();
+const visning = s.kalender[(kirke ?? 'forside') as keyof typeof s.kalender] ?? 'egen';
+
+let iframeSrc: string | undefined;
+let html = '';
+let opsat = false;
+if (visning === 'iframe') {
+  const params = new URLSearchParams({
+    ctz: 'Europe/Copenhagen', mode: 'AGENDA', hl: 'da', wkst: '2',
+    showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
+  });
+  for (const k of kilder) {
+    const id = kalenderId(env, k);
+    if (!id) continue;
+    params.append('src', id);
+    params.append('color', info[k].farve);
+  }
+  if (params.has('src')) iframeSrc = `https://calendar.google.com/calendar/embed?${params}`;
+} else {
+  const svar = await hentKalenderEnGang(env);
+  opsat = svar.konfigureret.length > 0;
+  html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKirke) : '';
+}
 ---
+{visning === 'iframe' ? (
+  iframeSrc ? (
+    <iframe class="kal-iframe" src={iframeSrc} title="Kalender" loading="lazy"></iframe>
+  ) : (
+    <div class="kal"><p class="kal-tom">Kalenderen er ikke sat op endnu.</p></div>
+  )
+) : (
 <div class="kal" data-kilder={kilder.join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)}>
   <div class="kal-indhold" aria-live="polite">
     {opsat ? <Fragment set:html={html} /> : <p class="kal-tom">Kalenderen er ikke sat op endnu.</p>}
@@ -38,6 +66,7 @@ const html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKi
     </div>
   )}
 </div>
+)}
 
 <script>
   import { filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
@@ -66,6 +95,7 @@ const html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKi
 </script>
 
 <style>
+  .kal-iframe { display: block; width: 100%; height: 520px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
   .kal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 8px 24px 20px; }
   .kal :global(.kal-liste) { list-style: none; margin: 0; padding: 0; }
   .kal :global(.kal-dag) { padding: 14px 0 6px; border-bottom: 1px solid var(--border-soft); }
@@ -82,6 +112,7 @@ const html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKi
   .kal-legende { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-size: 13px; color: var(--muted); }
   .kal-legende .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
   @media (max-width: 760px) {
+    .kal-iframe { height: 460px; }
     .kal { padding: 4px 14px 14px; }
     .kal :global(.kal-tid) { flex-basis: 84px; }
   }

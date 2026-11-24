@@ -9,6 +9,12 @@ site:
     adresse: Frederiksgade 7, 4200 Slagelse
     traeffes: Træffes tirsdag til søndag, ved behov også mandag. Aftal gerne møde på telefon eller e-mail først.
     foto: /billeder/praest.jpg
+  # Kalendervisning: "egen" = sidens eget layout, "iframe" = Googles indlejrede kalender.
+  kalender:
+    forside: egen
+    slagelse: iframe
+    holbaek: egen
+    kalundborg: iframe
   kirkeskat:
     # TODO (sognet): bekræft – kildeteksten er fra 2014.
     tekst: Den katolske kirke i Danmark får ikke støtte fra staten. Af hver 1.000 kr. i kirkeskat går 600 kr. tilbage til din egen menighed. Bidraget giver fradrag på selvangivelsen.
