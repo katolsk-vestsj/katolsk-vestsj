@@ -137,6 +137,31 @@ collections:
       - { name: orden, label: Rækkefølge, widget: number, value_type: int }
       - { name: body, label: Læs mere (valgfri), widget: markdown, required: false }
 
+  - name: tro
+    label: Vores tro
+    label_singular: Side
+    folder: src/content/tro
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: titel
+    sortable_fields: [orden]
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: kort, label: Kort beskrivelse (kort på forsiden), widget: string }
+      - { name: ingress, label: Indledning, widget: text }
+      - { name: orden, label: Rækkefølge, widget: number, value_type: int }
+      - name: visning
+        label: Visning
+        widget: select
+        default: tekst
+        options:
+          - { label: Almindelig tekst, value: tekst }
+          - { label: "Sektioner der kan foldes ud (hver ## overskrift)", value: sektioner }
+          - { label: "Nummererede trin (hver ### overskrift)", value: trin }
+          - { label: Lister med dokumenter/links, value: links }
+      - { name: body, label: Tekst, widget: markdown }
+
   - name: indstillinger
     label: Indstillinger
     editor: { preview: false }

@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTro } from '../../lib/site';
+const sider = await getTro();
+---
+<Base title="Vores tro" description="Den katolske tro: sakramenterne, bønner, messens liturgi og katolsk praksis." side="tro">
+  <section class="wrap intro">
+    <p class="eyebrow">Den katolske tro</p>
+    <h1 class="serif">Vores tro</h1>
+    <p class="lead">Om Kirkens sakramenter, bønner til hverdag og fest, messen trin for trin og det praktiske ved at leve som katolik.</p>
+  </section>
+
+  <section class="wrap grid">
+    {sider.map((s) => (
+      <a class="card tro-kort" href={`/vores-tro/${s.id}`}>
+        <span class="kort">{s.data.kort}</span>
+        <h2 class="serif">{s.data.titel}</h2>
+        <p>{s.data.ingress}</p>
+        <span class="go">Læs mere →</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="wrap" style="padding-bottom:64px">
+    <div class="note">
+      <p><strong>Vil du modtage et sakramente?</strong> Dåb, kommunion, firmelse, skriftemål, vielse og de syges salvelse aftales med sognepræsten.</p>
+      <a class="btn btn-dark" href="/kirkelige-handlinger">Kirkelige handlinger</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 24px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .grid { padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .tro-kort { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  .tro-kort:hover { border-color: var(--gold); box-shadow: 0 4px 18px rgba(27,43,68,.08); color: var(--ink); }
+  .tro-kort h2 { margin: 0; font-size: 26px; }
+  .tro-kort p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+  .kort { font-size: 14px; font-weight: 600; color: var(--gold); }
+  .go { margin-top: auto; padding-top: 10px; font-weight: 600; color: var(--navy); }
+  .note { background: var(--sand); border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .note p { margin: 0; flex: 1 1 480px; color: var(--ink-2); }
+  .note strong { color: var(--navy); }
+  @media (max-width: 760px) {
+    .intro { padding-top: 28px; }
+    h1 { font-size: 32px; }
+    .grid { gap: 14px; padding-bottom: 24px; }
+    .note { padding: 18px 16px; }
+  }
+</style>

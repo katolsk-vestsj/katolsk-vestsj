@@ -80,10 +80,10 @@ export const tint = (hex: string, alpha = 0.16) => {
 };
 
 /**
- * Church history: every "## Overskrift" in the markdown body becomes a collapsible
+ * Every "## Overskrift" in rendered markdown becomes a collapsible
  * <details>. Text before the first ## stays visible as the intro.
  */
-export function historieHtml(html = ''): string {
+export function foldSektioner(html = ''): string {
   const parts = html.split(/(?=<h2[\s>])/);
   return parts
     .map((part) => {
@@ -91,4 +91,8 @@ export function historieHtml(html = ''): string {
       return m ? `<details><summary>${m[1]}</summary>${m[2]}</details>` : part;
     })
     .join('');
+}
+
+export async function getTro() {
+  return (await getCollection('tro')).sort((a, b) => a.data.orden - b.data.orden);
 }

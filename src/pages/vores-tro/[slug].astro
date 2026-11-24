@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import TroNav from '../../components/TroNav.astro';
+import { foldSektioner, getTro } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getTro()).map((s) => ({ params: { slug: s.id }, props: { side: s } }));
+}
+const { side } = Astro.props;
+const { titel, ingress, visning } = side.data;
+const raw = side.rendered?.html ?? '';
+const html = visning === 'sektioner' ? foldSektioner(raw) : raw;
+---
+<Base title={titel} description={ingress} side="tro">
+  <section class="wrap intro">
+    <p class="eyebrow"><a href="/vores-tro">Vores tro</a></p>
+    <h1 class="serif">{titel}</h1>
+    <p class="lead">{ingress}</p>
+    <TroNav aktuel={side.id} />
+  </section>
+
+  <article class:list={['wrap', visning === 'links' ? 'links' : 'maal', 'prose', `vis-${visning}`]}>
+    <Fragment set:html={html} />
+  </article>
+</Base>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 32px; }
+  .intro .eyebrow a { color: inherit; text-decoration: none; }
+  .intro .eyebrow a:hover { text-decoration: underline; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .intro :global(.tro-nav) { margin-top: 24px; }
+  article { padding-bottom: 72px; }
+  .maal > :global(*) { max-width: 760px; }
+  article :global(h2) { font-size: 26px; margin: 36px 0 12px; }
+  article :global(h3) { font-size: 20px; margin: 24px 0 6px; }
+  article :global(ul), article :global(ol) { font-size: 17px; line-height: 1.7; padding-left: 22px; margin: 0 0 16px; }
+  article :global(a[href$='.pdf'])::after,
+  article :global(a[href$='.docx'])::after { content: 'PDF'; margin-left: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--gold); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 2px; text-decoration: none; display: inline-block; }
+  article :global(a[href$='.docx'])::after { content: 'WORD'; }
+
+  /* links: prayer lists as cards in a grid */
+  .vis-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; align-items: start; }
+  .vis-links > :global(p:first-child) { grid-column: 1 / -1; max-width: 760px; margin-bottom: 8px; }
+  .vis-links :global(h2) { grid-column: 1 / -1; margin: 28px 0 12px; font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .vis-links :global(ul) { grid-column: 1 / -1; columns: 3 260px; column-gap: 32px; list-style: none; padding: 0; margin: 0; font-size: 16px; }
+  .vis-links :global(li) { break-inside: avoid; padding: 6px 0; }
+
+  /* trin: numbered steps under each part */
+  .vis-trin :global(h2) { counter-reset: trin; padding-top: 12px; border-top: 1px solid var(--border); }
+  .vis-trin :global(h2:first-child) { border-top: 0; }
+  .vis-trin :global(h3) { counter-increment: trin; position: relative; padding-left: 44px; font-size: 19px; margin-top: 28px; }
+  .vis-trin :global(h3)::before { content: counter(trin); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font: 600 14px/30px var(--sans); text-align: center; }
+  .vis-trin :global(h3 + p) { padding-left: 44px; }
+
+  @media (max-width: 760px) {
+    .intro { padding-top: 28px; padding-bottom: 20px; }
+    h1 { font-size: 32px; }
+    article { padding-bottom: 40px; }
+    article :global(h2) { font-size: 22px; }
+    .vis-trin :global(h3), .vis-trin :global(h3 + p) { padding-left: 38px; }
+  }
+</style>

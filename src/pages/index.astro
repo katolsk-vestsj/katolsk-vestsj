@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Kalender from '../components/Kalender.astro';
-import { getKirker, getSettings, groupMesser, ugeTabel, tel, tint } from '../lib/site';
+import { getKirker, getSettings, getTro, groupMesser, ugeTabel, tel, tint } from '../lib/site';
 
 const kirker = await getKirker();
 const s = await getSettings();
 const uge = ugeTabel(kirker);
+const tro = await getTro();
 
 // Weekend masses for the mobile list (Lørdag/Søndag, sorted by day then time)
 const weekend = kirker
@@ -28,13 +29,7 @@ const vilGerne = [
   ['bestille en messe for en afdød', 'afdoede'],
 ];
 
-// TODO: link to the Vores tro pages once they exist.
-const tro = [
-  ['Sakramenterne', 'Kirkens syv sakramenter'],
-  ['Bønner', 'Over 50 bønner som PDF'],
-  ['Messens liturgi', 'Messen trin for trin'],
-  ['Katolsk praksis', 'Helligdage, faste, tilflyttere'],
-];
+
 ---
 <Base>
   <section class="wrap kirker-sec" aria-labelledby="kirker">
@@ -150,8 +145,8 @@ const tro = [
   <section id="tro" class="wrap section">
     <h2 class="h2">Vores tro</h2>
     <div class="tro-grid">
-      {tro.map(([t, d]) => (
-        <div class="tro-card"><strong class="serif">{t}</strong><span class="muted">{d}</span><span class="soon">Kommer snart</span></div>
+      {tro.map((t) => (
+        <a class="tro-card" href={`/vores-tro/${t.id}`}><strong class="serif">{t.data.titel}</strong><span class="muted">{t.data.kort}</span></a>
       ))}
     </div>
   </section>
@@ -196,10 +191,10 @@ const tro = [
   .skat-inner p { line-height: 1.6; }
 
   .tro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .tro-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .tro-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+  .tro-card:hover { border-color: var(--gold); color: var(--ink); }
   .tro-card strong { font-size: 20px; color: var(--navy); }
   .tro-card .muted { font-size: 15px; }
-  .soon { font-size: 12px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-top: 4px; }
 
   @media (min-width: 761px) {
     .uge-details > summary { display: none; }

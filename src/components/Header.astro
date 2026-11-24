@@ -4,11 +4,11 @@ interface Props { aktuel?: string; side?: string }
 const { aktuel, side } = Astro.props;
 const kirker = await getKirker();
 const s = await getSettings();
-// TODO: Vores tro, Kirkeskat og Kontakt får egne sider senere.
+// TODO: Kirkeskat og Kontakt får egne sider senere.
 const menu = [
   { href: '/kirkelige-handlinger', label: 'Kirkelige handlinger', id: 'handlinger' },
   { href: '/aktiviteter', label: 'Aktiviteter', id: 'aktiviteter' },
-  { href: '/#tro', label: 'Vores tro', id: 'tro' },
+  { href: '/vores-tro', label: 'Vores tro', id: 'tro' },
   { href: '/#kirkeskat', label: 'Kirkeskat', id: 'kirkeskat' },
   { href: '/#kontakt', label: 'Kontakt', id: 'kontakt' },
 ];

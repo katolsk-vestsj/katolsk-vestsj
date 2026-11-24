@@ -71,6 +71,18 @@ const handlinger = defineCollection({
   }),
 });
 
+const tro = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/tro' }),
+  schema: z.object({
+    titel: z.string(),
+    kort: z.string(), // one line on the cards
+    ingress: z.string(),
+    orden: z.number(),
+    // tekst = plain article · sektioner = each ## folds · trin = numbered steps (###) · links = lists of documents
+    visning: z.enum(['tekst', 'sektioner', 'trin', 'links']).default('tekst'),
+  }),
+});
+
 const indstillinger = defineCollection({
   loader: file('./src/content/indstillinger.yml'),
   schema: z.object({
@@ -90,4 +102,4 @@ const indstillinger = defineCollection({
   }),
 });
 
-export const collections = { kirker, aktiviteter, handlinger, indstillinger };
+export const collections = { kirker, aktiviteter, handlinger, tro, indstillinger };

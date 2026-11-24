@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Kalender from '../../components/Kalender.astro';
-import { getKirker, getSettings, groupMesser, historieHtml, mapsUrl, md, tel, tint } from '../../lib/site';
+import { getKirker, getSettings, groupMesser, foldSektioner, mapsUrl, md, tel, tint } from '../../lib/site';
 
 export async function getStaticPaths() {
   const kirker = await getKirker();
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 const { kirke } = Astro.props;
 const d = kirke.data;
 const s = await getSettings();
-const historie = historieHtml(kirke.rendered?.html);
+const historie = foldSektioner(kirke.rendered?.html);
 const messer = groupMesser(d.messer);
 const messerLang = groupMesser(d.messer, true);
 const aktiviteter = (await getCollection('aktiviteter'))

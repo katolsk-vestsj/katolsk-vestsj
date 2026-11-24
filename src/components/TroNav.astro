@@ -1,0 +1,15 @@
+---
+import { getTro } from '../lib/site';
+interface Props { aktuel?: string }
+const { aktuel } = Astro.props;
+const sider = await getTro();
+---
+<nav aria-label="Vores tro" class="chips tro-nav">
+  <a class="jump" href="/vores-tro" aria-current={!aktuel ? 'page' : undefined}>Oversigt</a>
+  {sider.map((s) => (
+    <a class="jump" href={`/vores-tro/${s.id}`} aria-current={aktuel === s.id ? 'page' : undefined}>{s.data.titel}</a>
+  ))}
+</nav>
+<style>
+  .tro-nav .jump[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+</style>

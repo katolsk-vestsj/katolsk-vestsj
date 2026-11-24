@@ -77,6 +77,6 @@ I billedets mylder af motiver kan man læse næsten hele Bibelen. Kerneteksten e
 
 ## Kirkerummet i ellipseform
 
-Den [liturgivenlige opstilling](https://katolsk-vestsj.dk/webside/Dokumenter/Liturgisk%20fornyelse.pdf) blev realiseret i sommeren 1999: bænkene står i en ellipse, med alter og ambo i ellipsens to brændpunkter og døbefont og påskelys i midten. "Hvor to eller tre er forsamlede i mit navn, er jeg til stede midt iblandt dem." Således fremgår det, at ordets og bordets liturgi er to ligeværdige størrelser.
+Den [liturgivenlige opstilling](/dokumenter/liturgisk-fornyelse.pdf) blev realiseret i sommeren 1999: bænkene står i en ellipse, med alter og ambo i ellipsens to brændpunkter og døbefont og påskelys i midten. "Hvor to eller tre er forsamlede i mit navn, er jeg til stede midt iblandt dem." Således fremgår det, at ordets og bordets liturgi er to ligeværdige størrelser.
 
 De fleste i menigheden er begejstrede, andre er tilfredse, ingen har ytret mishag.

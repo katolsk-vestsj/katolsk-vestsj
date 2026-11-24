@@ -60,4 +60,9 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   (Cloudflare Pages Function, edge-cached 15 min). The page script (`Kalender.astro`) refreshes from `/api/kalender`; on failure the snapshot stays.
   `src/lib/kalender-vis.ts` renders the list and has no deps (shared by build + browser).
 
-Next: set GitHub repo in `public/admin/config.yml`, Cloudflare Pages + Sveltia auth, set the 4 calendar secrets, remaining pages (Vores tro, Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
+- Vores tro: `/vores-tro` + `/vores-tro/[slug]` from `src/content/tro/*.md`; frontmatter `visning` = tekst | sektioner (## folds) | trin (### numbered) | links (document lists).
+- All 98 files linked from the old site (PDFs, one .docx) are copied to `public/boenner/` and `public/dokumenter/` (big ones recompressed with Ghostscript);
+  `content-source/link-mapping.json` maps old URL → new path. Use it when building the remaining pages; never link to katolsk-vestsj.dk/webside|onewebmedia (dies at DNS switch).
+- Site is deployed as a Cloudflare *Worker* (katolsk-vestsj.master-3ce.workers.dev), not Pages: `functions/` is ignored there, so /api/kalender needs a wrangler.jsonc + worker entry.
+
+Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
