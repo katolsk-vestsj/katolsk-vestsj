@@ -13,8 +13,10 @@ interface Props {
   /** church slug; omitted = all calendars (front page) */
   kirke?: string;
   dage?: number;
+  /** events shown before "Vis flere" (whole days are kept together) */
+  vis?: number;
 }
-const { kirke, dage = 14 } = Astro.props;
+const { kirke, dage = 14, vis = 8 } = Astro.props;
 
 const kirker = await getKirker();
 const info: Record<string, KildeInfo> = { faelles: { navn: 'Fælles', farve: '#8A6420' } };
@@ -61,10 +63,11 @@ if (visning === 'iframe') {
     <div class="kal"><p class="kal-tom">Kalenderen er ikke sat op endnu.</p></div>
   )
 ) : (
-<div class="kal" data-forside={forside ? '1' : ''} data-kilder={(forside ? alleKilder : kilder).join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)}>
+<div class="kal" data-forside={forside ? '1' : ''} data-kilder={(forside ? alleKilder : kilder).join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)} data-vis={vis}>
   <div class="kal-indhold" aria-live="polite">
     {opsat ? <Fragment set:html={html} /> : <p class="kal-tom">Kalenderen er ikke sat op endnu.</p>}
   </div>
+  <button type="button" class="btn btn-line kal-mere" hidden>Vis flere</button>
   {!kirke && (
     <div class="kal-legende" aria-hidden="true">
       {Object.values(info).map((i) => <span><span class="dot" style={`background:${i.farve}`}></span>{i.navn}</span>)}
@@ -76,7 +79,36 @@ if (visning === 'iframe') {
 <script>
   import { faellesMedKirke, filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
 
+  /**
+   * Show whole days until at least `limit` events are visible; hide the rest.
+   * Without JavaScript nothing is hidden, so the full list is always reachable.
+   */
+  function begraens(boks: HTMLElement, limit: number) {
+    const dage = [...boks.querySelectorAll<HTMLElement>('.kal-dag')];
+    let vist = 0;
+    for (const dag of dage) {
+      dag.hidden = vist >= limit;
+      if (!dag.hidden) vist += dag.querySelectorAll('.kal-ev').length;
+    }
+    const skjulte = dage.filter((d) => d.hidden);
+    const knap = boks.querySelector<HTMLButtonElement>('.kal-mere')!;
+    knap.hidden = skjulte.length === 0;
+    knap.textContent = `Vis flere (${skjulte.reduce((n, d) => n + d.querySelectorAll('.kal-ev').length, 0)})`;
+    boks.dataset.vist = String(vist);
+  }
+
   const bokse = document.querySelectorAll<HTMLElement>('.kal');
+  bokse.forEach((boks) => {
+    const skridt = Number(boks.dataset.vis) || 8;
+    begraens(boks, skridt);
+    boks.querySelector('.kal-mere')?.addEventListener('click', () => {
+      const foerste = boks.querySelector<HTMLElement>('.kal-dag[hidden]');
+      begraens(boks, Number(boks.dataset.vist) + skridt);
+      foerste?.querySelector<HTMLElement>('.kal-dato')?.setAttribute('tabindex', '-1');
+      foerste?.querySelector<HTMLElement>('.kal-dato')?.focus({ preventScroll: true });
+    });
+  });
+
   if (bokse.length) {
     fetch('/api/kalender', { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? (r.json() as Promise<KalSvar>) : Promise.reject(r.status)))
@@ -92,6 +124,7 @@ if (visning === 'iframe') {
             info,
             !!boks.dataset.visKirke,
           );
+          begraens(boks, Math.max(Number(boks.dataset.vist) || 0, Number(boks.dataset.vis) || 8));
         });
       })
       .catch(() => {
@@ -115,6 +148,10 @@ if (visning === 'iframe') {
   .kal :global(.kal-ev.aflyst strong), .kal :global(.kal-ev.aflyst .kal-tid) { text-decoration: line-through; color: var(--muted); }
   .kal :global(.kal-aflyst) { align-self: flex-start; margin-top: 2px; font-size: 12px; font-weight: 700; color: #fff; background: #A3333D; padding: 1px 8px; border-radius: 999px; text-decoration: none; }
   .kal :global(.kal-tom) { margin: 12px 0 0; color: var(--muted); }
+  .kal-mere { display: flex; margin: 14px auto 2px; }
+  .kal-mere[hidden] { display: none; }
+  .kal :global(.kal-dag[hidden]) { display: none; }
+  .kal :global(.kal-dato:focus) { outline: none; }
   .kal-legende { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-size: 13px; color: var(--muted); }
   .kal-legende .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
   @media (max-width: 760px) {
