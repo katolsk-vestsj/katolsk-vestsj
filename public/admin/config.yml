@@ -162,6 +162,22 @@ collections:
           - { label: Lister med dokumenter/links, value: links }
       - { name: body, label: Tekst, widget: markdown }
 
+  - name: forside
+    label: Forsiden
+    editor: { preview: false }
+    files:
+      - name: meddelelse
+        label: Meddelelse
+        file: src/content/forside/meddelelse.md
+        format: frontmatter
+        fields:
+          - { name: vis, label: "Vis meddelelsesboksen på forsiden", widget: boolean, default: true }
+          - name: body
+            label: "Meddelelse (tekst og billeder)"
+            widget: markdown
+            required: false
+            hint: "Boksen skjules helt, når teksten er tom eller kontakten ovenfor er slået fra."
+
   - name: indstillinger
     label: Indstillinger
     editor: { preview: false }

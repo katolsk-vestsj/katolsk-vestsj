@@ -83,6 +83,14 @@ const tro = defineCollection({
   }),
 });
 
+/** Front page announcement box (one file: meddelelse.md). Hidden when vis is off or the body is empty. */
+const forside = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/forside' }),
+  schema: z.object({
+    vis: z.boolean().default(true),
+  }),
+});
+
 const indstillinger = defineCollection({
   loader: file('./src/content/indstillinger.yml'),
   schema: z.object({
@@ -110,4 +118,4 @@ const indstillinger = defineCollection({
   }),
 });
 
-export const collections = { kirker, aktiviteter, handlinger, tro, indstillinger };
+export const collections = { kirker, aktiviteter, handlinger, tro, forside, indstillinger };

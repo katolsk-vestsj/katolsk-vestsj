@@ -14,7 +14,7 @@ Three Catholic churches, one shared parish priest. Site language: Danish.
 ## Information architecture
 - Church switcher (3 tabs) visible at the top of every page — the core requirement: "easy to click a parish and find what you need".
 - Pages:
-  - `/` Forside: "Vælg din kirke" (3 cards) → messer i ugen → præst/kontakt + "Jeg vil gerne …" shortcuts → kalender → kirkeskat → vores tro. Keep it short; no intro filler text (user feedback).
+  - `/` Forside: "Vælg din kirke" (3 cards) → meddelelsesboks (CMS: Forsiden → Meddelelse; hidden when empty or switched off) → præst/kontakt + "Jeg vil gerne …" shortcuts → kalender → kirkeskat → vores tro. Keep it short; no intro filler text (user feedback).
   - `/kirker/[slug]` one template for all three churches: hero, jump links, messetider, find vej (+ **parkering**, shown only if filled), menigheden, menighedsråd, aktiviteter, støt (MobilePay/bank), historie (collapsible), kalender + billeder.
   - `/kirkelige-handlinger` shared (dåb, kommunion, firmelse, skriftemål, konversion, vielse, syges salvelse, begravelse, messe for afdøde, attester).
   - `/aktiviteter` shared, filterable by church.
@@ -71,5 +71,9 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   The fælles Google calendar holds *every* church's events (parish's choice, 2026-11-24): front page = fælles only, coloured per church by
   `faellesMedKirke()` (church name in title/location, else same start time as a church-calendar event); church page = own calendar only.
   Env values may be iCal address, embed address or bare ID (`icsUrl()`/`kalenderId()`); embed/ID use the public feed. Local preview with live data: put the 4 URLs in `.env`, run `npm run forhaandsvisning`.
+
+- Branch `meddelelser` (from `kalender`): the front page's "Messer i ugen" table is replaced by a CMS announcement box
+  (`src/content/forside/meddelelse.md`: `vis` switch + markdown body with pictures). The old section is saved unchanged as
+  `src/components/MesserIUgen.astro` (re-enable with `<MesserIUgen />` in index.astro; `ugeTabel()` kept for it).
 
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

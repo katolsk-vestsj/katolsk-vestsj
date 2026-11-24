@@ -1,12 +1,17 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Kalender from '../components/Kalender.astro';
-import MesserIUgen from '../components/MesserIUgen.astro';
 import { getKirker, getSettings, getTro, groupMesser, tel, tint } from '../lib/site';
 
 const kirker = await getKirker();
 const s = await getSettings();
 const tro = await getTro();
+
+// Announcement box (CMS: Forsiden → Meddelelse). No text or switched off = no box at all.
+const meddelelse = await getEntry('forside', 'meddelelse');
+const visMeddelelse = !!meddelelse?.data.vis && !!meddelelse.body?.trim();
+const meddelelseHtml = visMeddelelse ? (meddelelse?.rendered?.html ?? '') : '';
 
 const vilGerne = [
   ['have mit barn døbt', 'daab'],
@@ -46,7 +51,13 @@ const vilGerne = [
     </div>
   </section>
 
-  <MesserIUgen />
+  {visMeddelelse && (
+    <section class="band" aria-label="Meddelelser">
+      <div class="wrap section">
+        <div class="prose meddelelse" set:html={meddelelseHtml} />
+      </div>
+    </section>
+  )}
 
   <section class="wrap section grid-2">
     <div id="kontakt" class="card praest">
@@ -118,6 +129,16 @@ const vilGerne = [
 
   .small { font-size: 14px; margin: 14px 0 0; }
 
+  /* no announcement box: don't stack the two sections' spacing */
+  .kirker-sec + .grid-2 { padding-top: 0; }
+  .meddelelse > :global(*) { max-width: 760px; }
+  .meddelelse > :global(:first-child) { margin-top: 0; }
+  .meddelelse > :global(:last-child) { margin-bottom: 0; }
+  .meddelelse :global(h1), .meddelelse :global(h2) { font-size: 28px; margin: 28px 0 12px; }
+  .meddelelse :global(h3) { font-size: 21px; margin: 22px 0 8px; }
+  .meddelelse :global(ul), .meddelelse :global(ol) { font-size: 17px; line-height: 1.65; padding-left: 22px; margin: 0 0 14px; }
+  .meddelelse :global(img) { border-radius: 12px; max-height: 420px; width: auto; margin: 4px 0 14px; }
+
   .praest { display: flex; flex-wrap: wrap; gap: 24px; }
   .praest-foto { width: 140px; height: 175px; object-fit: cover; border-radius: 12px; }
   .praest-info { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; }
@@ -145,5 +166,6 @@ const vilGerne = [
     .adr, .messer .more, .go { display: none; }
     .messer { border: 0; padding: 0; margin: 0; font-size: 14px; }
     .praest-foto { width: 88px; height: 110px; }
+    .meddelelse :global(h1), .meddelelse :global(h2) { font-size: 22px; }
   }
 </style>
