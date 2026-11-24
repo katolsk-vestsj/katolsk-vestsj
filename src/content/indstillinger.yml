@@ -12,9 +12,9 @@ site:
   # Kalendervisning: "egen" = sidens eget layout, "iframe" = Googles indlejrede kalender.
   kalender:
     forside: egen
-    slagelse: iframe
+    slagelse: egen
     holbaek: egen
-    kalundborg: iframe
+    kalundborg: egen
   kirkeskat:
     # TODO (sognet): bekræft – kildeteksten er fra 2014.
     tekst: Den katolske kirke i Danmark får ikke støtte fra staten. Af hver 1.000 kr. i kirkeskat går 600 kr. tilbage til din egen menighed. Bidraget giver fradrag på selvangivelsen.
