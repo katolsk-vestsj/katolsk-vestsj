@@ -197,7 +197,7 @@ collections:
             summary: "{{aar}} · {{album}}"
             hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
             fields:
-              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/slagelse/nye, public_folder: /galleri/slagelse/nye }
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/slagelse, public_folder: /galleri/slagelse }
               - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
               - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
       - name: holbaek
@@ -211,7 +211,7 @@ collections:
             summary: "{{aar}} · {{album}}"
             hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
             fields:
-              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/holbaek/nye, public_folder: /galleri/holbaek/nye }
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/holbaek, public_folder: /galleri/holbaek }
               - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
               - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
       - name: kalundborg
@@ -225,7 +225,7 @@ collections:
             summary: "{{aar}} · {{album}}"
             hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
             fields:
-              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/kalundborg/nye, public_folder: /galleri/kalundborg/nye }
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/kalundborg, public_folder: /galleri/kalundborg }
               - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
               - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
 
