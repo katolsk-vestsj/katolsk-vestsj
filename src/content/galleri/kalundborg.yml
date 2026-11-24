@@ -1,0 +1,26 @@
+# Billedgalleri – Skt. Mariæ Kirke. Redigeres i /admin → Billedgallerier.
+# aar: årstal (fx "2023") eller "kirken" for billeder af selve kirken. album: begivenhed (valgfri).
+# Store billeder gøres mindre ved upload i CMS'et; små udgaver laves af build. `npm run billeder` giver en fuld rapport.
+billeder:
+  - billede: /galleri/kalundborg/kirken/kirken-01.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-02.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-03.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-04.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-05.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-06.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-07.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-08.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-09.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-10.webp
+    aar: "kirken"
+  - billede: /galleri/kalundborg/kirken/kirken-11.webp
+    aar: "kirken"

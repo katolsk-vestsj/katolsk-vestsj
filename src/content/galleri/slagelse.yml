@@ -1,0 +1,657 @@
+# Billedgalleri – Vor Frue Kirke. Redigeres i /admin → Billedgallerier.
+# aar: årstal (fx "2023") eller "kirken" for billeder af selve kirken. album: begivenhed (valgfri).
+# Store billeder gøres mindre ved upload i CMS'et; små udgaver laves af build. `npm run billeder` giver en fuld rapport.
+billeder:
+  - billede: /galleri/slagelse/2016/nytaarsdags-messe-01.webp
+    aar: "2016"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2016/nytaarsdags-messe-02.webp
+    aar: "2016"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2016/nytaarsdags-messe-03.webp
+    aar: "2016"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2016/nytaarsdags-messe-04.webp
+    aar: "2016"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2016/nytaarsdags-messe-05.webp
+    aar: "2016"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-01.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-02.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-03.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-04.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-05.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-06.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/hellige-3-konger-07.webp
+    aar: "2016"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2016/nyt-processions-kors-01.webp
+    aar: "2016"
+    album: "Nyt processions kors"
+  - billede: /galleri/slagelse/2016/nyt-processions-kors-02.webp
+    aar: "2016"
+    album: "Nyt processions kors"
+  - billede: /galleri/slagelse/2016/nyt-processions-kors-03.webp
+    aar: "2016"
+    album: "Nyt processions kors"
+  - billede: /galleri/slagelse/2016/nyt-processions-kors-04.webp
+    aar: "2016"
+    album: "Nyt processions kors"
+  - billede: /galleri/slagelse/2016/titulaerfest-01.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-02.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-03.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-04.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-05.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-06.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-07.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-08.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/titulaerfest-09.webp
+    aar: "2016"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2016/hoestfest-01.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-02.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-03.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-04.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-05.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-06.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-07.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/hoestfest-08.webp
+    aar: "2016"
+    album: "Høstfest"
+  - billede: /galleri/slagelse/2016/juledags-messe-01.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2016/juledags-messe-02.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2016/juledags-messe-03.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2016/juledags-messe-04.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2016/juledags-messe-05.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2016/juledags-messe-06.webp
+    aar: "2016"
+    album: "Juledags messe"
+  - billede: /galleri/slagelse/2017/nytaarsdags-messe-01.webp
+    aar: "2017"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2017/nytaarsdags-messe-02.webp
+    aar: "2017"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2017/nytaarsdags-messe-03.webp
+    aar: "2017"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2017/nytaarsdags-messe-04.webp
+    aar: "2017"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2017/nytaarsdags-messe-05.webp
+    aar: "2017"
+    album: "Nytårsdags messe"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-01.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-02.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-03.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-04.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-05.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-06.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-07.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/hellige-3-konger-08.webp
+    aar: "2017"
+    album: "Hellige 3 konger"
+  - billede: /galleri/slagelse/2017/fastelavn-01.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/fastelavn-02.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/fastelavn-03.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/fastelavn-04.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/fastelavn-05.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/fastelavn-06.webp
+    aar: "2017"
+    album: "Fastelavn"
+  - billede: /galleri/slagelse/2017/titulaerfest-01.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-02.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-03.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-04.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-05.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-06.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-07.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-08.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-09.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-10.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-11.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-12.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-13.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-14.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/titulaerfest-15.webp
+    aar: "2017"
+    album: "Titulærfest"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-01.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-02.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-03.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-04.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-05.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-06.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-07.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-08.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-09.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-10.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-11.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-12.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-13.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-14.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-15.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-16.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-17.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-18.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-19.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-20.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-21.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/1-hellige-kommunion-22.webp
+    aar: "2017"
+    album: "1. Hellige Kommunion"
+  - billede: /galleri/slagelse/2017/pinse-01.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-02.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-03.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-04.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-05.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-06.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-07.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/pinse-08.webp
+    aar: "2017"
+    album: "Pinse"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-01.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-02.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-03.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-04.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-05.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-06.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-07.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-08.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-09.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-10.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-11.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-12.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-13.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-14.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/kristi-legeme-og-blods-fest-15.webp
+    aar: "2017"
+    album: "Kristi Legeme og Blods fest"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-01.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-02.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-03.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-04.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-05.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-06.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-07.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-08.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-09.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2017/sct-michaels-nat-10.webp
+    aar: "2017"
+    album: "Sct. Michaels Nat"
+  - billede: /galleri/slagelse/2018/skaertorsdag-01.webp
+    aar: "2018"
+    album: "Skærtorsdag"
+  - billede: /galleri/slagelse/2018/langfredag-01.webp
+    aar: "2018"
+    album: "Langfredag"
+  - billede: /galleri/slagelse/2018/velsignelse-af-paaskemad-01.webp
+    aar: "2018"
+    album: "Velsignelse af påskemad"
+  - billede: /galleri/slagelse/2018/velsignelse-af-paaskemad-02.webp
+    aar: "2018"
+    album: "Velsignelse af påskemad"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-01.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-02.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-03.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-04.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-05.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-06.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/paaskenats-messe-07.webp
+    aar: "2018"
+    album: "Påskenats messe"
+  - billede: /galleri/slagelse/2018/luciaoptog-01.webp
+    aar: "2018"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2018/luciaoptog-02.webp
+    aar: "2018"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2018/luciaoptog-03.webp
+    aar: "2018"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2018/luciaoptog-04.webp
+    aar: "2018"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2019/advent-01.webp
+    aar: "2019"
+    album: "Advent"
+  - billede: /galleri/slagelse/2019/advent-02.webp
+    aar: "2019"
+    album: "Advent"
+  - billede: /galleri/slagelse/2019/juledag-01.webp
+    aar: "2019"
+    album: "Juledag"
+  - billede: /galleri/slagelse/2019/juledag-02.webp
+    aar: "2019"
+    album: "Juledag"
+  - billede: /galleri/slagelse/2019/juledag-03.webp
+    aar: "2019"
+    album: "Juledag"
+  - billede: /galleri/slagelse/2019/juledag-04.webp
+    aar: "2019"
+    album: "Juledag"
+  - billede: /galleri/slagelse/2019/juledag-05.webp
+    aar: "2019"
+    album: "Juledag"
+  - billede: /galleri/slagelse/2020/paasken-01.webp
+    aar: "2020"
+    album: "Påsken"
+  - billede: /galleri/slagelse/2020/paasken-02.webp
+    aar: "2020"
+    album: "Påsken"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-01.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-02.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-03.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-04.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-05.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-06.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2020/firmelsesmesse-07.webp
+    aar: "2020"
+    album: "Firmelsesmesse"
+  - billede: /galleri/slagelse/2021/1-nytaarsdag-01.webp
+    aar: "2021"
+    album: "1. Nytårsdag"
+  - billede: /galleri/slagelse/2021/titularfest-01.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/titularfest-02.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/titularfest-03.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/titularfest-04.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/titularfest-05.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/titularfest-06.webp
+    aar: "2021"
+    album: "Titularfest"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-01.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-02.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-03.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-04.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-05.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-06.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/skt-michaels-nat-07.webp
+    aar: "2021"
+    album: "Skt. Michaels Nat"
+  - billede: /galleri/slagelse/2021/luciaoptog-01.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2021/luciaoptog-02.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2021/luciaoptog-03.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2021/luciaoptog-04.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2021/luciaoptog-05.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2021/luciaoptog-06.webp
+    aar: "2021"
+    album: "Luciaoptog"
+  - billede: /galleri/slagelse/2022/3-advent-med-luciaoptog-01.webp
+    aar: "2022"
+    album: "3. advent med Luciaoptog"
+  - billede: /galleri/slagelse/2022/3-advent-med-luciaoptog-02.webp
+    aar: "2022"
+    album: "3. advent med Luciaoptog"
+  - billede: /galleri/slagelse/2022/3-advent-med-luciaoptog-03.webp
+    aar: "2022"
+    album: "3. advent med Luciaoptog"
+  - billede: /galleri/slagelse/2022/3-advent-med-luciaoptog-04.webp
+    aar: "2022"
+    album: "3. advent med Luciaoptog"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-01.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-02.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-03.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-04.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-05.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/aeldreklub-udflugt-til-holbaek-og-oroe-06.webp
+    aar: "2023"
+    album: "Ældreklub udflugt til Holbæk og Orø"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-01.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-02.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-03.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-04.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-05.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/20-8-firmelsens-sakramente-modtaget-af-u-06.webp
+    aar: "2023"
+    album: "20/8: Firmelsens sakramente modtaget af unge fra alle 3 menigheder"
+  - billede: /galleri/slagelse/2023/1-advent-01.webp
+    aar: "2023"
+    album: "1. advent"
+  - billede: /galleri/slagelse/2023/1-advent-02.webp
+    aar: "2023"
+    album: "1. advent"
+  - billede: /galleri/slagelse/2023/1-advent-03.webp
+    aar: "2023"
+    album: "1. advent"
+  - billede: /galleri/slagelse/2023/1-advent-04.webp
+    aar: "2023"
+    album: "1. advent"
+  - billede: /galleri/slagelse/kirken/kirken-01.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-02.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-03.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-04.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-05.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-06.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-07.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-08.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-09.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-10.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-11.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-12.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/kirken/kirken-13.webp
+    aar: "kirken"
+  - billede: /galleri/slagelse/2015/renovering-2015-01.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-02.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-03.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-04.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-05.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-06.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-07.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-08.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-09.webp
+    aar: "2015"
+    album: "Renovering 2015"
+  - billede: /galleri/slagelse/2015/renovering-2015-10.webp
+    aar: "2015"
+    album: "Renovering 2015"

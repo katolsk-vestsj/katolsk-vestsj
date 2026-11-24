@@ -43,7 +43,6 @@ const kirker = defineCollection({
       )
       .default([]),
     facebook: z.string().optional(),
-    billeder: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
   }),
 });
 
@@ -83,6 +82,22 @@ const tro = defineCollection({
   }),
 });
 
+/** Photo galleries: one file per church (src/content/galleri/<kirke>.yml). Keep in sync with public/admin/config.yml */
+const galleri = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/galleri' }),
+  schema: z.object({
+    billeder: z
+      .array(
+        z.object({
+          billede: z.string(),
+          aar: z.string().regex(/^(\d{4}|kirken)$/, 'Skriv et årstal (fx 2024) eller "kirken"'),
+          album: z.string().optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
 /** Front page announcement box (one file: meddelelse.md). Hidden when vis is off or the body is empty. */
 const forside = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/forside' }),
@@ -118,4 +133,4 @@ const indstillinger = defineCollection({
   }),
 });
 
-export const collections = { kirker, aktiviteter, handlinger, tro, forside, indstillinger };
+export const collections = { kirker, aktiviteter, handlinger, tro, forside, galleri, indstillinger };

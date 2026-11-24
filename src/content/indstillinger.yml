@@ -8,7 +8,7 @@ site:
     sikkerEmail: bienkowski@katolsk.dk
     adresse: Frederiksgade 7, 4200 Slagelse
     traeffes: Træffes tirsdag til søndag, ved behov også mandag. Aftal gerne møde på telefon eller e-mail først.
-    foto: /billeder/praest.jpg
+    foto: /billeder/praest.webp
   # Kalendervisning: "egen" = sidens eget layout, "iframe" = Googles indlejrede kalender.
   kalender:
     forside: egen

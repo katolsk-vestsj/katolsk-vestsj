@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Lysboks from '../../../components/Lysboks.astro';
+import { getKirker, tint } from '../../../lib/site';
+import { getGalleri } from '../../../lib/galleri';
+
+export async function getStaticPaths() {
+  const kirker = await getKirker();
+  return kirker.map((k) => ({ params: { slug: k.id }, props: { kirke: k } }));
+}
+const { kirke } = Astro.props;
+const d = kirke.data;
+const g = await getGalleri(kirke.id, d.navn);
+---
+<Base title={`Billeder – ${d.navn}`} description={`Billedgalleri fra ${d.navn}, ${d.by}.`} aktuel={kirke.id} accent={d.farve}>
+  <section class="wrap intro">
+    <p class="eyebrow"><a href={`/kirker/${kirke.id}`}>← {d.navn}</a></p>
+    <h1 class="serif">Billedgalleri</h1>
+    <p class="lead">{g.antal} billeder fra {d.navn} i {d.by}.</p>
+    {g.aargange.length > 1 && (
+      <nav aria-label="Vælg år" class="chips aar-nav">
+        {g.aargange.map((a) => <a class="jump" href={`#aar-${a.id}`}>{a.titel} <span class="n">{a.antal}</span></a>)}
+      </nav>
+    )}
+  </section>
+
+  {g.antal === 0 ? (
+    <section class="wrap" style="padding-bottom:64px"><p class="muted">Der er endnu ingen billeder.</p></section>
+  ) : (
+    g.aargange.map((a) => (
+      <section class="wrap aargang" id={`aar-${a.id}`} aria-labelledby={`h-${a.id}`}>
+        <h2 class="h2" id={`h-${a.id}`}>{a.titel}</h2>
+        {a.albums.map((al) => (
+          <div class="album">
+            {al.titel && <h3>{al.titel}</h3>}
+            <div class="gitter">
+              {al.fotos.map((f) => (
+                <a href={f.billede} data-lysboks data-tekst={f.alt}>
+                  <img src={f.lille} alt={f.alt} loading="lazy" decoding="async" style={`background:${tint(d.farve)}`} />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))
+  )}
+  <Lysboks />
+</Base>
+
+<style>
+  .intro { padding-top: 48px; padding-bottom: 16px; }
+  .intro .eyebrow a { color: inherit; text-decoration: none; }
+  .intro .eyebrow a:hover { text-decoration: underline; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .aar-nav { margin-top: 24px; }
+  .aar-nav .n { margin-left: 6px; font-size: 12px; color: var(--muted); }
+  .aargang { padding-top: 24px; padding-bottom: 24px; scroll-margin-top: 12px; }
+  .aargang:last-of-type { padding-bottom: 64px; }
+  .aargang h2 { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .album + .album { margin-top: 24px; }
+  .album h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; }
+  .gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .gitter a { display: block; border-radius: 10px; overflow: hidden; }
+  .gitter img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .2s; }
+  .gitter a:hover img { transform: scale(1.03); }
+  @media (max-width: 760px) {
+    .intro { padding-top: 24px; }
+    h1 { font-size: 32px; }
+    .gitter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  }
+</style>

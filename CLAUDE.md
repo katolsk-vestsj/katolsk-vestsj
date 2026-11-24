@@ -49,7 +49,7 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - Content: `src/content/{kirker,aktiviteter,handlinger}/*.md` + `src/content/indstillinger.yml` (top-level key `site`). Schema in `src/content.config.ts` mirrors `public/admin/config.yml`.
 - Church history = markdown body; each `## ` becomes a `<details>` (`historieHtml()` in `src/lib/site.ts`; Astro 7's default Markdown processor has no rehype plugins).
 - Sections with `data-mobile-closed` are open on desktop and collapsed on phones (inline script in `Base.astro`).
-- Photos downloaded from the old site into `public/billeder/` (drawings cropped of their wooden frame).
+- Photos downloaded from the old site into `public/billeder/` (drawings cropped of their wooden frame); all WebP since 2026-11-24.
 - Fonts self-hosted via @fontsource (no Google Fonts requests).
 - Astro pinned to 7.4.1 because local Node is 22.23.1 (7.4.2+ needs >=22.23.4). Upgrade Node, then `npm i -E astro@latest`.
 - Open-question TODOs are YAML comments in the content files (`grep -rn TODO src`).
@@ -75,5 +75,14 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - Branch `meddelelser` (from `kalender`): the front page's "Messer i ugen" table is replaced by a CMS announcement box
   (`src/content/forside/meddelelse.md`: `vis` switch + markdown body with pictures). The old section is saved unchanged as
   `src/components/MesserIUgen.astro` (re-enable with `<MesserIUgen />` in index.astro; `ugeTabel()` kept for it).
+
+- Photo galleries (branch `galleri`): all 243 photos from the old site's albums (Vor Frue 222 incl. 2015–2023, Skt. Elisabeth 10, Skt. Mariæ 11)
+  in `public/galleri/<kirke>/<år|kirken>/` (WebP, max 1600px, made from the old site's originals) with thumbnails in `…/lille/*.webp`. Lists in `src/content/galleri/<kirke>.yml`
+  (billede, aar = year or "kirken", album = event); CMS: Billedgallerier. Church page shows 6 newest + button to `/kirker/<kirke>/galleri`
+  (Kirken first, then years newest first, grouped by event; lightbox `Lysboks.astro`).
+  Resolution: CMS uploads are scaled to max 1600px WebP in the browser (`media_libraries.default.config.transformations` in admin config).
+  The build (integration in astro.config.mjs) only makes *missing* thumbnails (existence check only – CI checkouts have equal mtimes) and warns about low-res new photos (scripts/billeder-lib.mjs).
+  `npm run billeder` (scripts/billeder.mjs) is the MANUAL full check: report (LAV <800px / STOR >1600px or >900 KB), thumbnails, `--ret` downsizes.
+  The old per-church `billeder` frontmatter is removed.
 
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

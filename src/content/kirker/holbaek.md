@@ -8,7 +8,7 @@ betegnelse: Sognekirke
 adresse: Carl Reffsvej 6A
 postnrBy: 4300 Holbæk
 beliggenhed: i Elisabeth-Centret
-foto: /billeder/holbaek-tegning.jpg
+foto: /billeder/holbaek-tegning.webp
 messer:
   - { dag: Lørdag, tid: "15:30", tekst: Søndagsmesse }
   - { dag: Onsdag, tid: "17:30", tekst: Messe }
@@ -43,17 +43,13 @@ raad:
   - { rolle: Suppleant, navn: Zdzislaw Socinski }
   - { rolle: Kasserer, navn: Paul Hanna (ikke medlem af rådet) }
   - { rolle: Pastoralrådet, navn: Jóhanna Hanusdottir, email: hanusdottir3@gmail.com }
-billeder:
-  - { src: /billeder/holbaek-kirkerum-1.jpg, alt: Kirkerummet i Skt. Elisabeth Kirke }
-  - { src: /billeder/holbaek-kirkerum-2.jpg, alt: Alteret i Skt. Elisabeth Kirke }
-  - { src: /billeder/holbaek-tagrytter.jpg, alt: Kirken set fra en lift }
 ---
 
 Montfortanerne begyndte at holde gudstjeneste i Holbæk i 1914. Elisabethiner-søstrene byggede kapellet i 1957, og da de forlod byen i 1974, blev det sognekirke under navnet Skt. Elisabeths Kirke. Det er den eneste menighed i Danmark, der bærer Elisabeth af Thüringens navn.
 
 ## Fra Skt. Lucii til Skt. Elisabeth
 
-![Den gamle kirke på Kastanievej](/billeder/holbaek-gammel.jpg)
+![Den gamle kirke på Kastanievej](/billeder/holbaek-gammel.webp)
 
 Skt. Elisabeth Kirke ligger i dag midt i "Elisabeth-Centret", som Holbæk Kommune har bygget som ældreboliger på Elisabethiner-søstrenes tidligere grund. Men kirken har kun været sognekirke siden 1974, og begyndelsen i Holbæk blev gjort allerede i 1914.
 
@@ -63,7 +59,7 @@ Søstrene opførte i stedet et kapel til eget brug ved deres kloster ("Søsterhu
 
 ## Restaureringen omkring 1990
 
-![Kirkerummet](/billeder/holbaek-kirkerum-1.jpg)
+![Kirkerummet](/billeder/holbaek-kirkerum-1.webp)
 
 Alterrummets podium er blevet udbygget, og seks store gulvkandelabre er anskaffet. Mariastatuen til højre for alteret erstatter siden 1987 en tidligere træfigur. Korsvejsstationerne blev udskiftet med fine korsvejsrelieffer, givet af Sankt Joseph Søstrene fra det nu nedlagte Sankt Josephs Hospital i København. Miniklokken ved sakristidøren blev erstattet af klokken fra kirken på Kastanievej, og orglet blev udskiftet med et bedre, placeret på et nyopført pulpitur over indgangsdøren (1993). Pulpituret blev muliggjort af en gave fra de hollandske Karl Borromæus Søstre, der siden 1986 har været repræsenteret i Holbæk.
 
@@ -71,13 +67,13 @@ Da det ny menighedshus i "Søsterhuset" åbnede i 1996, nymalede menigheden kirk
 
 ## Døbefont og billeder
 
-![Alteret](/billeder/holbaek-kirkerum-2.jpg)
+![Alteret](/billeder/holbaek-kirkerum-2.webp)
 
 Fra den gamle kirke på Kastanievej stammer den store, smukke romanske døbefont, hugget i fransk kalksten. I 1996 blev den placeret ved kirkens indgang. Seks kultegninger af Sr. Gabrielle (Benediktinerinderne i København), oprindelig tegnet til Sankt Elisabeths Hospital, hænger i menighedshuset og kirken: Louis-Marie de Montfort (1673–1716) til højre for alteret, og i våbenhuset kirkens værnehelgen, Elisabeth af Thüringen (1207–31), som giver de sultne at spise. På orgelpulpituret står en statue af hende med det såkaldte rosenunder. Til venstre for alteret ses et lille billede af Frans af Assisi (1181–1226), hvis spiritualitet fik afgørende betydning for Elisabeths liv.
 
 ## Tårn og klokker
 
-![Kirken set fra en lift](/billeder/holbaek-tagrytter.jpg)
+![Kirken set fra en lift](/billeder/holbaek-tagrytter.webp)
 
 En arv fra et medlem af menigheden, støttet af en anden arv til kirken, muliggjorde en ny kirkeklokke, som i foråret 2000 blev ophængt i kirkens nyrestaurerede, forstærkede spir (tagrytter), istandgjort af smedemester Fritz Rasmussen, Holbæk Ny Maskinværksted. Den nye klokke er støbt i Frankrig og bærer Louis-Marie de Montforts navn (diameter 52 cm). Den bruges til den daglige ringning og vidner om, at det var montfortanerne, som i 1914 bragte den katolske kirke tilbage til Holbæk. Den oprindelige lille klokke (diameter 35 cm), støbt i Tyskland og med Elisabeth af Thüringens navn, er fra søstrenes tid. Den er blevet nyophængt, og to nye ringemaskiner er installeret.
 

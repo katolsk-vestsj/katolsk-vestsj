@@ -8,7 +8,7 @@ betegnelse: Sognekirke
 adresse: Frederiksgade 7
 postnrBy: 4200 Slagelse
 beliggenhed: midt i byen mellem centrum og banegården
-foto: /billeder/slagelse-tegning.jpg
+foto: /billeder/slagelse-tegning.webp
 messer:
   - { dag: Søndag, tid: "10:00", tekst: Højmesse }
   - { dag: Mandag, tid: "12:00", tekst: Messe og Angelus }
@@ -50,9 +50,6 @@ raad:
   - { rolle: Medlemmer, navn: "Fabio Farah, Fadi Farah" }
   - { rolle: Suppleanter, navn: "Delima Sebamalairashan, Heidi Rom Petersen, Henrik Hjernø Sørensen, Jacob Schultz Andersen" }
   - { rolle: Pastoralrådet, navn: Jóhanna Hanusdottir, email: hanusdottir3@gmail.com }
-billeder:
-  - { src: /billeder/slagelse-hoejalter.jpg, alt: Højalteret i Vor Frue Kirke }
-  - { src: /billeder/slagelse-mariaalter.jpg, alt: Maria-alteret med Regina Cordium-gruppen }
 ---
 
 Kirken blev bygget 1930–31 af montfortanerne og indviet 16. maj 1931 til Jomfru Maria, Guds Nådes Moder og Midlerinde. Den regnes for en af de smukkeste katolske kirker i Danmark.
@@ -69,11 +66,11 @@ Kirkerummet består af hovedskib, sideskib og et virkeligt højkor (noget højer
 
 ## Højalteret og Maria-alteret
 
-![Højalteret](/billeder/slagelse-hoejalter.jpg)
+![Højalteret](/billeder/slagelse-hoejalter.webp)
 
 Højalteret i apsis er udført i sort marmor med malmdrevet tabernakeldør, flankeret af tilbedende engle. Det er et belgisk arbejde. Messinglysestagerne er lavet af et lokalt menighedsmedlem. Figurer, skåret i træ, forestillende Skt. Barbara (med kalken) og Skt. Katarina med hjulet, flankerer apsis. Celebrationsalteret midt i korrummet muliggør, at den celebrerende præst kan fejre messen vendt mod menigheden. Det er fremstillet af elementer fra den tidligere kommunionsbænk (alterskranke) og indviet i 1984.
 
-![Maria-alteret](/billeder/slagelse-mariaalter.jpg)
+![Maria-alteret](/billeder/slagelse-mariaalter.webp)
 
 Maria-alteret i sideskibet, udført i gult marmor, domineres af en kopi af den pompøse, montfortanske Maria-gruppe "Regina Cordium" (Hjerternes Dronning). Originalen, udhugget af Paolo Bartolini i 1911, står i montfortanernes hovedkirke i Rom. Montfortanernes stifter, den hellige Louis-Marie Grignion de Montfort (1673–1716), knæler for Himmeldronningens trone. Sin bog om den ægte Maria-fromhed har han lagt ved tronens fod. En engel bærer et bånd med indskriften: "Jeg er helt din". Gruppen er et forsøg på billedligt at udtrykke montfortansk spiritualitet.
 

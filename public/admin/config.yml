@@ -14,6 +14,18 @@ site_url: https://katolsk-vestsj.dk
 display_url: https://katolsk-vestsj.dk
 media_folder: public/billeder
 public_folder: /billeder
+# Uploaded photos are scaled to max 1600 px and saved as WebP in the browser before they are
+# committed, so a 6 MB phone photo becomes a few hundred KB. Thumbnails are made by the build.
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
 
 collections:
   - name: kirker
@@ -82,14 +94,6 @@ collections:
           - { name: navn, label: Navn(e), widget: string }
           - { name: telefon, label: Telefon, widget: string, required: false }
           - { name: email, label: E-mail, widget: string, required: false }
-      - name: billeder
-        label: Billeder
-        label_singular: Billede
-        widget: list
-        required: false
-        fields:
-          - { name: src, label: Billede, widget: image }
-          - { name: alt, label: Beskrivelse (for skærmlæsere), widget: string }
       - { name: body, label: Kirkens historie, widget: markdown, hint: "Hver overskrift (##) bliver en sektion, man kan folde ud." }
 
   - name: aktiviteter
@@ -177,6 +181,53 @@ collections:
             widget: markdown
             required: false
             hint: "Boksen skjules helt, når teksten er tom eller kontakten ovenfor er slået fra."
+
+  - name: galleri
+    label: Billedgallerier
+    editor: { preview: false }
+    files:
+      - name: slagelse
+        label: "Vor Frue · Slagelse"
+        file: src/content/galleri/slagelse.yml
+        fields:
+          - name: billeder
+            label: Billeder
+            label_singular: Billede
+            widget: list
+            summary: "{{aar}} · {{album}}"
+            hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
+            fields:
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/slagelse/nye, public_folder: /galleri/slagelse/nye }
+              - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
+              - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
+      - name: holbaek
+        label: "Skt. Elisabeth · Holbæk"
+        file: src/content/galleri/holbaek.yml
+        fields:
+          - name: billeder
+            label: Billeder
+            label_singular: Billede
+            widget: list
+            summary: "{{aar}} · {{album}}"
+            hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
+            fields:
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/holbaek/nye, public_folder: /galleri/holbaek/nye }
+              - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
+              - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
+      - name: kalundborg
+        label: "Skt. Mariæ · Kalundborg"
+        file: src/content/galleri/kalundborg.yml
+        fields:
+          - name: billeder
+            label: Billeder
+            label_singular: Billede
+            widget: list
+            summary: "{{aar}} · {{album}}"
+            hint: "Nye billeder lægges nederst. Store billeder gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led."
+            fields:
+              - { name: billede, label: Billede, widget: image, media_folder: /public/galleri/kalundborg/nye, public_folder: /galleri/kalundborg/nye }
+              - { name: aar, label: "År (fx 2025) eller \"kirken\"", widget: string, pattern: ['^(\d{4}|kirken)$', 'Skriv et årstal, fx 2025, eller kirken'] }
+              - { name: album, label: "Begivenhed (fx Påskenat)", widget: string, required: false }
 
   - name: indstillinger
     label: Indstillinger

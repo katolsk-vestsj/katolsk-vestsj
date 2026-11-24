@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Kalender from '../../components/Kalender.astro';
+import Lysboks from '../../components/Lysboks.astro';
+import { getGalleri } from '../../lib/galleri';
 import { getKirker, getSettings, groupMesser, foldSektioner, mapsUrl, md, tel, tint } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -10,6 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { kirke } = Astro.props;
+const galleri = await getGalleri(kirke.id, kirke.data.navn);
 const d = kirke.data;
 const s = await getSettings();
 const historie = foldSektioner(kirke.rendered?.html);
@@ -147,14 +150,22 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
       <summary><h2 class="h2">Kalender og billeder</h2><Fragment set:html={chevron} /></summary>
       <div class="sec-body kal-grid">
         <div class="kal-col"><Kalender kirke={kirke.id} dage={30} /></div>
-        {d.billeder.length > 0 && (
-          <div class="galleri">
-            {d.billeder.map((b) => <a href={b.src}><img src={b.src} alt={b.alt} loading="lazy" style={`background:${tint(d.farve)}`} /></a>)}
+        {galleri.antal > 0 && (
+          <div class="galleri-col">
+            <div class="galleri">
+              {galleri.udvalg.map((f) => (
+                <a href={f.billede} data-lysboks data-tekst={f.alt}>
+                  <img src={f.lille} alt={f.alt} loading="lazy" decoding="async" style={`background:${tint(d.farve)}`} />
+                </a>
+              ))}
+            </div>
+            <a class="btn btn-line galleri-knap" href={`/kirker/${kirke.id}/galleri`}>Se hele galleriet ({galleri.antal} billeder)</a>
           </div>
         )}
       </div>
     </details>
   </section>
+  <Lysboks />
 </Base>
 
 <style>
@@ -196,7 +207,9 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
   .sec > summary :global(svg) { display: none; }
 
   .kal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .galleri { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; align-content: start; }
+  .galleri-col { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .galleri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; width: 100%; }
+  .galleri a { display: block; border-radius: 12px; overflow: hidden; }
   .galleri img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 
   .mob-flex, .mob-inline { display: none; }
@@ -239,5 +252,7 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
     section.grid-2.section > * { flex-basis: 100%; }
     section.wrap.narrow, section.wrap:has(#kalender) { padding-bottom: 16px !important; }
     .kal-grid { grid-template-columns: 1fr; }
+    .galleri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .galleri-knap { align-self: stretch; }
   }
 </style>
