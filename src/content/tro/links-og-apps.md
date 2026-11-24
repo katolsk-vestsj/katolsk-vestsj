@@ -4,9 +4,6 @@ kort: Katolske hjemmesider og apps
 ingress: Hjemmesider om Den katolske Kirke i Danmark og apps til dagens læsninger, tidebønner og katekismus.
 orden: 5
 visning: links
-# Fra den gamle side. Udeladt (24.11.2026): Katolsk minileksikon (siden findes ikke længere),
-# Katolsk Orientering og Catholica (adresserne viderestiller nu til katolskhistorie.dk).
-# TODO (sognet): tjek om apps'ene stadig vedligeholdes, og tilføj evt. den nye adresse til Katolsk Orientering.
 ---
 
 Her er et udvalg af hjemmesider og apps, som kan være til hjælp i hverdagen som katolik.
@@ -23,7 +20,7 @@ Her er et udvalg af hjemmesider og apps, som kan være til hjælp i hverdagen so
 
 - [DUK](https://www.duk.dk) – Den katolske Kirkes børne- og ungdomsorganisation i Danmark
 - [Caritas Danmark](https://www.caritas.dk) – Den katolske Kirkes humanitære hjælpeorganisation
-- [Missio Danmark](https://www.missio.dk) – for verdenskirken og missionen
+- [Missio Danmark](http://missio.dk) – for verdenskirken og missionen
 
 ## Menighederne
 
