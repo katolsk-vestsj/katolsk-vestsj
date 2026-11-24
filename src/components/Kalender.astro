@@ -6,7 +6,7 @@
  *  - "iframe": Google's embedded agenda (free, no server code; the calendars must be public).
  */
 import { hentKalenderEnGang, kalenderId } from '../lib/kalender';
-import { filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
+import { faellesMedKirke, filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
 import { getKirker, getSettings } from '../lib/site';
 
 interface Props {
@@ -20,8 +20,12 @@ const kirker = await getKirker();
 const info: Record<string, KildeInfo> = { faelles: { navn: 'Fælles', farve: '#8A6420' } };
 for (const k of kirker) info[k.id] = { navn: k.data.by, farve: k.data.farve };
 
-const kilder: KalKilde[] = kirke ? [kirke as KalKilde, 'faelles'] : ['faelles', ...kirker.map((k) => k.id as KalKilde)];
-const visKirke = !kirke;
+// Front page = the "fælles" calendar (it holds every church's events), coloured per church.
+// Church page = that church's own calendar.
+const forside = !kirke;
+const kilder: KalKilde[] = forside ? ['faelles'] : [kirke as KalKilde];
+const visKirke = forside;
+const alleKilder = ['faelles', ...kirker.map((k) => k.id)] as KalKilde[];
 
 // Secrets come from the build environment (Cloudflare / local .env).
 const env = { ...process.env, ...import.meta.env };
@@ -46,7 +50,8 @@ if (visning === 'iframe') {
 } else {
   const svar = await hentKalenderEnGang(env);
   opsat = svar.konfigureret.length > 0;
-  html = opsat ? renderListe(filtrer(svar.events, kilder, dage), info, visKirke) : '';
+  const events = forside ? faellesMedKirke(svar.events) : svar.events;
+  html = opsat ? renderListe(filtrer(events, forside ? alleKilder : kilder, dage), info, visKirke) : '';
 }
 ---
 {visning === 'iframe' ? (
@@ -56,7 +61,7 @@ if (visning === 'iframe') {
     <div class="kal"><p class="kal-tom">Kalenderen er ikke sat op endnu.</p></div>
   )
 ) : (
-<div class="kal" data-kilder={kilder.join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)}>
+<div class="kal" data-forside={forside ? '1' : ''} data-kilder={(forside ? alleKilder : kilder).join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)}>
   <div class="kal-indhold" aria-live="polite">
     {opsat ? <Fragment set:html={html} /> : <p class="kal-tom">Kalenderen er ikke sat op endnu.</p>}
   </div>
@@ -69,7 +74,7 @@ if (visning === 'iframe') {
 )}
 
 <script>
-  import { filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
+  import { faellesMedKirke, filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
 
   const bokse = document.querySelectorAll<HTMLElement>('.kal');
   if (bokse.length) {
@@ -81,8 +86,9 @@ if (visning === 'iframe') {
           const kilder = (boks.dataset.kilder ?? '').split(',') as KalKilde[];
           const dage = Number(boks.dataset.dage) || 14;
           const info = JSON.parse(boks.dataset.info ?? '{}');
+          const events = boks.dataset.forside ? faellesMedKirke(svar.events) : svar.events;
           boks.querySelector('.kal-indhold')!.innerHTML = renderListe(
-            filtrer(svar.events, kilder, dage),
+            filtrer(events, kilder, dage),
             info,
             !!boks.dataset.visKirke,
           );

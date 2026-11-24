@@ -17,16 +17,38 @@ export const KILDER: Record<KalKilde, string> = {
 };
 
 /**
- * Google calendar ID for the iframe embed. The env var may hold the iCal address
- * (…/calendar/ical/<ID>/private-…/basic.ics) or the bare ID. Only the ID is returned,
- * never the private part of the address.
+ * The env var may hold any of:
+ *  - the iCal address  …/calendar/ical/<ID>/(private-…|public)/basic.ics
+ *  - the embed address …/calendar/embed?src=<ID>&…
+ *  - the bare ID        abc…@group.calendar.google.com
  */
+function raaVaerdi(env: Record<string, unknown>, kilde: KalKilde): string {
+  const v = env[KILDER[kilde]];
+  return typeof v === 'string' ? v.trim().replace(/^["']|["']$/g, '') : '';
+}
+
+/** Calendar ID (for the iframe). Never returns the private part of an iCal address. */
 export function kalenderId(env: Record<string, unknown>, kilde: KalKilde): string | undefined {
-  const v = typeof env[KILDER[kilde]] === 'string' ? (env[KILDER[kilde]] as string).trim() : '';
+  const v = raaVaerdi(env, kilde);
   if (!v) return undefined;
-  const m = v.match(/\/calendar\/ical\/([^/]+)\//);
-  if (m) return decodeURIComponent(m[1]);
-  return /^[^\s/]+@[^\s/]+$/.test(v) ? v : undefined;
+  const ical = v.match(/\/calendar\/ical\/([^/]+)\//);
+  if (ical) return decodeURIComponent(ical[1]);
+  if (/\/calendar\/embed\b/.test(v)) {
+    try {
+      return new URL(v.replace(/^webcal:/, 'https:')).searchParams.get('src') ?? undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  return /^[^\s/?&]+@[^\s/?&]+$/.test(v) ? v : undefined;
+}
+
+/** Address of the .ics feed: the given iCal address, or the public feed for an embed address / ID. */
+export function icsUrl(env: Record<string, unknown>, kilde: KalKilde): string | undefined {
+  const v = raaVaerdi(env, kilde);
+  if (/\/calendar\/ical\//.test(v) || /\.ics(\?|$)/.test(v)) return v.replace(/^webcal:/, 'https:');
+  const id = kalenderId(env, kilde);
+  return id ? `https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics` : undefined;
 }
 
 const MAX_OCCURRENCES = 5000; // safety net for endless RRULEs
@@ -109,12 +131,15 @@ export async function hentKalender(
   const konfigureret: KalKilde[] = [];
 
   const lister = await Promise.all(
-    (Object.entries(KILDER) as [KalKilde, string][]).map(async ([kilde, varName]) => {
-      const url = typeof env[varName] === 'string' ? (env[varName] as string).trim() : '';
-      if (!url) return [];
+    (Object.keys(KILDER) as KalKilde[]).map(async (kilde) => {
+      const url = icsUrl(env, kilde);
+      if (!url) {
+        if (raaVaerdi(env, kilde)) fejl.push(`${kilde}: ukendt format (brug iCal-adresse, embed-adresse eller kalender-ID)`);
+        return [];
+      }
       konfigureret.push(kilde);
       try {
-        const res = await fetchFn(url.replace(/^webcal:/, 'https:'), { headers: { accept: 'text/calendar' } });
+        const res = await fetchFn(url, { headers: { accept: 'text/calendar' } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return parseIcs(await res.text(), kilde, fra, til);
       } catch (e) {

@@ -80,3 +80,26 @@ export function renderListe(events: KalEvent[], info: Record<string, KildeInfo>,
   }
   return html + '</ol>';
 }
+
+const NOEGLEORD: [KalKilde, RegExp][] = [
+  ['slagelse', /vor frue|slagelse/i],
+  ['holbaek', /elisabeth|holbæk/i],
+  ['kalundborg', /mariæ|kalundborg/i],
+];
+
+/**
+ * Front page: the "fælles" calendar holds every church's events. Give each event its
+ * church (colour + name) – first by name in title/location, then by a church-calendar
+ * event starting at the same time. Anything else stays "fælles".
+ */
+export function faellesMedKirke(events: KalEvent[]): KalEvent[] {
+  const efterStart = new Map<string, KalKilde>();
+  for (const e of events) if (e.kilde !== 'faelles') efterStart.set(e.start, e.kilde);
+  return events
+    .filter((e) => e.kilde === 'faelles')
+    .map((e) => {
+      const tekst = `${e.titel} ${e.sted ?? ''}`;
+      const kirke = NOEGLEORD.find(([, re]) => re.test(tekst))?.[0] ?? efterStart.get(e.start);
+      return kirke ? { ...e, kilde: kirke } : e;
+    });
+}
