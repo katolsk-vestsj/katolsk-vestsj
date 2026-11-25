@@ -11,6 +11,8 @@ site:
     foto: /billeder/praest.webp
   # Kalendervisning: "egen" = sidens eget layout, "iframe" = Googles indlejrede kalender.
   kalender:
+    # model: "kirker" = én Google-kalender pr. kirke · "faelles" = én fælles kalender (kirken findes i titel/sted)
+    model: kirker
     forside: egen
     slagelse: egen
     holbaek: egen

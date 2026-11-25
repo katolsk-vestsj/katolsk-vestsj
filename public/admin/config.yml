@@ -381,6 +381,14 @@ collections:
                 label: Kalendervisning
                 widget: object
                 fields:
+                  - name: model
+                    label: Kalendermodel
+                    widget: select
+                    default: kirker
+                    hint: "Tre kirkekalendre: hver kirke har sin egen Google-kalender. Én fælles kalender: alle begivenheder i én kalender – skriv kirkens navn (Vor Frue, Skt. Elisabeth, Skt. Mariæ) i titel eller sted; uden kirkenavn vises begivenheden for alle tre."
+                    options:
+                      - { label: "Tre kirkekalendre", value: kirker }
+                      - { label: "Én fælles kalender", value: faelles }
                   - { name: forside, label: Forsiden, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
                   - { name: slagelse, label: Vor Frue · Slagelse, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }
                   - { name: holbaek, label: Skt. Elisabeth · Holbæk, widget: select, default: egen, options: [{ label: "Eget layout", value: egen }, { label: "Google-kalender (iframe)", value: iframe }] }

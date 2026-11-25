@@ -1,16 +1,18 @@
 ---
 /**
- * Calendar. Display per place is set in indstillinger.yml → kalender:
- *  - "egen":   our own list, rendered at build time (works without JavaScript) and
- *              refreshed in the browser from /api/kalender when that endpoint exists.
- *  - "iframe": Google's embedded agenda (free, no server code; the calendars must be public).
+ * Calendar. Model (one calendar per church, or one shared calendar) and display per place
+ * are set in indstillinger.yml → kalender (CMS: Indstillinger → Kalendervisning).
+ *  - "egen":   our own list. Rendered at build time (works without JavaScript); the page also
+ *              carries the data, so the browser removes events 1 hour after they end, and it
+ *              fetches live data from /api/kalender (worker/index.ts, ~15 min delay).
+ *  - "iframe": Google's embedded agenda (needs consent under GDPR – not used today).
  */
-import { hentKalenderEnGang, kalenderId } from '../lib/kalender';
-import { flet, filtrer, renderListe, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
+import { hentKalenderEnGang, kalenderId, kilderFor } from '../lib/kalender';
+import { filtrer, normaliser, renderListe, tilSide, type KalKilde, type KildeInfo } from '../lib/kalender-vis';
 import { getKirker, getSettings } from '../lib/site';
 
 interface Props {
-  /** church slug; omitted = all calendars (front page) */
+  /** church slug; omitted = all churches (front page) */
   kirke?: string;
   dage?: number;
   /** events shown before "Vis flere" (whole days are kept together) */
@@ -19,41 +21,42 @@ interface Props {
 const { kirke, dage = 14, vis = 8 } = Astro.props;
 
 const kirker = await getKirker();
-const info: Record<string, KildeInfo> = { faelles: { navn: 'Flere kirker', farve: '#8A6420' } };
+const info: Record<string, KildeInfo> = { faelles: { navn: 'Fælles', farve: '#8A6420' } };
 for (const k of kirker) info[k.id] = { navn: k.data.by, farve: k.data.farve };
 
-// Front page = the three church calendars merged (shared events once), coloured per church.
-// Church page = that church's own calendar.
-const forside = !kirke;
-const kilder: KalKilde[] = forside ? (kirker.map((k) => k.id) as KalKilde[]) : [kirke as KalKilde];
-const visKirke = forside;
-const alleKilder = ['faelles', ...kirker.map((k) => k.id)] as KalKilde[];
+const side = kirke as KalKilde | undefined;
+const visKirke = !side;
 
-// Secrets come from the build environment (Cloudflare / local .env).
+// Calendar addresses come from the build environment (Cloudflare build variables / local .env).
 const env = { ...process.env, ...import.meta.env };
 const s = await getSettings();
-const visning = s.kalender[(kirke ?? 'forside') as keyof typeof s.kalender] ?? 'egen';
+const model = s.kalender.model;
+const visning = s.kalender[(kirke ?? 'forside') as 'forside' | 'slagelse' | 'holbaek' | 'kalundborg'] ?? 'egen';
 
 let iframeSrc: string | undefined;
 let html = '';
+let data = '[]';
 let opsat = false;
 if (visning === 'iframe') {
   const params = new URLSearchParams({
     ctz: 'Europe/Copenhagen', mode: 'AGENDA', hl: 'da', wkst: '2',
     showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
   });
+  const kilder = model === 'faelles' ? kilderFor(model) : side ? [side] : kilderFor(model);
   for (const k of kilder) {
     const id = kalenderId(env, k);
     if (!id) continue;
     params.append('src', id);
-    params.append('color', info[k].farve);
+    params.append('color', (info[k] ?? info.faelles).farve);
   }
   if (params.has('src')) iframeSrc = `https://calendar.google.com/calendar/embed?${params}`;
 } else {
-  const svar = await hentKalenderEnGang(env);
+  const svar = await hentKalenderEnGang(env, model);
   opsat = svar.konfigureret.length > 0;
-  const events = forside ? flet(svar.events) : svar.events;
-  html = opsat ? renderListe(filtrer(events, forside ? alleKilder : kilder, dage), info, visKirke) : '';
+  const egne = tilSide(normaliser(svar.events, model), side);
+  html = opsat ? renderListe(filtrer(egne, dage), info, visKirke) : '';
+  // The browser re-renders from this data (dropping ended events), so carry 3 weeks extra.
+  data = JSON.stringify(filtrer(egne, dage + 21)).replace(/</g, '\\u003c');
 }
 ---
 {visning === 'iframe' ? (
@@ -63,7 +66,8 @@ if (visning === 'iframe') {
     <div class="kal"><p class="kal-tom">Kalenderen er ikke sat op endnu.</p></div>
   )
 ) : (
-<div class="kal" data-forside={forside ? '1' : ''} data-kilder={(forside ? alleKilder : kilder).join(',')} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)} data-vis={vis}>
+<div class="kal" data-kirke={kirke ?? ''} data-model={model} data-opsat={opsat ? '1' : ''} data-dage={dage} data-vis-kirke={visKirke ? '1' : ''} data-info={JSON.stringify(info)} data-vis={vis}>
+  <script type="application/json" class="kal-data" set:html={data} />
   <div class="kal-indhold" aria-live="polite">
     {opsat ? <Fragment set:html={html} /> : <p class="kal-tom">Kalenderen er ikke sat op endnu.</p>}
   </div>
@@ -77,7 +81,7 @@ if (visning === 'iframe') {
 )}
 
 <script>
-  import { flet, filtrer, renderListe, type KalKilde, type KalSvar } from '../lib/kalender-vis';
+  import { filtrer, normaliser, renderListe, tilSide, type KalEvent, type KalKilde, type KalSvar } from '../lib/kalender-vis';
 
   /**
    * Show whole days until at least `limit` events are visible; hide the rest.
@@ -97,10 +101,33 @@ if (visning === 'iframe') {
     boks.dataset.vist = String(vist);
   }
 
-  const bokse = document.querySelectorAll<HTMLElement>('.kal');
+  const events = new WeakMap<HTMLElement, KalEvent[]>();
+
+  /** Render the box from its data: ended events (1 hour after their end) are dropped. */
+  function tegn(boks: HTMLElement) {
+    const liste = events.get(boks);
+    if (!liste) return;
+    const info = JSON.parse(boks.dataset.info ?? '{}');
+    boks.querySelector('.kal-indhold')!.innerHTML = renderListe(
+      filtrer(liste, Number(boks.dataset.dage) || 14),
+      info,
+      !!boks.dataset.visKirke,
+    );
+    begraens(boks, Math.max(Number(boks.dataset.vist) || 0, Number(boks.dataset.vis) || 8));
+  }
+
+  const bokse = [...document.querySelectorAll<HTMLElement>('.kal')];
   bokse.forEach((boks) => {
     const skridt = Number(boks.dataset.vis) || 8;
-    begraens(boks, skridt);
+    if (boks.dataset.opsat) {
+      try {
+        events.set(boks, JSON.parse(boks.querySelector('.kal-data')?.textContent || '[]'));
+      } catch {
+        /* keep the build-time list */
+      }
+    }
+    if (events.has(boks)) tegn(boks);
+    else begraens(boks, skridt);
     boks.querySelector('.kal-mere')?.addEventListener('click', () => {
       const foerste = boks.querySelector<HTMLElement>('.kal-dag[hidden]');
       begraens(boks, Number(boks.dataset.vist) + skridt);
@@ -109,26 +136,24 @@ if (visning === 'iframe') {
     });
   });
 
+  // Drop events that have ended while the page is open.
+  if (bokse.length) setInterval(() => bokse.forEach(tegn), 5 * 60_000);
+
+  // Live data (worker/index.ts). Without it (local dev, no API key, Google down) the page data stays.
   if (bokse.length) {
     fetch('/api/kalender', { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? (r.json() as Promise<KalSvar>) : Promise.reject(r.status)))
       .then((svar) => {
-        if (!svar.konfigureret.length) return; // keep build-time text
+        if (!svar.konfigureret?.length) return;
         bokse.forEach((boks) => {
-          const kilder = (boks.dataset.kilder ?? '').split(',') as KalKilde[];
-          const dage = Number(boks.dataset.dage) || 14;
-          const info = JSON.parse(boks.dataset.info ?? '{}');
-          const events = boks.dataset.forside ? flet(svar.events) : svar.events;
-          boks.querySelector('.kal-indhold')!.innerHTML = renderListe(
-            filtrer(events, kilder, dage),
-            info,
-            !!boks.dataset.visKirke,
-          );
-          begraens(boks, Math.max(Number(boks.dataset.vist) || 0, Number(boks.dataset.vis) || 8));
+          const model = boks.dataset.model === 'faelles' ? 'faelles' : 'kirker';
+          const kirke = (boks.dataset.kirke || undefined) as KalKilde | undefined;
+          events.set(boks, tilSide(normaliser(svar.events, model), kirke));
+          tegn(boks);
         });
       })
       .catch(() => {
-        /* offline, local dev or Google down: the build-time snapshot stays */
+        /* keep the data from the build */
       });
   }
 </script>

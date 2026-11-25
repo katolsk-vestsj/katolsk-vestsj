@@ -1,14 +1,19 @@
 // Cloudflare Workers deploy config.
 // The site is built by the build command (`npm run build`, which has the KALENDER_* build
-// variables) and this file tells `wrangler deploy` to upload the finished dist/ folder as
-// static files. Without it, wrangler auto-configures the project and rebuilds it *without*
-// the build variables, so the calendars come out empty.
+// variables) and `wrangler deploy` uploads the finished dist/ folder as static files.
+// Without this file, wrangler auto-configures the project and rebuilds it *without* the
+// build variables, so the calendars come out empty.
+// worker/index.ts only runs for /api/* (live calendar); all other requests are plain static files.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "katolsk-vestsj",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
 }

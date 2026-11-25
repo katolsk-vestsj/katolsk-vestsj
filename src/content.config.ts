@@ -141,12 +141,13 @@ const indstillinger = defineCollection({
     }),
     kalender: z
       .object({
+        model: z.enum(['kirker', 'faelles']).default('kirker'),
         forside: z.enum(['egen', 'iframe']).default('egen'),
         slagelse: z.enum(['egen', 'iframe']).default('egen'),
         holbaek: z.enum(['egen', 'iframe']).default('egen'),
         kalundborg: z.enum(['egen', 'iframe']).default('egen'),
       })
-      .default({ forside: 'egen', slagelse: 'egen', holbaek: 'egen', kalundborg: 'egen' }),
+      .default({ model: 'kirker', forside: 'egen', slagelse: 'egen', holbaek: 'egen', kalundborg: 'egen' }),
     kirkeskat: z.object({ tekst: z.string(), tilmeldUrl: z.string() }),
     gaver: z.string(),
     webmaster: z.string(),

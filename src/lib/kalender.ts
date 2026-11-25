@@ -1,18 +1,17 @@
 /**
- * Google Calendar → simple event list.
- * Used at build time (snapshot in the HTML) and by the Cloudflare Pages Function
- * functions/api/kalender.ts (fresh data for the client).
+ * Google Calendar (.ics) → simple event list, at BUILD time (snapshot in the HTML).
+ * The live update (/api/kalender in worker/index.ts) uses Google's Calendar API instead,
+ * because parsing these feeds takes far more CPU than a free Worker request allows.
  *
- * The four calendars' *private* iCal addresses are secrets: they live in environment
- * variables (Cloudflare Pages → Settings → Variables), never in the repo or the CMS.
+ * Calendar addresses come from build variables (Cloudflare → Settings → Build → Variables),
+ * never from the repo or the CMS.
  */
 import ICAL from 'ical.js';
-import type { KalEvent, KalKilde, KalSvar } from './kalender-vis';
+import { KIRKER, type KalenderModel, type KalEvent, type KalKilde, type KalSvar } from './kalender-vis';
 
-// The front page is built from the three church calendars (the old shared "fælles"
-// calendar is no longer read, decided 2026-11-24). 'faelles' remains only as the
-// colour/label for events that are in several church calendars.
-export const KILDER: Partial<Record<KalKilde, string>> = {
+/** Env variable per calendar. Which ones are read depends on the model (see kilderFor). */
+export const KILDER: Record<KalKilde, string> = {
+  faelles: 'KALENDER_FAELLES',
   slagelse: 'KALENDER_SLAGELSE',
   holbaek: 'KALENDER_HOLBAEK',
   kalundborg: 'KALENDER_KALUNDBORG',
@@ -123,9 +122,22 @@ export function parseIcs(ics: string, kilde: KalKilde, fra: Date, til: Date): Ka
  * Fetch all configured calendars. A failing calendar doesn't break the others;
  * its name ends up in `fejl`.
  */
+/** The calendars a model reads: the shared one, or the three church calendars. */
+export const kilderFor = (model: KalenderModel): KalKilde[] => (model === 'faelles' ? ['faelles'] : [...KIRKER]);
+
+/** Calendar IDs per source for the model – for the live function. IDs only, never private addresses. */
+export function kalenderIder(env: Record<string, unknown>, model: KalenderModel): Partial<Record<KalKilde, string>> {
+  const ud: Partial<Record<KalKilde, string>> = {};
+  for (const k of kilderFor(model)) {
+    const id = kalenderId(env, k);
+    if (id) ud[k] = id;
+  }
+  return ud;
+}
+
 export async function hentKalender(
   env: Record<string, unknown>,
-  { dage = 90, fetchFn = fetch }: { dage?: number; fetchFn?: typeof fetch } = {},
+  { dage = 90, fetchFn = fetch, kilder = [...KIRKER] }: { dage?: number; fetchFn?: typeof fetch; kilder?: KalKilde[] } = {},
 ): Promise<KalSvar> {
   const fra = new Date(Date.now() - 6 * 3_600_000); // keep today's events a while after they started
   const til = new Date(Date.now() + dage * 86_400_000);
@@ -133,7 +145,7 @@ export async function hentKalender(
   const konfigureret: KalKilde[] = [];
 
   const lister = await Promise.all(
-    (Object.keys(KILDER) as KalKilde[]).map(async (kilde) => {
+    kilder.map(async (kilde) => {
       const url = icsUrl(env, kilde);
       if (!url) {
         if (raaVaerdi(env, kilde)) fejl.push(`${kilde}: ukendt format (brug iCal-adresse, embed-adresse eller kalender-ID)`);
@@ -157,11 +169,11 @@ export async function hentKalender(
 
 /** One fetch per build: every calendar on every page shares this result. */
 let enGang: Promise<KalSvar> | undefined;
-export function hentKalenderEnGang(env: Record<string, unknown>) {
-  enGang ??= hentKalender(env).then((svar) => {
+export function hentKalenderEnGang(env: Record<string, unknown>, model: KalenderModel) {
+  enGang ??= hentKalender(env, { kilder: kilderFor(model) }).then((svar) => {
     // Diagnostics for the build log: names only, never values.
-    const fundet = Object.values(KILDER).filter((n) => typeof env[n] === 'string' && (env[n] as string).trim());
-    console.log(`[kalender] variabler fundet: ${fundet.length ? fundet.join(', ') : 'INGEN'} · kalendre læst: ${svar.konfigureret.join(', ') || 'ingen'} · begivenheder: ${svar.events.length}`);
+    const fundet = kilderFor(model).map((k) => KILDER[k]).filter((n) => typeof env[n] === 'string' && (env[n] as string).trim());
+    console.log(`[kalender] model: ${model} · variabler fundet: ${fundet.length ? fundet.join(', ') : 'INGEN'} · kalendre læst: ${svar.konfigureret.join(', ') || 'ingen'} · begivenheder: ${svar.events.length}`);
     for (const f of svar.fejl) console.warn(`[kalender] ${f}`);
     return svar;
   });

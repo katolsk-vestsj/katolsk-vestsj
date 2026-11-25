@@ -12,7 +12,7 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 - Hver gang noget gemmes, bygger **Cloudflare** hjemmesiden på ny og lægger den ud. Det tager ca. 2 minutter.
 - Redaktørerne retter indholdet i redigeringsværktøjet på **https://katolsk-vestsj.dk/admin** (Sveltia CMS). Hver gang de gemmer, opdateres hjemmesiden.
   Indtil domænet er flyttet til den nye hjemmeside, er adressen **https://katolsk-vestsj.master-3ce.workers.dev/admin**.
-- **Kalenderen** hentes fra kirkernes Google-kalendre, hver gang hjemmesiden bygges.
+- **Kalenderen** hentes fra Google Kalender. Ændringer i Google ses på hjemmesiden efter **ca. et kvarter**, og en begivenhed forsvinder automatisk **1 time efter, at den er slut**.
 - **Der er intet, der skal opdateres eller vedligeholdes, for at hjemmesiden bliver ved med at virke.** Der er ingen server og ingen database. Rører ingen ved den i et par år, kører den stadig.
 - GitHub og Cloudflare bruges på deres gratis planer. Kun domænet koster penge.
 
@@ -23,7 +23,8 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 | **Arkivet med hjemmesiden** | GitHub-organisationen **katolsk-vestsj**, arkivet `katolsk-vestsj` (privat) | [udfyldes] – mindst **2 ejere** (Owner) | Redaktører er medlemmer med skriveadgang |
 | **Login-app til redigeringsværktøjet** | GitHub-app `sveltia-cms-auth-for-katolsk`, ejet af organisationen | følger organisationen | Skal være installeret på arkivet med *Contents: Read and write* |
 | **Hosting** | Cloudflare-konto (delt) med to "Workers": `katolsk-vestsj` (hjemmesiden) og `sveltia-cms-auth` (login) | [udfyldes] | Kontoen er allerede delt med flere administratorer |
-| **Kalendre** | Google Kalender – én kalender pr. kirke | [udfyldes] | Kalendrene skal være **offentlige** |
+| **Kalendre** | Google Kalender – én pr. kirke *eller* én fælles (se afsnit 3) | [udfyldes] | Kalendrene skal være **offentlige** |
+| **Google-nøgle til kalenderen** | Google Cloud-projekt med "Google Calendar API" og en API-nøgle | [udfyldes] | Gratis. Nøglen ligger i Cloudflare som hemmeligheden `GOOGLE_API_KEY` |
 | **Domæne** `katolsk-vestsj.dk` | one.com | [udfyldes] | Husk fornyelse/betaling |
 | **Webmaster-e-mail** | master@katolsk-vestsj.dk | [udfyldes] | Vises i hjemmesidens bund |
 
@@ -35,8 +36,11 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 - **Billeder** gøres automatisk mindre ved upload. Brug helst billeder på mindst 1200 px på den lange led.
 - **PDF'er** gøres *ikke* mindre automatisk. Hold dem helst under 5 MB. En skannet PDF kan let fylde 20 MB – gem den som "web" eller "skærm" fra skanneren eller fra Word.
 - **Referater** forsvinder automatisk fra hjemmesiden, når de er mere end 4 år gamle (regnet fra mødedatoen). De kan derefter slettes fra listen.
-- **Kalenderen** rettes i Google Kalender, ikke på hjemmesiden. Læg begivenheden i den rigtige kirkes kalender. En fælles begivenhed (fx en retrætedag for alle tre menigheder) lægges i hver deltagende kirkes kalender med samme titel og tidspunkt – forsiden viser den kun én gang.
-  Kalenderændringer kommer først med på hjemmesiden, næste gang den bygges (fx når nogen gemmer i redigeringsværktøjet).
+- **Kalenderen** rettes i Google Kalender, ikke på hjemmesiden. Ændringer ses på hjemmesiden efter ca. et kvarter.
+  Sognet kan vælge mellem to måder (*Indstillinger → Kalendervisning → Kalendermodel*):
+  - **Tre kirkekalendre:** hver kirke har sin egen Google-kalender. En fælles begivenhed (fx en retrætedag for alle tre menigheder) lægges i hver deltagende kirkes kalender med samme titel og tidspunkt – forsiden viser den kun én gang.
+  - **Én fælles kalender:** alle begivenheder i én kalender. Skriv kirkens navn i titlen eller som sted (Vor Frue/Slagelse, Skt. Elisabeth/Holbæk, Skt. Mariæ/Kalundborg). Står der intet kirkenavn, vises begivenheden for alle tre kirker.
+  Skiftes model, skal den valgte kalender være lagt ind i Cloudflare (afsnit 5).
 
 Hvad findes hvor i redigeringsværktøjet:
 
@@ -63,8 +67,9 @@ Hvad findes hvor i redigeringsværktøjet:
 | Symptom | Sandsynlig årsag | Hvad gør man |
 |---|---|---|
 | **Hjemmesiden opdateres ikke** efter at have gemt | Cloudflares bygning fejlede eller kører ikke | Cloudflare → Workers → `katolsk-vestsj` → *Deployments/Builds* → se den nyeste bygnings log. Fejlede den, så prøv *Retry build*. Er arkivet ikke forbundet (*Settings → Build → Git repository*), så forbind det igen til `katolsk-vestsj/katolsk-vestsj`. |
-| **Kalenderen er tom** ("Ingen begivenheder") | Google svarede ikke, da hjemmesiden blev bygget | *Retry build* i Cloudflare. I loggen viser linjen `[kalender] …`, hvor mange kalendre og begivenheder der blev fundet. |
-| **"Kalenderen er ikke sat op endnu"** | Byggevariablerne `KALENDER_…` mangler | Cloudflare → `katolsk-vestsj` → *Settings → Build → Variables and secrets*. Én variabel pr. kirke med kalenderens adresse. |
+| **Kalenderen er tom** ("Ingen begivenheder") | Google svarede ikke, eller kalendrene er ikke offentlige | Tjek at kalendrene er offentlige. *Retry build* i Cloudflare – i loggen viser linjen `[kalender] …` model, kalendre og antal begivenheder. |
+| **Kalenderen opdateres ikke af sig selv** (kun når nogen gemmer) | Google-nøglen mangler eller virker ikke | Cloudflare → `katolsk-vestsj` → *Settings → Variables and Secrets*: hemmeligheden `GOOGLE_API_KEY` skal findes. Åbn `/api/kalender` i browseren: et svar med `"GOOGLE_API_KEY mangler"` eller en fejl fra Google viser årsagen. |
+| **"Kalenderen er ikke sat op endnu"** | Byggevariablerne `KALENDER_…` mangler for den valgte kalendermodel | Cloudflare → `katolsk-vestsj` → *Settings → Build → Variables and secrets*. Tre kirkekalendre: `KALENDER_SLAGELSE`, `KALENDER_HOLBAEK`, `KALENDER_KALUNDBORG`. Én fælles kalender: `KALENDER_FAELLES`. Værdien er kalenderens adresse (embed-adresse, iCal-adresse eller kalender-ID). |
 | **"Du har ikke adgang til repositoriet"** i redigeringsværktøjet | Personen er ikke medlem med skriveadgang, eller login-appen er ikke installeret på arkivet | Tjek personens medlemskab (afsnit 4) og at appen er installeret: *github.com/organizations/katolsk-vestsj/settings/installations*. Log ud og ind igen i redigeringsværktøjet. |
 | **Login fejler** ("incorrect client credentials" el.lign.) | Login-appens hemmelige nøgle passer ikke med Cloudflare-workeren | Lav en ny *Client secret* i login-appen (GitHub) og læg den i workeren `sveltia-cms-auth` som `GITHUB_CLIENT_SECRET` (type *Secret*). |
 | **Redigeringsværktøjet starter ikke** | Sjældent. Værktøjet ligger på hjemmesiden selv | Prøv en anden browser. Virker hjemmesiden i øvrigt, så se bygningsloggen. |
@@ -74,9 +79,10 @@ Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tj
 ## 6. Det må man ikke
 
 - **Slette organisationen eller arkivet** på GitHub. Alt indhold og al historik ligger der.
-- **Afbryde Cloudflares forbindelse** til arkivet uden først at notere byggeindstillingerne: build command `npm run build`, deploy command `npx wrangler deploy`, og variablerne `KALENDER_SLAGELSE`, `KALENDER_HOLBAEK`, `KALENDER_KALUNDBORG`.
+- **Afbryde Cloudflares forbindelse** til arkivet uden først at notere byggeindstillingerne: build command `npm run build`, deploy command `npx wrangler deploy`, og byggevariablerne `KALENDER_SLAGELSE`, `KALENDER_HOLBAEK`, `KALENDER_KALUNDBORG` (og evt. `KALENDER_FAELLES`). Hemmeligheden `GOOGLE_API_KEY` ligger under *Variables and Secrets* og er ikke en byggevariabel.
 - **Lave en ny hemmelig nøgle** i login-appen uden at lægge den ind i workeren `sveltia-cms-auth` – ellers kan ingen logge ind.
 - **Gøre Google-kalendrene private** – så bliver kalenderen på hjemmesiden tom.
+- **Slette Google Cloud-projektet eller API-nøglen** – så holder kalenderen op med at opdatere sig selv (den viser stadig det, der var med ved sidste bygning).
 
 ## 7. Tjekliste – så sognet ikke afhænger af én person
 
@@ -98,6 +104,7 @@ Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tj
   npm run dev                 # udviklingsserver
   npm run forhaandsvisning    # byg + vis som på den rigtige side (inkl. byggetrin)
   ```
+- **Kalender:** bygningen læser kalendrene som iCal (`src/lib/kalender.ts`); live-opdateringen sker i `worker/index.ts` (`/api/kalender`) via Google Calendar API (`src/lib/kalender-api.ts`). Model, 1-timesreglen og fordelingen på kirker ligger ét sted: `src/lib/kalender-vis.ts`.
 - **Byggetrin** (i `astro.config.mjs`): kopierer Sveltia CMS til `/admin/sveltia/`, laver manglende miniaturebilleder, fjerner referater ældre end 4 år, og får fil-links til at åbne i ny fane.
 - **Billeder:** `npm run billeder` giver en fuld rapport over opløsning og laver miniaturer. `-- --ret` gør for store billeder mindre.
 - **Opdatere redigeringsværktøjet:** `npm install -E @sveltia/cms@<version>`, byg og test login, commit.

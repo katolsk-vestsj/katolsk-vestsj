@@ -57,7 +57,15 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - Astro pinned to 7.4.1 because local Node is 22.23.1 (7.4.2+ needs >=22.23.4). Upgrade Node, then `npm i -E astro@latest`.
 - Open-question TODOs are YAML comments in the content files (`grep -rn TODO src`).
 
-- Calendar: 3 Google calendars, one per church. Front page shows all three merged (14 days, colour per church); church page shows its own (30 days).
+- Calendar (finished 2026-11-25): model chosen in the CMS (`indstillinger.yml → kalender.model`): `kirker` = one Google calendar per
+  church (front page merges, shared events once), or `faelles` = one shared calendar, church found from title then location
+  (REGLER in kalender-vis.ts; no church = all three). Everything goes through `normaliser()` → events with `kirker[]`; `tilSide()` per page.
+  Events disappear 1 hour after they end (`UDLOEB_MS`). Build: .ics parsing (kalender.ts) → HTML + the data embedded per box (+21 days);
+  browser re-renders from that data at load and every 5 min (expiry without rebuild). Live: `worker/index.ts` handles only `/api/*`
+  (`run_worker_first`), `/api/kalender` = Google Calendar API (kalender-api.ts, needs runtime secret GOOGLE_API_KEY), edge-cached 15 min;
+  calendar IDs + model come from `/kalender-kilder.json` written at build (IDs only). iCal parsing in the Worker is impossible on the
+  free plan (real feeds: 0.4–1 s CPU vs 10 ms). Without the key the site still works (build data + expiry).
+- (older notes) Calendar: 3 Google calendars, one per church. Front page shows all three merged (14 days, colour per church); church page shows its own (30 days).
   Private iCal URLs are secrets in env vars `KALENDER_FAELLES|SLAGELSE|HOLBAEK|KALUNDBORG` (see `.env.example`), needed both at build and by the function.
   `src/lib/kalender.ts` (ical.js parsing, RRULE/EXDATE/RECURRENCE-ID/CANCELLED) is used at build time for a static snapshot and by `functions/api/kalender.ts`
   (Cloudflare Pages Function, edge-cached 15 min). The page script (`Kalender.astro`) refreshes from `/api/kalender`; on failure the snapshot stays.
@@ -111,4 +119,4 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   not patched on purpose (would break on every update). Update: `npm install -E @sveltia/cms@<version>`.
 - `DRIFT.md` (Danish) = operations manual for whoever takes over: accounts, editing, adding editors, troubleshooting, checklist. Keep it current.
 
-Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
+Next: create the Google API key (GOOGLE_API_KEY on the Worker), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
