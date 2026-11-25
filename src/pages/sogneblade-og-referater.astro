@@ -48,7 +48,6 @@ const antal = (a: { dokumenter: unknown[] }[]) => a.reduce((n, x) => n + x.dokum
 
   <section class="wrap blok" aria-labelledby="h-referater" style="padding-bottom:64px">
     <h2 class="h2" id="h-referater">Referater fra menighedsrådene</h2>
-    <p class="muted note">Referater fra de seneste {REFERAT_AAR} år. Ældre referater kan fås ved henvendelse til menighedsrådet.</p>
     <div class="kort-grid">
       {medReferater.map(({ k, referater }) => (
         <article class="card arkiv" id={`referater-${k.id}`} style={`--c:${k.data.farve}`}>
