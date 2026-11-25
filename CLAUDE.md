@@ -101,4 +101,8 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 
 - File links (pdf/doc/xls/ppt/odt) get `target="_blank" rel="noopener"` in a build:done step in astro.config.mjs (all pages, incl. CMS markdown; not in `npm run dev`).
 
+- Repo moved to the GitHub organisation `katolsk-vestsj` (2026-11-25): `katolsk-vestsj/katolsk-vestsj` (private, GitHub Free).
+  CMS `repo:` points there; Cloudflare's GitHub app is installed on the org. The CMS login GitHub App (Client ID Iv23livwBMrrGnRoTdxf)
+  must also be installed on the org with Contents: read & write; editors need org membership with Write access.
+
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
