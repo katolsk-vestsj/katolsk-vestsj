@@ -4,3 +4,5 @@ dist/
 .DS_Store
 .env
 .wrangler/
+# generated from node_modules/@sveltia/cms at build
+public/admin/sveltia/

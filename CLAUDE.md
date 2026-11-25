@@ -105,4 +105,10 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   CMS `repo:` points there; Cloudflare's GitHub app is installed on the org. The CMS login GitHub App (Client ID Iv23livwBMrrGnRoTdxf)
   must also be installed on the org with Contents: read & write; editors need org membership with Write access.
 
+- Sveltia CMS is self-hosted: pinned npm dependency `@sveltia/cms` (exact version), copied by the `sveltia-lokalt` build step to
+  `public/admin/sveltia/` (git-ignored, no .map files); `public/admin/index.html` loads `/admin/sveltia/sveltia-cms.js`. Verified to start with
+  unpkg/jsdelivr blocked. Sveltia still fetches optional helpers from unpkg (WebP encode, dayjs locale, pdfjs, heic …) and UI fonts from jsdelivr;
+  not patched on purpose (would break on every update). Update: `npm install -E @sveltia/cms@<version>`.
+- `DRIFT.md` (Danish) = operations manual for whoever takes over: accounts, editing, adding editors, troubleshooting, checklist. Keep it current.
+
 Next: calendar via Google Calendar API + Worker entry (ICS parsing exceeds the free 10 ms CPU), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
