@@ -1,53 +1,55 @@
-# Sogneblade – Skt. Elisabeth Kirke, Holbæk. Redigeres i /admin.
 sogneblade:
-  - titel: "Sommer"
-    aar: "2026"
+  - titel: Sommer
+    aar: '2026'
     fil: /dokumenter/sogneblade/holbaek/2026-sommer.pdf
-  - titel: "Advent"
-    aar: "2025"
+  - titel: Advent
+    aar: '2025'
     fil: /dokumenter/sogneblade/holbaek/2025-advent.pdf
-  - titel: "Sommer"
-    aar: "2025"
+  - titel: Sommer
+    aar: '2025'
     fil: /dokumenter/sogneblade/holbaek/2025-sommer.pdf
-  - titel: "Advent"
-    aar: "2024"
+  - titel: Advent
+    aar: '2024'
     fil: /dokumenter/sogneblade/holbaek/2024-advent.pdf
-  - titel: "Sommer"
-    aar: "2024"
+  - titel: Sommer
+    aar: '2024'
     fil: /dokumenter/sogneblade/holbaek/2024-sommer.pdf
-  - titel: "Advent"
-    aar: "2023"
+  - titel: Advent
+    aar: '2023'
     fil: /dokumenter/sogneblade/holbaek/2023-advent.pdf
-  - titel: "Sommer"
-    aar: "2023"
+  - titel: Sommer
+    aar: '2023'
     fil: /dokumenter/sogneblade/holbaek/2023-sommer.pdf
-  - titel: "Advent"
-    aar: "2022"
+  - titel: Advent
+    aar: '2022'
     fil: /dokumenter/sogneblade/holbaek/2022-advent.pdf
-  - titel: "Sommer"
-    aar: "2022"
+  - titel: Sommer
+    aar: '2022'
     fil: /dokumenter/sogneblade/holbaek/2022-sommer.pdf
-  - titel: "Advent"
-    aar: "2021"
+  - titel: Advent
+    aar: '2021'
     fil: /dokumenter/sogneblade/holbaek/2021-advent.pdf
-  - titel: "Sommer"
-    aar: "2021"
+  - titel: Sommer
+    aar: '2021'
     fil: /dokumenter/sogneblade/holbaek/2021-sommer.pdf
-  - titel: "December"
-    aar: "2020"
+  - titel: December
+    aar: '2020'
     fil: /dokumenter/sogneblade/holbaek/2020-december.pdf
-  - titel: "9. årg., nr. 2"
-    aar: "2020"
+  - titel: 9. årg., nr. 2
+    aar: '2020'
     fil: /dokumenter/sogneblade/holbaek/2020-9-aarg-nr-2.pdf
-  - titel: "9. årg., nr. 1"
-    aar: "2019"
+  - titel: 9. årg., nr. 1
+    aar: '2019'
     fil: /dokumenter/sogneblade/holbaek/2019-9-aarg-nr-1.pdf
-  - titel: "8. årg. nr. 2"
-    aar: "2019"
+  - titel: 8. årg. nr. 2
+    aar: '2019'
     fil: /dokumenter/sogneblade/holbaek/2019-8-aarg-nr-2.pdf
-  - titel: "8. årg. nr. 1"
-    aar: "2018"
+  - titel: 8. årg. nr. 1
+    aar: '2018'
     fil: /dokumenter/sogneblade/holbaek/2018-8-aarg-nr-1.pdf
-  - titel: "7. årg. nr. 2"
-    aar: "2018"
+  - titel: 7. årg. nr. 2
+    aar: '2018'
     fil: /dokumenter/sogneblade/holbaek/2018-7-aarg-nr-2.pdf
+filer:
+  - titel: Kirkeskat brochure
+    fil: /dokumenter/filer/holbaek/Kirkeskattefolder 2016.pdf
