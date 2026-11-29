@@ -25,6 +25,7 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 | **Kalendre** | Google Kalender – én pr. kirke *eller* én fælles (se afsnit 3) | [udfyldes] | Kalendrene skal være **offentlige** |
 | **Google-nøgle til kalenderen** | Google Cloud-projekt med "Google Calendar API" og en API-nøgle | [udfyldes] | Gratis. Nøglen ligger i Cloudflare som hemmeligheden `GOOGLE_API_KEY` |
 | **Domæne** `katolsk-vestsj.dk` | Registreret hos **one.com**; DNS hos **Cloudflare** (se afsnit 6) | [udfyldes] | Husk fornyelse/betaling hos one.com |
+| **Google Search Console** | Ejendommen `https://katolsk-vestsj.dk` (bekræftet med filen `public/google42638153c0de4df9.html`) | [udfyldes] | Viser om Google finder siderne. Filen må **ikke slettes** – så mister man adgangen |
 | **Webmaster-e-mail** | master@katolsk-vestsj.dk | [udfyldes] | Vises i hjemmesidens bund |
 
 ## 3. Redigering – det vigtigste for redaktører
@@ -83,6 +84,7 @@ Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tj
   - **DNSSEC** er slået til hos Cloudflare (DS-posten hos one.com/.dk passer til Cloudflare). Skal domænet en dag flyttes fra Cloudflare, så slå DNSSEC fra **først**, ellers holder domænet op med at virke.
 - **Hjemmesiden** er knyttet til domænet i Cloudflare: Worker `katolsk-vestsj` → *Settings → Domains & Routes*: `katolsk-vestsj.dk` (Custom domain) og ruten `*.katolsk-vestsj.dk/*`. `www` er en CNAME til `katolsk-vestsj.dk` med **proxy slået til** (orange sky) – ellers virker `www` ikke.
 - **Gamle adresser** fra den tidligere hjemmeside (fx `/kirkerne/vor-frue/…`, `/nyheder/sogneblad.html` og gamle PDF-links) viderestilles automatisk til de nye sider. Listen ligger i `public/_redirects`.
+- **Søgemaskiner:** sitemap'en (`/sitemap-index.xml`) laves automatisk ved hver bygning og er tilmeldt i Google Search Console. `public/robots.txt` peger på den og holder `/admin/` ude af søgeresultaterne.
 - **Efter en DNS-ændring** kan det tage op til 24 timer, før alle ser ændringen, fordi internetudbydere husker de gamle svar. Om DNS er rigtig "ude i verden", kan tjekkes på https://dns.google (skriv domænet). Ser en enkelt computer det forkerte: genstart routeren, eller vent.
 - **Computerens DNS skal være "automatisk"** (eller fx 1.1.1.1) – aldrig Cloudflares navneservere (`…ns.cloudflare.com`/108.162.x.x). De svarer kun for domænerne hos Cloudflare, og alt andet holder op med at virke.
 

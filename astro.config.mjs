@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import { readdirSync, rmSync, existsSync, readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import sitemap from '@astrojs/sitemap';
 import { manglendeThumbs } from './scripts/billeder-lib.mjs';
 import { referatFiler, REFERAT_AAR } from './scripts/referater-lib.mjs';
 
@@ -92,5 +93,5 @@ const filerINyFane = {
 export default defineConfig({
   site: 'https://katolsk-vestsj.dk',
   trailingSlash: 'ignore',
-  integrations: [sveltiaLokalt, smaaUdgaver, udloebneReferater, filerINyFane],
+  integrations: [sitemap(), sveltiaLokalt, smaaUdgaver, udloebneReferater, filerINyFane],
 });

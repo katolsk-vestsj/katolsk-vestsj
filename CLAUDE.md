@@ -127,4 +127,7 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   pages and 296/297 old documents; every target verified 200 with `wrangler dev`. Paths are percent-encoded as browsers send them,
   incl. NFD variants (one.com used decomposed å) and the old menu's double-encoded `/aktiviteter%2520%2526%2520undervisning/`.
 
+- Sitemap via `@astrojs/sitemap` (pages only, no PDFs) + `public/robots.txt` (blocks /admin/). Google Search Console verified with
+  `public/google42638153c0de4df9.html` (keep it).
+
 Next: CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
