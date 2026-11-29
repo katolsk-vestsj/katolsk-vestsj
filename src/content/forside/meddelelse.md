@@ -1,7 +1,5 @@
 ---
-# Redigeres i /admin → Forsiden → Meddelelse.
-# Boksen vises kun, når "vis" er slået til OG der står tekst nedenfor.
-vis: true
+vis: false
 ---
 
 ## Vigtige meddelelser
