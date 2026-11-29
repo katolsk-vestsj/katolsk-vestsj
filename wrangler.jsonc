@@ -9,6 +9,8 @@
   "name": "katolsk-vestsj",
   "compatibility_date": "2026-11-01",
   "main": "worker/index.ts",
+  // Keep variables/secrets added in the Cloudflare dashboard (e.g. GOOGLE_API_KEY) when deploying from GitHub.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
