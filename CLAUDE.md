@@ -119,4 +119,11 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   not patched on purpose (would break on every update). Update: `npm install -E @sveltia/cms@<version>`.
 - `DRIFT.md` (Danish) = operations manual for whoever takes over: accounts, editing, adding editors, troubleshooting, checklist. Keep it current.
 
-Next: create the Google API key (GOOGLE_API_KEY on the Worker), CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).
+- Domain live on the new site (2026-11-29): registered at one.com, DNS at Cloudflare (dale/emely.ns.cloudflare.com, DNSSEC on, DS matches),
+  email MX at Google. Worker custom domain `katolsk-vestsj.dk` + route `*.katolsk-vestsj.dk/*`; `www` = proxied CNAME; workers.dev disabled.
+- `public/_redirects` (Workers static assets): old One.com addresses → new pages/files. Generated once from the Wayback Machine list of the
+  old site (2014–2024) + content-source/link-mapping.json: 195 fixed + 23 splat rules (fixed ones must stay above splats), covers 190/194 old
+  pages and 296/297 old documents; every target verified 200 with `wrangler dev`. Paths are percent-encoded as browsers send them,
+  incl. NFD variants (one.com used decomposed å) and the old menu's double-encoded `/aktiviteter%2520%2526%2520undervisning/`.
+
+Next: CMS repo access for the GitHub App, remaining pages (Kirkeskat, Links og apps, Downloads, Nyheder, Referater).

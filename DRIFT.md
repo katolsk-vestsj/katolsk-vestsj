@@ -11,7 +11,6 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 - **Hjemmesiden er en samling filer** (tekster, billeder, PDF'er) i et arkiv hos **GitHub**.
 - Hver gang noget gemmes, bygger **Cloudflare** hjemmesiden på ny og lægger den ud. Det tager ca. 2 minutter.
 - Redaktørerne retter indholdet i redigeringsværktøjet på **https://katolsk-vestsj.dk/admin** (Sveltia CMS). Hver gang de gemmer, opdateres hjemmesiden.
-  Indtil domænet er flyttet til den nye hjemmeside, er adressen **https://katolsk-vestsj.master-3ce.workers.dev/admin**.
 - **Kalenderen** hentes fra Google Kalender. Ændringer i Google ses på hjemmesiden efter **ca. et kvarter**, og en begivenhed forsvinder automatisk **1 time efter, at den er slut**.
 - **Der er intet, der skal opdateres eller vedligeholdes, for at hjemmesiden bliver ved med at virke.** Der er ingen server og ingen database. Rører ingen ved den i et par år, kører den stadig.
 - GitHub og Cloudflare bruges på deres gratis planer. Kun domænet koster penge.
@@ -25,7 +24,7 @@ Felter markeret **[udfyldes]** skal udfyldes af sognet.
 | **Hosting** | Cloudflare-konto (delt) med to "Workers": `katolsk-vestsj` (hjemmesiden) og `sveltia-cms-auth` (login) | [udfyldes] | Kontoen er allerede delt med flere administratorer |
 | **Kalendre** | Google Kalender – én pr. kirke *eller* én fælles (se afsnit 3) | [udfyldes] | Kalendrene skal være **offentlige** |
 | **Google-nøgle til kalenderen** | Google Cloud-projekt med "Google Calendar API" og en API-nøgle | [udfyldes] | Gratis. Nøglen ligger i Cloudflare som hemmeligheden `GOOGLE_API_KEY` |
-| **Domæne** `katolsk-vestsj.dk` | one.com | [udfyldes] | Husk fornyelse/betaling |
+| **Domæne** `katolsk-vestsj.dk` | Registreret hos **one.com**; DNS hos **Cloudflare** (se afsnit 6) | [udfyldes] | Husk fornyelse/betaling hos one.com |
 | **Webmaster-e-mail** | master@katolsk-vestsj.dk | [udfyldes] | Vises i hjemmesidens bund |
 
 ## 3. Redigering – det vigtigste for redaktører
@@ -74,17 +73,29 @@ Hvad findes hvor i redigeringsværktøjet:
 | **Login fejler** ("incorrect client credentials" el.lign.) | Login-appens hemmelige nøgle passer ikke med Cloudflare-workeren | Lav en ny *Client secret* i login-appen (GitHub) og læg den i workeren `sveltia-cms-auth` som `GITHUB_CLIENT_SECRET` (type *Secret*). |
 | **Redigeringsværktøjet starter ikke** | Sjældent. Værktøjet ligger på hjemmesiden selv | Prøv en anden browser. Virker hjemmesiden i øvrigt, så se bygningsloggen. |
 
-Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tjenester. Enkelte bekvemmeligheder hentes dog udefra (unpkg.com/jsdelivr.net): billedformat-konvertering ved upload, dansk datovælger, PDF-forhåndsvisning og skrifttyper. Er de nede, virker værktøjet stadig – man kan logge ind, rette og gemme. Det kan så ske, at et billede ikke bliver gjort mindre ved upload; `npm run billeder -- --ret` kan rette det bagefter (se afsnit 8).
+Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tjenester. Enkelte bekvemmeligheder hentes dog udefra (unpkg.com/jsdelivr.net): billedformat-konvertering ved upload, dansk datovælger, PDF-forhåndsvisning og skrifttyper. Er de nede, virker værktøjet stadig – man kan logge ind, rette og gemme. Det kan så ske, at et billede ikke bliver gjort mindre ved upload; `npm run billeder -- --ret` kan rette det bagefter (se afsnit 9).
 
-## 6. Det må man ikke
+## 6. Domænet
 
+- **Registrering** (ejerskab og årlig betaling) er hos **one.com**. Det eneste, der står hos one.com, er, at domænets navneservere er Cloudflares (`dale.ns.cloudflare.com` og `emely.ns.cloudflare.com`).
+- **DNS** (hvor hjemmeside og e-mail bor) styres hos **Cloudflare** → *Domains → katolsk-vestsj.dk → DNS*.
+  - **E-mail** kører hos Google: MX-posterne (`aspmx.l.google.com` m.fl.) og evt. TXT-poster til e-mail må **ikke slettes**.
+  - **DNSSEC** er slået til hos Cloudflare (DS-posten hos one.com/.dk passer til Cloudflare). Skal domænet en dag flyttes fra Cloudflare, så slå DNSSEC fra **først**, ellers holder domænet op med at virke.
+- **Hjemmesiden** er knyttet til domænet i Cloudflare: Worker `katolsk-vestsj` → *Settings → Domains & Routes*: `katolsk-vestsj.dk` (Custom domain) og ruten `*.katolsk-vestsj.dk/*`. `www` er en CNAME til `katolsk-vestsj.dk` med **proxy slået til** (orange sky) – ellers virker `www` ikke.
+- **Gamle adresser** fra den tidligere hjemmeside (fx `/kirkerne/vor-frue/…`, `/nyheder/sogneblad.html` og gamle PDF-links) viderestilles automatisk til de nye sider. Listen ligger i `public/_redirects`.
+- **Efter en DNS-ændring** kan det tage op til 24 timer, før alle ser ændringen, fordi internetudbydere husker de gamle svar. Om DNS er rigtig "ude i verden", kan tjekkes på https://dns.google (skriv domænet). Ser en enkelt computer det forkerte: genstart routeren, eller vent.
+- **Computerens DNS skal være "automatisk"** (eller fx 1.1.1.1) – aldrig Cloudflares navneservere (`…ns.cloudflare.com`/108.162.x.x). De svarer kun for domænerne hos Cloudflare, og alt andet holder op med at virke.
+
+## 7. Det må man ikke
+
+- **Ændre domænets navneservere hos one.com** eller slette DNS-poster hos Cloudflare uden at vide præcis hvorfor – det kan tage både hjemmeside og e-mail ned.
 - **Slette organisationen eller arkivet** på GitHub. Alt indhold og al historik ligger der.
 - **Afbryde Cloudflares forbindelse** til arkivet uden først at notere byggeindstillingerne: build command `npm run build`, deploy command `npx wrangler deploy`, og byggevariablerne `KALENDER_SLAGELSE`, `KALENDER_HOLBAEK`, `KALENDER_KALUNDBORG` (og evt. `KALENDER_FAELLES`). Hemmeligheden `GOOGLE_API_KEY` ligger under *Variables and Secrets* og er ikke en byggevariabel.
 - **Lave en ny hemmelig nøgle** i login-appen uden at lægge den ind i workeren `sveltia-cms-auth` – ellers kan ingen logge ind.
 - **Gøre Google-kalendrene private** – så bliver kalenderen på hjemmesiden tom.
 - **Slette Google Cloud-projektet eller API-nøglen** – så holder kalenderen op med at opdatere sig selv (den viser stadig det, der var med ved sidste bygning).
 
-## 7. Tjekliste – så sognet ikke afhænger af én person
+## 8. Tjekliste – så sognet ikke afhænger af én person
 
 - [x] Cloudflare-kontoen er delt med flere administratorer.
 - [ ] Mindst **2 ejere** af GitHub-organisationen. Når de tre redaktører tilføjes, så gør mindst én af dem til **Owner**.
@@ -94,7 +105,7 @@ Redigeringsværktøjet ligger på hjemmesiden selv og afhænger ikke af andre tj
 
 ---
 
-## 8. For en udvikler
+## 9. For en udvikler
 
 - **Teknik:** Astro (statisk) + Sveltia CMS. Indhold i `src/content/` (Markdown/YAML), filer i `public/`. Projektets detaljer og beslutninger står i `CLAUDE.md`.
 - **Kom i gang:**
