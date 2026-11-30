@@ -2,7 +2,7 @@
 navn: Vor Frue Kirke
 kortnavn: Vor Frue
 by: Slagelse
-farve: "#2C5A8C"
+farve: '#2C5A8C'
 orden: 1
 betegnelse: Sognekirke
 adresse: Frederiksgade 7
@@ -10,15 +10,27 @@ postnrBy: 4200 Slagelse
 beliggenhed: midt i byen mellem centrum og banegården
 foto: /billeder/slagelse-tegning.webp
 messer:
-  - { dag: Søndag, tid: "10:00", tekst: Højmesse }
-  - { dag: Mandag, tid: "12:00", tekst: Messe og Angelus }
-  - { dag: Tirsdag, tid: "12:00", tekst: Messe og Angelus }
-  - { dag: Onsdag, tid: "12:00", tekst: Messe og Angelus }
-  - { dag: Torsdag, tid: "12:00", tekst: Messe og Angelus }
-  - { dag: Fredag, tid: "17:30", tekst: Messe og sakramental tilbedelse }
+  - dag: Søndag
+    tid: '10:00'
+    tekst: Højmesse
+  - dag: Mandag
+    tid: '12:00'
+    tekst: Messe og Angelus
+  - dag: Tirsdag
+    tid: '12:00'
+    tekst: Messe og Angelus
+  - dag: Onsdag
+    tid: '12:00'
+    tekst: Messe og Angelus
+  - dag: Torsdag
+    tid: '12:00'
+    tekst: Messe og Angelus
+  - dag: Fredag
+    tid: '17:30'
+    tekst: Messe og sakramental tilbedelse
 maanedlige:
   - hvornaar: 1. lørdag
-    tid: "10:00"
+    tid: '10:00'
     tekst: Messe til ære for Jomfru Marias rene Hjerte, efterfulgt af Det Lauretanske Litani
     kort: Marias rene Hjerte
 messeNoter:
@@ -26,30 +38,49 @@ messeNoter:
   - I påsketiden (påskenat til og med pinse) bedes Regina Coeli i stedet for Angelus.
   - Skriftemål i god tid før messen, efter messen eller efter aftale.
   - Kirkekaffe efter Højmessen.
-findVej: >-
-  Få minutters gang fra banegården og rutebilstationen. På hverdage i vinterhalvåret
-  fejres messen i Skt. Montforts kapel over sakristiet, med indgang i venstre side af kirken.
-  Forhallen er normalt åben fra morgen til sen aften. Ønsker du at se kirken, så henvend dig
-  i præstegården bag kirken.
-# TODO (sognet): tekst om parkering, hvis menigheden ønsker det. Tom = vises ikke.
-parkering: ""
+findVej: Få minutters gang fra banegården og rutebilstationen. På hverdage i vinterhalvåret fejres messen i Skt. Montforts kapel over sakristiet, med indgang i venstre side af kirken. Forhallen er normalt åben fra morgen til sen aften. Ønsker du at se kirken, så henvend dig i præstegården bag kirken.
+parkering: ''
 menigheden: |-
   Slagelse er med godt 500 medlemmer en af de mellemstore katolske provinsmenigheder. Søndagsmessen står centralt i menighedens liv. Liturgien fejres så højtideligt som muligt, med gode organister og dygtige ministranter.
 
   Vi prøver også at være menighed uden for kirkebygningen: med kirkekaffe efter søndagsmessen, ungdomsarbejde og ældreklub. Undervisningen af børn og unge hver anden søndag i skoleåret prioriterer vi højt, fordi der aldrig har været en katolsk skole på Vestsjælland.
 
   Sognepræsten bringer gerne kommunionen til syge og ældre og besøger gerne alle, der ønsker det.
-mobilepay: "545556"
-bank: { navn: Arbejdernes Landsbank, konto: 5356 0000320296 }
-raadIntro: "Ud over p. Michal består rådet af:"
+facebook: ''
+mobilepay: '545556'
+bank:
+  navn: Arbejdernes Landsbank
+  konto: 5356 0000320296
+raadIntro: 'Ud over p. Michal består rådet af:'
 raad:
-  - { rolle: Formand, navn: Peter Dybdal, telefon: 30 69 38 77, email: peterdybdal@gmail.com }
-  - { rolle: Næstformand, navn: Susanne Beth Karlsen }
-  - { rolle: Kasserer, navn: Margrethe Juulsgaard }
-  - { rolle: Referent, navn: Thomas Rydder }
-  - { rolle: Medlemmer, navn: "Fabio Farah, Fadi Farah" }
-  - { rolle: Suppleanter, navn: "Delima Sebamalairashan, Heidi Rom Petersen, Henrik Hjernø Sørensen, Jacob Schultz Andersen" }
-  - { rolle: Pastoralrådet, navn: Jóhanna Hanusdottir, email: hanusdottir3@gmail.com }
+  - rolle: Formand
+    navn: Peter Dybdal
+    telefon: 30 69 38 77
+    email: peterdybdal@gmail.com
+  - rolle: Næstformand
+    navn: Susanne Beth Karlsen
+    telefon: ''
+    email: ''
+  - rolle: Kasserer
+    navn: Margrethe Juulsgaard
+    telefon: ''
+    email: ''
+  - rolle: Referent
+    navn: Thomas Rydder
+    telefon: ''
+    email: ''
+  - rolle: Medlemmer
+    navn: Fabio Farah, Fadi Farah
+    telefon: ''
+    email: ''
+  - rolle: Suppleanter
+    navn: Delima Sebamalairashan, Heidi Rom Petersen, Henrik Hjernø Sørensen, Jacob Schultz Andersen
+    telefon: ''
+    email: ''
+  - rolle: Pastoralrådet
+    navn: Jóhanna Hanusdottir
+    telefon: ''
+    email: hanusdottir3@gmail.com
 ---
 
 Kirken blev bygget 1930–31 af montfortanerne og indviet 16. maj 1931 til Jomfru Maria, Guds Nådes Moder og Midlerinde. Den regnes for en af de smukkeste katolske kirker i Danmark.
@@ -68,7 +99,7 @@ Kirkerummet består af hovedskib, sideskib og et virkeligt højkor (noget højer
 
 ![Højalteret](/billeder/slagelse-hoejalter.webp)
 
-Højalteret i apsis er udført i sort marmor med malmdrevet tabernakeldør, flankeret af tilbedende engle. Det er et belgisk arbejde. Messinglysestagerne er lavet af et lokalt menighedsmedlem. Figurer, skåret i træ, forestillende Skt. Barbara (med kalken) og Skt. Katarina med hjulet, flankerer apsis. Celebrationsalteret midt i korrummet muliggør, at den celebrerende præst kan fejre messen vendt mod menigheden. Det er fremstillet af elementer fra den tidligere kommunionsbænk (alterskranke) og indviet i 1984.
+**_Højaltret_** i apsis er udført i sort marmor med malmdrevet tabernakeldør, flankeret af tilbedende engle, kronet med Korset, som baggrund med en harpiks Jesus figur fremskaffet i Krakow, indviet søndag, den 7. april 2019. Altret er et belgisk arbejde. Messinglysestagerne er lavet af et lokalt menighedsmedlem. Figurer, skåret i træ, forestillende Skt. Barbara (med kalken) og Skt. Katarina med hjulet, flankerer apsis. Celebrationsalteret midt i korrummet muliggør, at den celebrerende præst kan fejre messen vendt mod menigheden. Det er fremstillet af elementer fra den tidligere kommunionsbænk (alterskranke) og indviet i 1984.
 
 ![Maria-alteret](/billeder/slagelse-mariaalter.webp)
 
