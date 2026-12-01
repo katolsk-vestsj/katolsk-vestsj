@@ -3,7 +3,9 @@ backend:
   name: github
   repo: katolsk-vestsj/katolsk-vestsj
   branch: main
-  base_url: https://sveltia-cms-auth.master-3ce.workers.dev
+  # Login + user accounts: Sveltia CMS Additions (own Cloudflare Worker, see DRIFT.md)
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.master-3ce.workers.dev
   commit_messages:
     create: "Opret {{collection}} “{{slug}}”"
     update: "Opdatér {{collection}} “{{slug}}”"

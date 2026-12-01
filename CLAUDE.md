@@ -110,8 +110,11 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
 - File links (pdf/doc/xls/ppt/odt) get `target="_blank" rel="noopener"` in a build:done step in astro.config.mjs (all pages, incl. CMS markdown; not in `npm run dev`).
 
 - Repo moved to the GitHub organisation `katolsk-vestsj` (2026-11-25): `katolsk-vestsj/katolsk-vestsj` (private, GitHub Free).
-  CMS `repo:` points there; Cloudflare's GitHub app is installed on the org. The CMS login GitHub App (Client ID Iv23livwBMrrGnRoTdxf)
-  must also be installed on the org with Contents: read & write; editors need org membership with Write access.
+  CMS `repo:` points there; Cloudflare's GitHub app is installed on the org.
+- CMS login = **Sveltia CMS Additions** (since 2026-12-01; replaced sveltia-cms-auth + its GitHub App): separate Worker
+  `sveltia-cms-additions` (repo `katolsk-vestsj/sveltia-cms-additions`, Deploy-button template, Dependabot updates, SQLite Durable Object
+  holds the accounts). config.yml: `auth_type: additions` + `base_url`. Editors have password accounts (Administration → Users), no GitHub
+  needed; commits go through the GitHub App the setup wizard registered. Needs Sveltia CMS ≥ 0.271 (pinned 5.1.0).
 
 - Sveltia CMS is self-hosted: pinned npm dependency `@sveltia/cms` (exact version), copied by the `sveltia-lokalt` build step to
   `public/admin/sveltia/` (git-ignored, no .map files); `public/admin/index.html` loads `/admin/sveltia/sveltia-cms.js`. Verified to start with
