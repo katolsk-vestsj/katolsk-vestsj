@@ -1,0 +1,40 @@
+---
+// Served by Cloudflare for every unknown address (wrangler.jsonc: not_found_handling = "404-page").
+import Base from '../layouts/Base.astro';
+import { getKirker } from '../lib/site';
+const kirker = await getKirker();
+---
+<Base title="Siden findes ikke" description="Siden findes ikke." noindex>
+  <section class="wrap intro">
+    <p class="eyebrow">Fejl 404</p>
+    <h1 class="serif">Siden findes ikke</h1>
+    <p class="lead">Siden kan være flyttet, eller adressen er skrevet forkert. Vælg en kirke eller gå til forsiden.</p>
+  </section>
+
+  <section class="wrap kirker">
+    {kirker.map((k) => (
+      <a class="card kirke" href={`/kirker/${k.id}`} style={`--c:${k.data.farve}`}>
+        <h2 class="serif">{k.data.navn}</h2>
+        <span>{k.data.by}</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="wrap knapper">
+    <a class="btn btn-dark" href="/">Til forsiden</a>
+    <a class="btn btn-line" href="/kirkelige-handlinger">Kirkelige handlinger</a>
+    <a class="btn btn-line" href="/sogneblade-og-referater">Sogneblade</a>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 24px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+  .kirker { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .kirke { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); border-top: 4px solid var(--c); transition: box-shadow .15s; }
+  .kirke:hover { box-shadow: 0 4px 18px rgba(27,43,68,.08); color: var(--ink); }
+  .kirke h2 { margin: 0; font-size: 22px; color: var(--c); }
+  .kirke span { color: var(--ink-2); }
+  .knapper { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 64px; }
+  @media (max-width: 760px) { h1 { font-size: 34px; } .intro { padding-top: 32px; } }
+</style>

@@ -130,6 +130,7 @@ Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/akti
   pages and 296/297 old documents; every target verified 200 with `wrangler dev`. Paths are percent-encoded as browsers send them,
   incl. NFD variants (one.com used decomposed å) and the old menu's double-encoded `/aktiviteter%2520%2526%2520undervisning/`.
 
+- 404: `src/pages/404.astro` → dist/404.html, served by Cloudflare via `not_found_handling: "404-page"` (wrangler.jsonc); `noindex` prop on Base (no canonical), not in the sitemap.
 - Sitemap via `@astrojs/sitemap` (pages only, no PDFs) + `public/robots.txt` (blocks /admin/). Google Search Console verified with
   `public/google42638153c0de4df9.html` (keep it).
 

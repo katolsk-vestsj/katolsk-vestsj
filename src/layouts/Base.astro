@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; aktuel?: string; side?: string; accent?: string }
-const { title, description = 'Den katolske kirke på Vestsjælland: Vor Frue i Slagelse, Skt. Elisabeth i Holbæk og Skt. Mariæ i Kalundborg.', aktuel, side, accent } = Astro.props;
+interface Props { title?: string; description?: string; aktuel?: string; side?: string; accent?: string; noindex?: boolean }
+const { title, description = 'Den katolske kirke på Vestsjælland: Vor Frue i Slagelse, Skt. Elisabeth i Holbæk og Skt. Mariæ i Kalundborg.', aktuel, side, accent, noindex } = Astro.props;
 const fullTitle = title ? `${title} – Katolsk Vestsjælland` : 'Katolsk Vestsjælland';
 ---
 <!doctype html>
@@ -14,7 +14,9 @@ const fullTitle = title ? `${title} – Katolsk Vestsjælland` : 'Katolsk Vestsj
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex
+      ? <meta name="robots" content="noindex" />
+      : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
     <meta name="theme-color" content="#1B2B44" />
   </head>
   <body style={accent ? `--accent:${accent}` : undefined}>
