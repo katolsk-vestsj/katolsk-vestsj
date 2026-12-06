@@ -148,9 +148,9 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
   </section>
 
   <section class="wrap" style="padding-bottom:64px">
-    <details id="kalender" class="sec" open data-mobile-closed>
-      <summary><h2 class="h2">Kalender og billeder</h2><Fragment set:html={chevron} /></summary>
-      <div class="sec-body kal-grid">
+    <div id="kalender">
+      <h2 class="h2">Kalender og billeder</h2>
+      <div class="kal-grid">
         <div class="kal-col"><Kalender kirke={kirke.id} dage={30} /></div>
         {galleri.antal > 0 && (
           <div class="galleri-col">
@@ -165,7 +165,7 @@ const chevron = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tr
           </div>
         )}
       </div>
-    </details>
+    </div>
   </section>
   <Lysboks />
 </Base>

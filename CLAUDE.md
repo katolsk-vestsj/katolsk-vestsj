@@ -51,7 +51,7 @@ Three Catholic churches, one shared parish priest. Site language: Danish.
 Built: Astro project with `/`, `/kirker/[slug]`, `/kirkelige-handlinger`, `/aktiviteter` (filter via `?kirke=holbaek`), Sveltia admin at `/admin`.
 - Content: `src/content/{kirker,aktiviteter,handlinger}/*.md` + `src/content/indstillinger.yml` (top-level key `site`). Schema in `src/content.config.ts` mirrors `public/admin/config.yml`.
 - Church history = markdown body; each `## ` becomes a `<details>` (`historieHtml()` in `src/lib/site.ts`; Astro 7's default Markdown processor has no rehype plugins).
-- Sections with `data-mobile-closed` are open on desktop and collapsed on phones (inline script in `Base.astro`).
+- Sections with `data-mobile-closed` are open on desktop and collapsed on phones (inline script in `Base.astro`; re-synced when the width crosses 760px, e.g. phone rotated). The church page's "Kalender og billeder" is never collapsed.
 - Photos downloaded from the old site into `public/billeder/` (drawings cropped of their wooden frame); all WebP since 2026-11-24.
 - Fonts self-hosted via @fontsource (no Google Fonts requests).
 - Astro pinned to 7.4.1 because local Node is 22.23.1 (7.4.2+ needs >=22.23.4). Upgrade Node, then `npm i -E astro@latest`.

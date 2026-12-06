@@ -26,8 +26,17 @@ const fullTitle = title ? `${title} – Katolsk Vestsjælland` : 'Katolsk Vestsj
     <Footer />
     <script is:inline>
       // Sections marked data-mobile-closed are open on desktop, collapsed on phones.
-      if (matchMedia('(max-width: 760px)').matches)
-        document.querySelectorAll('details[data-mobile-closed]').forEach(function (d) { d.open = false; });
+      // Re-sync when the width crosses 760px (e.g. a phone turned to landscape): the desktop
+      // layout has no way to open a closed section, so everything must be open there.
+      (function () {
+        var mq = matchMedia('(max-width: 760px)');
+        function sync() {
+          var mobil = mq.matches;
+          document.querySelectorAll('details[data-mobile-closed]').forEach(function (d) { d.open = !mobil; });
+        }
+        if (mq.matches) sync();
+        mq.addEventListener('change', sync);
+      })();
     </script>
   </body>
 </html>
